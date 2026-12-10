@@ -1939,29 +1939,13 @@
                 } else {
                     taskInstruction = `Berikan 3 opsi ending berbeda (Haru, Plot Twist, Open Ending) dengan prinsip tokoh "Pulang Berubah".`;
                 }
-            } else if (studioMode === 'copywriting') {
-                if (goal === 'copy_lego_map') {
-                    taskInstruction = `Susun draf blok Lego yang paling relevan (Bikin Penasaran: Stopper, Mirror; Bikin Percaya: Root Cause, How It Works, Why This, Proof; Bikin Beli: Deal, Safe Deal, What's Next) tanpa memakai blok yang tidak perlu.`;
-                } else if (goal === 'copy_agent_reply') {
-                    taskInstruction = `Bandingkan balasan kaku ("tanpa Agent Kit") vs balasan empatik yang wajar, jelas nilainya, dan menutup dengan satu pertanyaan ringan ("pakai Agent Kit").`;
-                } else {
-                    taskInstruction = `Gali suara kecil di kepala pembeli dan keberatan tersembunyi mereka sebelum membeli, lalu berikan cara menjawab yang menenangkan.`;
-                }
-            } else {
-                if (goal === 'heia_spine') {
-                    taskInstruction = `Susun cerita mentah di atas ke dalam Wadah HEIA + Isi 5 Kalimat (Story Spine) + 3 Teknik Penguat:\n1. H — Hook (03. "Suatu hari, ____.") dengan 3 opsi dari 3 Pintu Masuk (Hasil Duluan / Pertanyaan Gap / Tabrak Ekspektasi) + Efek Zeigarnik & In Medias Res.\n2. E — Empati (01. Dulu ada & 02. Setiap hari)\n3. I — Isi / Value (04. "Gara-gara itu" + Teknik Rantai, Detail Zoom-In, Teknik Tempo)\n4. A — Aksi (05. "Sampai akhirnya" / Pulang Berubah + CTA yang menepati janji Hook).`;
-                } else if (goal === 'angles') {
-                    taskInstruction = `Carikan 4 sudut pandang (Angle) & topik utama terbaik lengkap dengan Hook pembuka Loop (Zeigarnik) & In Medias Res.`;
-                } else if (goal === 'interview') {
-                    taskInstruction = `Ajukan 5 pertanyaan mendalam untuk menggali detail kecil (Zoom-In) dan emosi cerita ini.`;
-                } else if (goal === 'recommend') {
-                    taskInstruction = `Cocokkan cerita ini dengan 2 nomor Formula terbaik dari katalog di bawah.`;
-                } else {
-                    taskInstruction = `Pecah menjadi 3 konten berseri (Part 1, Part 2, Part 3) dengan Hook pembuka Loop.`;
-                }
             }
 
-            outEl.value = `Bertindaklah sebagai Partner Diskusi Kreatif, Story Strategist & Copywriter yang jujur, tajam, dan anti-klise.\n\n=== CERITA / IDE / KASUS SAYA ===\n${dump}\n\n=== TARGET AUDIENS / PEMBELI / GENRE ===\n${audience}\n\n=== TUGAS DISKUSI ===\n${taskInstruction}\n\n=== DAFTAR FORMULA KATALOG SAYA ===\n${catalogSummary || '(Belum ada formula di katalog)'}`;
+            const antiTemplateRule = studioMode === 'copywriting'
+                ? ''
+                : `\n\n=== ATURAN PENULISAN VO / TEKS / DIALOG (WAJIB) ===\n- Frasa "Suatu hari", "Dulu ada", "Setiap hari", "Gara-gara itu", dan "Sampai akhirnya" HANYA berfungsi sebagai kerangka berpikir / penanda struktur di samping bagian.\n- JANGAN PERNAH memasukkan kata-kata "Suatu hari...", "Dulu ada...", "Setiap hari...", "Gara-gara itu...", atau "Sampai akhirnya..." ke dalam isi Verbal/Teks, VO, maupun dialog! Langsung tulis kalimat pembuka dan alur yang bervariasi, natural, dan menohok agar awal kalimat tidak seragam semua.`;
+
+            outEl.value = `Bertindaklah sebagai Partner Diskusi Kreatif, Story Strategist & Copywriter yang jujur, tajam, dan anti-klise.\n\n=== CERITA / IDE / KASUS SAYA ===\n${dump}\n\n=== TARGET AUDIENS / PEMBELI / GENRE ===\n${audience}\n\n=== TUGAS DISKUSI ===\n${taskInstruction}${antiTemplateRule}\n\n=== DAFTAR FORMULA KATALOG SAYA ===\n${catalogSummary || '(Belum ada formula di katalog)'}`;
         }
 
         function transferIdeaToATM() {
@@ -2061,10 +2045,11 @@
             };
 
             let hookRules = [`- Strategi Pintu Masuk Hook: ${doorMap[hookDoor]}`];
-            if (hookMoment) hookRules.push(`- Momen "Suatu hari, ____." (Titik Gangguan): ${hookMoment}`);
+            if (hookMoment) hookRules.push(`- Pancingan Momen "Suatu hari, ____." (Titik Gangguan — cukup jadikan konteks, JANGAN tulis kata "Suatu hari" di VO/dialog): ${hookMoment}`);
             if (chkOpenLoop) hookRules.push(`- BUKA LOOP (EFEK ZEIGARNIK): Hook BUKAN kalimat puitis/pintar ("wah"), melainkan wajib membuka pertanyaan menggantung di otak penonton ("Lah, terus gimana?") yang baru tertutup di akhir.`);
             if (chkInMediasRes) hookRules.push(`- IN MEDIAS RES: JANGAN mulai dari awal kronologis yang membosankan ("kemarin gue bangun pagi..."). Langsung lempar penonton ke tengah momen paling genting, lalu suapkan konteks pelan-pelan.`);
             if (chkKeepPromise) hookRules.push(`- HOOK ADALAH JANJI (ANTI-CLICKBAIT): Isi cerita wajib benar-benar sampai dan menepati apa yang dijanjikan di Hook agar kepercayaan audiens terjaga.`);
+            hookRules.push(`- LARANGAN KATA PANCINGAN DI NASKAH: Frasa "Suatu hari", "Dulu ada", "Setiap hari", "Gara-gara itu", dan "Sampai akhirnya" HANYA penanda struktur di balik layar. JANGAN tuliskan kata-kata tersebut di dalam VO, teks layar, atau dialog agar setiap kalimat pembuka bervariasi dan natural.`);
 
             let spineLines = [];
             if (hookMoment) spineLines.push(`- H / 03. "Suatu hari, ____." (Gangguan Awal): ${hookMoment}`);
@@ -2111,10 +2096,11 @@
 
             const methodology = `=== KERANGKA INTI: THE ART OF STORY TELLING & COPY DARI HATI ===
 1. WADAH HEIA + ISI 5 KALIMAT (STORY SPINE):
-   - H (Hook — 03. "Suatu hari, ____."): Ganggu kondisi normal di 0-3 detik pertama, buka Loop (Zeigarnik), In Medias Res, dan tepati janji Hook.
-   - E (Empati — 01. "Dulu ada ____" & 02. "Setiap hari ____"): Konteks & keresahan tokoh/audiens.
-   - I (Isi — 04. "Gara-gara itu ____"): Rantai sebab-akibat, Detail Zoom-In, dan Tempo/jeda.
-   - A (Aksi — 05. "Sampai akhirnya ____" + CTA): "Pulang Berubah" & ajakan bertindak.
+   - H (Hook — pancingan "Suatu hari, ____."): Ganggu kondisi normal di 0-3 detik pertama, buka Loop (Zeigarnik), In Medias Res, dan tepati janji Hook.
+   - E (Empati — pancingan "Dulu ada ____" & "Setiap hari ____"): Konteks & keresahan tokoh/audiens.
+   - I (Isi — pancingan "Gara-gara itu ____"): Rantai sebab-akibat, Detail Zoom-In, dan Tempo/jeda.
+   - A (Aksi — pancingan "Sampai akhirnya ____" + CTA): "Pulang Berubah" & ajakan bertindak.
+   - CATATAN WAJIB VO/DIALOG: Frasa "Suatu hari", "Dulu ada", "Setiap hari", "Gara-gara itu", dan "Sampai akhirnya" HANYA kerangka berpikir di balik layar—JANGAN ditulis secara harfiah di dalam VO, teks layar, atau dialog agar kalimat tidak seragam.
 2. TEKNIK ONION, DELIVERY (5 INSTRUMEN) & MESIN 16 KONTEN (4 Format × 4 Angle).
 3. COPY DARI HATI: 9 Lego Block (3 Tugas: Bikin Penasaran, Bikin Percaya, Bikin Beli) & Agent Kit (empati + nilai/opsi aman + pertanyaan ringan).
 
