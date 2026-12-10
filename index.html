@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content & Story Brain Studio — HEIA & Story Spine Edition</title>
+    <title>Content & Story Brain Studio — HEIA, Story Spine, 16 Konten & Lego Block</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -17,56 +18,59 @@
                     }
                 }
             }
-        }
+        };
     </script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg tracking-tight flex items-center gap-2">
-                        Content & Story Brain
-                        <span id="modeBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">HEIA • 5 Kalimat</span>
+                    <h1 class="font-bold text-base sm:text-lg tracking-tight flex flex-wrap items-center gap-2">
+                        <span>Content & Story Brain</span>
+                        <span id="modeBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">HEIA • 5 Kalimat</span>
                     </h1>
                 </div>
             </div>
 
-            <!-- Mode Switcher (Medsos vs Short Movie) -->
-            <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
-                <button onclick="setStudioMode('content')" id="mode-btn-content" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow">
+            <!-- Mode Switcher (Medsos vs Short Movie vs Copywriting/Jualan) -->
+            <div class="flex flex-wrap items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+                <button type="button" onclick="setStudioMode('content')" id="mode-btn-content" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow">
                     📱 Konten Medsos
                 </button>
-                <button onclick="setStudioMode('movie')" id="mode-btn-movie" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+                <button type="button" onclick="setStudioMode('movie')" id="mode-btn-movie" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
                     🎬 Short Movie
+                </button>
+                <button type="button" onclick="setStudioMode('copywriting')" id="mode-btn-copywriting" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+                    💰 Copywriting / Jualan
                 </button>
             </div>
 
-            <!-- Navigation Tabs -->
-            <nav class="hidden lg:flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 overflow-x-auto">
-                <button onclick="switchTab('trainer')" id="tab-trainer" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-indigo-600 text-white shadow whitespace-nowrap">
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden xl:flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 overflow-x-auto">
+                <button type="button" onclick="switchTab('trainer')" id="tab-trainer" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-indigo-600 text-white shadow whitespace-nowrap">
                     1. Analisa Referensi
                 </button>
-                <button onclick="switchTab('gallery')" id="tab-gallery" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
+                <button type="button" onclick="switchTab('gallery')" id="tab-gallery" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
                     2. Katalog Formula
                 </button>
-                <button onclick="switchTab('materi')" id="tab-materi" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
-                    3. Materi Storytelling
+                <button type="button" onclick="switchTab('materi')" id="tab-materi" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
+                    3. Materi Lengkap
                 </button>
-                <button onclick="switchTab('brainstorm')" id="tab-brainstorm" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
-                    4. Diskusi Ide & Cerita
+                <button type="button" onclick="switchTab('brainstorm')" id="tab-brainstorm" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
+                    4. Diskusi Ide
                 </button>
-                <button onclick="switchTab('atm')" id="tab-atm" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
-                    5. Naskah & Skenario
+                <button type="button" onclick="switchTab('atm')" id="tab-atm" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
+                    5. Naskah & Copy
                 </button>
-                <button onclick="switchTab('brain')" id="tab-brain" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
+                <button type="button" onclick="switchTab('brain')" id="tab-brain" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
                     6. Export Otak AI
                 </button>
             </nav>
@@ -78,24 +82,24 @@
             </div>
         </div>
 
-        <!-- Mobile / Tablet Navigation -->
-        <div class="flex lg:hidden border-t border-slate-800 bg-slate-900 px-2 py-2 gap-1 overflow-x-auto">
-            <button onclick="switchTab('trainer')" id="mob-tab-trainer" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium bg-indigo-600 text-white text-center whitespace-nowrap">
+        <!-- Mobile / Tablet / Laptop Navigation -->
+        <div class="flex xl:hidden border-t border-slate-800 bg-slate-900 px-3 py-2 gap-1.5 overflow-x-auto">
+            <button type="button" onclick="switchTab('trainer')" id="mob-tab-trainer" class="py-2 px-3 rounded-lg text-xs font-medium bg-indigo-600 text-white text-center whitespace-nowrap">
                 1. Analisa
             </button>
-            <button onclick="switchTab('gallery')" id="mob-tab-gallery" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
+            <button type="button" onclick="switchTab('gallery')" id="mob-tab-gallery" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
                 2. Katalog
             </button>
-            <button onclick="switchTab('materi')" id="mob-tab-materi" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
-                3. Materi
+            <button type="button" onclick="switchTab('materi')" id="mob-tab-materi" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
+                3. Materi Lengkap
             </button>
-            <button onclick="switchTab('brainstorm')" id="mob-tab-brainstorm" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
+            <button type="button" onclick="switchTab('brainstorm')" id="mob-tab-brainstorm" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
                 4. Diskusi Ide
             </button>
-            <button onclick="switchTab('atm')" id="mob-tab-atm" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
-                5. Skenario
+            <button type="button" onclick="switchTab('atm')" id="mob-tab-atm" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
+                5. Naskah & Copy
             </button>
-            <button onclick="switchTab('brain')" id="mob-tab-brain" class="flex-1 py-2 px-2.5 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
+            <button type="button" onclick="switchTab('brain')" id="mob-tab-brain" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 text-center whitespace-nowrap">
                 6. Export
             </button>
         </div>
@@ -135,12 +139,12 @@
                                 <option value="psychology">Fokus Psikologi Emosi & Pain Point</option>
                                 <option value="audit">Audit Konten Sendiri (Evaluasi Sepi Views)</option>
                             </select>
-                            <button onclick="copyText('analyzerPromptText', 'Prompt Analisa disalin! Paste di Gemini bersama video referensimu.')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition shrink-0">
+                            <button type="button" onclick="copyText('analyzerPromptText', 'Prompt Analisa disalin! Paste di Gemini bersama video/teks referensimu.')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition shrink-0">
                                 Salin Prompt
                             </button>
                         </div>
                     </div>
-                    <p id="trainerHint" class="text-xs text-slate-400 mb-2">Upload video konten (Reels/TikTok/Shorts) atau paste transkripnya ke chat Gemini, lalu kirim prompt ini:</p>
+                    <p id="trainerHint" class="text-xs text-slate-400">Upload video konten (Reels/TikTok/Shorts) atau paste transkripnya ke chat Gemini, lalu kirim prompt ini:</p>
                     <textarea id="analyzerPromptText" rows="8" readonly class="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 font-mono text-xs text-slate-200 leading-relaxed"></textarea>
                 </div>
 
@@ -151,7 +155,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Kode Formula</label>
-                            <input type="text" id="newStyleCode" required placeholder="017" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white">
+                            <input type="text" id="newStyleCode" required placeholder="019" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Nama Pola / Struktur</label>
@@ -191,14 +195,14 @@
 
         <!-- VIEW 2: KATALOG FORMULA -->
         <section id="view-gallery" class="hidden space-y-5">
-            <!-- Collapsible Cheat Sheet: The Art of Story Telling (HEIA + 5 Kalimat + Anatomi Hook + 5 Babak) -->
+            <!-- Collapsible Cheat Sheet: The Art of Story Telling + Copy dari Hati -->
             <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-4 shadow-lg">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
                         <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">📖 Peta Contekan</span>
                         <div>
-                            <h3 class="text-sm font-bold text-white">The Art of Story Telling: HEIA ↔ 5 Kalimat ↔ Anatomi Hook & 5 Babak</h3>
-                            <p class="text-[11px] text-slate-400">Rangkuman struktur inti cerita, mekanisme "Suatu hari..." (Open Loop & In Medias Res), dan 3 Teknik Penguat.</p>
+                            <h3 class="text-sm font-bold text-white">HEIA ↔ 5 Kalimat ↔ 5 Babak & 9 Lego Block (Copy dari Hati)</h3>
+                            <p class="text-[11px] text-slate-400">Rangkuman struktur inti cerita, 3 Pintu Masuk Hook, 3 Teknik Penguat, dan 9 Lego Block (3 Tugas: Bikin Penasaran, Percaya, Beli).</p>
                         </div>
                     </div>
                     <button type="button" onclick="toggleCheatSheet()" id="toggleCheatBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold transition shrink-0">
@@ -207,7 +211,6 @@
                 </div>
 
                 <div id="cheatSheetBody" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-4">
-                    <!-- Table Mapping HEIA <-> 5 Kalimat <-> 5 Babak -->
                     <div class="overflow-x-auto rounded-xl border border-slate-800">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
@@ -215,7 +218,7 @@
                                     <th class="p-3 font-bold text-indigo-400">Wadah HEIA (Medsos)</th>
                                     <th class="p-3 font-bold text-amber-400">Isi 5 Kalimat (Story Spine)</th>
                                     <th class="p-3 font-bold text-emerald-400">Peta 5 Babak (Film)</th>
-                                    <th class="p-3 font-bold text-slate-300">Fungsi Psikologis & Aturan</th>
+                                    <th class="p-3 font-bold text-rose-400">9 Lego Block (Copy dari Hati)</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-800/80 bg-slate-900/60 text-slate-300">
@@ -223,43 +226,42 @@
                                     <td class="p-3 font-bold text-rose-400">H — Hook (0–3s)</td>
                                     <td class="p-3 font-mono text-rose-300">03. "Suatu hari, ____."</td>
                                     <td class="p-3">Babak 2: Inciting Incident</td>
-                                    <td class="p-3">Nyawa cerita! Ganggu kondisi normal, buka <strong>Loop (Zeigarnik)</strong>, potong awal membosankan (<strong>In Medias Res</strong>), dan tepati janji (<strong>Anti-Clickbait</strong>).</td>
+                                    <td class="p-3"><strong>Bikin Penasaran:</strong> Stopper, Mirror</td>
                                 </tr>
                                 <tr>
                                     <td class="p-3 font-bold text-sky-400">E — Empati</td>
                                     <td class="p-3 font-mono text-sky-300">01. "Dulu ada ____"<br>02. "Setiap hari ____"</td>
                                     <td class="p-3">Babak 1: Dunia Normal / Setup</td>
-                                    <td class="p-3">Kenalkan tokoh & rutinitas/keresahannya agar audiens merasa <em>"ini gue banget"</em>. (Bisa disisipkan pelan setelah Hook In Medias Res).</td>
+                                    <td class="p-3"><strong>Bikin Percaya:</strong> Root Cause, How It Works</td>
                                 </tr>
                                 <tr>
                                     <td class="p-3 font-bold text-amber-400">I — Isi / Value</td>
                                     <td class="p-3 font-mono text-amber-300">04. "Gara-gara itu ____"</td>
-                                    <td class="p-3">Babak 3: Eskalasi Konflik<br>Babak 4: Climax</td>
-                                    <td class="p-3">Perkuat dengan <strong>3 Teknik Penguat</strong>: <strong>Rantai</strong> (sebab-akibat menanjak), <strong>Detail</strong> (zoom-in hal kecil nyata), & <strong>Tempo</strong> (jeda napas & pacing).</td>
+                                    <td class="p-3">Babak 3: Eskalasi &amp; Babak 4: Climax</td>
+                                    <td class="p-3"><strong>Bikin Percaya:</strong> Why This, Proof</td>
                                 </tr>
                                 <tr>
                                     <td class="p-3 font-bold text-emerald-400">A — Aksi / CTA</td>
                                     <td class="p-3 font-mono text-emerald-300">05. "Sampai akhirnya ____"</td>
                                     <td class="p-3">Babak 5: Resolusi (Pulang Berubah)</td>
-                                    <td class="p-3">Tokoh <strong>Pulang Berubah</strong> (ada pelajaran/perubahan sikap), janji Hook terjawab tuntas, lalu tutup dengan CTA natural.</td>
+                                    <td class="p-3"><strong>Bikin Beli:</strong> Deal, Safe Deal, What's Next</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <!-- 3 Pintu Masuk Hook Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                         <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
                             <span class="font-bold text-rose-400 block mb-1">Pintu 01 — Kasih Lihat Hasilnya Duluan</span>
-                            <p class="text-slate-400">Tampilkan hasil akhir yang kontras sambil menahan proses di baliknya agar muncul tanya <em>"Kok bisa?"</em>. Contoh: <em>"Video ini gue bikin cuma 10 menit, tapi tembus 1 juta views."</em></p>
+                            <p class="text-slate-400">Tampilkan hasil akhir yang kontras sambil menahan proses di baliknya agar muncul tanya <em>"Kok bisa?"</em>.</p>
                         </div>
                         <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
                             <span class="font-bold text-amber-400 block mb-1">Pintu 02 — Buka dengan Pertanyaan / Gap</span>
-                            <p class="text-slate-400">Sadarkan audiens ada 1 informasi penting yang belum mereka tahu (<em>"Hal apa?"</em>). Contoh: <em>"Ada 1 hal yang hampir semua kreator pemula salah pahami."</em></p>
+                            <p class="text-slate-400">Sadarkan audiens ada 1 informasi penting yang belum mereka tahu (<em>"Hal apa?"</em>).</p>
                         </div>
                         <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
                             <span class="font-bold text-indigo-400 block mb-1">Pintu 03 — Tabrak Ekspektasi</span>
-                            <p class="text-slate-400">Pertemukan kejadian buruk dengan kesimpulan berlawanan dari dugaan umum. Contoh: <em>"Kehilangan 3 klien terbesar justru jadi hal terbaik di bisnis gue."</em></p>
+                            <p class="text-slate-400">Pertemukan kejadian buruk dengan kesimpulan berlawanan dari dugaan umum.</p>
                         </div>
                     </div>
                 </div>
@@ -272,10 +274,7 @@
                         <p id="gallerySubtitle" class="text-sm text-slate-400 mt-1">Klik kartu formula untuk membaca bedahan lengkap atau menonton video referensinya.</p>
                     </div>
 
-                    <!-- Dynamic Filter Pills -->
                     <div id="filterPillsContainer" class="flex flex-wrap gap-2"></div>
-
-                    <!-- Formula Cards Grid -->
                     <div id="styleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                 </div>
 
@@ -287,11 +286,11 @@
                                 Formula #001
                             </span>
                             <div class="flex items-center gap-2">
-                                <button onclick="copySelectedBlueprint()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+                                <button type="button" onclick="copySelectedBlueprint()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
                                     Salin Catatan
                                 </button>
-                                <button onclick="sendToATMTab()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
-                                    Tiru & Modifikasi →
+                                <button type="button" onclick="sendToATMTab()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+                                    Tiru &amp; Modifikasi →
                                 </button>
                             </div>
                         </div>
@@ -302,8 +301,7 @@
             </div>
         </section>
 
-
-        <!-- VIEW 3: MATERI STORYTELLING (THE ART OF STORY TELLING) -->
+        <!-- VIEW 3: MATERI LENGKAP (THE ART OF STORY TELLING + 16 KONTEN + LEGO BLOCK) -->
         <section id="view-materi" class="hidden max-w-6xl mx-auto space-y-6">
             <!-- Hero Header -->
             <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/50 border border-indigo-500/30 rounded-2xl p-6 shadow-xl">
@@ -311,46 +309,58 @@
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">
-                                📚 Modul Inti • The Art of Story Telling
+                                📚 Modul Inti • The Art of Story Telling &amp; Copy dari Hati
                             </span>
                             <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-mono">
-                                HEIA • 5 Kalimat • Hook Loop • 3 Penguat • Pulang Berubah
+                                HEIA • 5 Kalimat • Onion • Delivery • 16 Konten • 9 Lego Block
                             </span>
                         </div>
-                        <h2 class="text-2xl font-bold text-white tracking-tight">Panduan Lengkap Struktur & Psikologi Bercerita</h2>
+                        <h2 class="text-2xl font-bold text-white tracking-tight">Panduan Lengkap Storytelling, Delivery, 16 Konten &amp; Copywriting</h2>
                         <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                            Rangkuman terstruktur dari seluruh pembahasan materi: bagaimana mengemas <strong>5 Kalimat (Story Spine)</strong> ke dalam <strong>Wadah HEIA</strong>, merancang Hook pembuka <strong>Loop (Efek Zeigarnik)</strong> tanpa clickbait, menghidupkan isi cerita dengan <strong>3 Teknik Penguat</strong>, hingga menutupnya dengan prinsip <strong>"Pulang Berubah"</strong>.
+                            Seluruh materi inti dari buku <strong>The Art of Story Telling</strong> dan lampiran <strong>Copy dari Hati / Agent Kit</strong>: mulai dari Wadah HEIA &amp; 5 Kalimat, Hook Open Loop, 3 Teknik Penguat, Sains Otak &amp; Etika Kejujuran, Teknik Onion &amp; Delivery, Mesin 16 Konten, hingga 9 Lego Block &amp; Agent Kit.
                         </p>
                     </div>
                     <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
-                        <button onclick="switchTab('brainstorm')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 text-xs font-semibold transition">
+                        <button type="button" onclick="switchTab('brainstorm')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 text-xs font-semibold transition">
                             4. Latih di Diskusi Ide →
                         </button>
-                        <button onclick="switchTab('atm')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg transition">
-                            5. Racik Naskah Sekarang →
+                        <button type="button" onclick="switchTab('atm')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg transition">
+                            5. Racik Naskah &amp; Copy →
                         </button>
                     </div>
                 </div>
 
                 <!-- Sub-Topic Filter Pills -->
                 <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80">
-                    <button onclick="filterMateriSection('all')" id="mat-pill-all" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow">
+                    <button type="button" onclick="filterMateriSection('all')" id="mat-pill-all" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow">
                         Semua Materi (Lengkap)
                     </button>
-                    <button onclick="filterMateriSection('heia')" id="mat-pill-heia" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
-                        1. Wadah HEIA & 5 Kalimat
+                    <button type="button" onclick="filterMateriSection('heia')" id="mat-pill-heia" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        1. HEIA &amp; 5 Kalimat
                     </button>
-                    <button onclick="filterMateriSection('hook')" id="mat-pill-hook" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
-                        2. Anatomi Hook & 3 Pintu Masuk
+                    <button type="button" onclick="filterMateriSection('hook')" id="mat-pill-hook" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        2. Hook &amp; 3 Pintu Masuk
                     </button>
-                    <button onclick="filterMateriSection('penguat')" id="mat-pill-penguat" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
-                        3. 3 Teknik Penguat Cerita
+                    <button type="button" onclick="filterMateriSection('penguat')" id="mat-pill-penguat" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        3. 3 Teknik Penguat
                     </button>
-                    <button onclick="filterMateriSection('resolusi')" id="mat-pill-resolusi" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
-                        4. "Pulang Berubah" & 5 Babak Film
+                    <button type="button" onclick="filterMateriSection('resolusi')" id="mat-pill-resolusi" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        4. Pulang Berubah &amp; 5 Babak
                     </button>
-                    <button onclick="filterMateriSection('audit')" id="mat-pill-audit" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
-                        5. Checklist Audit Naskah
+                    <button type="button" onclick="filterMateriSection('sains')" id="mat-pill-sains" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        5. Sains Otak &amp; Etika
+                    </button>
+                    <button type="button" onclick="filterMateriSection('delivery')" id="mat-pill-delivery" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        6. Onion &amp; Delivery
+                    </button>
+                    <button type="button" onclick="filterMateriSection('matrix16')" id="mat-pill-matrix16" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        7. Mesin 16 Konten
+                    </button>
+                    <button type="button" onclick="filterMateriSection('lego')" id="mat-pill-lego" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        8. 9 Lego Block &amp; Agent Kit
+                    </button>
+                    <button type="button" onclick="filterMateriSection('audit')" id="mat-pill-audit" class="mat-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+                        9. Audit Checklist
                     </button>
                 </div>
             </div>
@@ -367,41 +377,13 @@
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                        <h4 class="font-bold text-indigo-300 text-sm">Kenapa Urutan Medsos Memindahkan Kalimat ke-3 ke Depan?</h4>
-                        <p class="text-slate-300">
-                            Dalam cerita klasik (5 Kalimat / Story Spine), alur berjalan kronologis dari <strong>01. Dulu ada</strong> → <strong>02. Setiap hari</strong> → <strong>03. Suatu hari</strong>. Namun di media sosial, penonton memutuskan <em>scroll</em> dalam <strong>0–3 detik pertama</strong>.
-                        </p>
-                        <p class="text-slate-400">
-                            Karena itu, <strong>Wadah HEIA</strong> mengangkat kalimat ke-3 (<strong>"Suatu hari, ____."</strong>) menjadi <strong>H (Hook)</strong> di paling depan sebagai <em>nyawa cerita</em>, lalu menyisipkan <strong>E (Empati: 01 & 02)</strong> secara perlahan setelah penonton terpancing.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                        <h4 class="font-bold text-emerald-300 text-sm">Alur 4 Wadah HEIA dalam Satu Tarikan Napas</h4>
-                        <div class="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-[11px]">
-                            <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">H: 03. Suatu hari...</span>
-                            <span class="text-slate-500">→</span>
-                            <span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">E: 01–02. Dulu ada & Setiap hari</span>
-                            <span class="text-slate-500">→</span>
-                            <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">I: 04. Gara-gara itu</span>
-                            <span class="text-slate-500">→</span>
-                            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">A: 05. Sampai akhirnya + CTA</span>
-                        </div>
-                        <p class="text-slate-400 pt-1">
-                            Dengan rumus ini, struktur cerita tetap utuh secara dramatik (punya awal, konflik, dan perubahan), tapi tetap tajam untuk algoritma retensi video pendek.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Detailed Mapping Table -->
                 <div class="overflow-x-auto rounded-xl border border-slate-800">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-950 text-slate-300 border-b border-slate-800">
                                 <th class="p-3.5 font-bold text-indigo-400 w-44">Wadah HEIA</th>
                                 <th class="p-3.5 font-bold text-amber-400 w-52">Isi 5 Kalimat (Story Spine)</th>
-                                <th class="p-3.5 font-bold text-slate-200">Peran & Aturan Main</th>
+                                <th class="p-3.5 font-bold text-slate-200">Peran &amp; Aturan Main</th>
                                 <th class="p-3.5 font-bold text-emerald-400">Contoh Penerapan Nyata</th>
                             </tr>
                         </thead>
@@ -424,14 +406,14 @@
                             <tr>
                                 <td class="p-3.5 align-top">
                                     <span class="font-bold text-sky-400 block text-sm">E — Empati</span>
-                                    <span class="text-[11px] text-slate-400">Detik 3–10 (Konteks & Relate)</span>
+                                    <span class="text-[11px] text-slate-400">Detik 3–10 (Konteks &amp; Relate)</span>
                                 </td>
                                 <td class="p-3.5 align-top font-mono text-sky-300 font-semibold">
                                     01. "Dulu ada ____"<br>
                                     02. "Setiap hari ____"
                                 </td>
                                 <td class="p-3.5 align-top leading-relaxed">
-                                    Menyuapkan latar belakang tokoh & rutinitas/kesalahannya pelan-pelan setelah Hook, agar penonton merasa <em>"ini gue banget"</em>.
+                                    Menyuapkan latar belakang tokoh &amp; rutinitas/kesalahannya pelan-pelan setelah Hook, agar penonton merasa <em>"ini gue banget"</em>.
                                 </td>
                                 <td class="p-3.5 align-top italic text-slate-300 bg-slate-950/50">
                                     "Dulu gue ngerasa aman banget pegang satu klien gede. Setiap hari gue fokus ngerjain revisi mereka sampai lupa nyari cadangan klien lain."
@@ -477,26 +459,21 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Bagian 02 • Anatomi Hook ("Suatu hari, ____.")</span>
-                        <h3 class="text-lg font-bold text-white mt-0.5">Mekanisme Retensi 3 Detik Pertama & 3 Pintu Masuk Hook</h3>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Mekanisme Retensi 3 Detik Pertama &amp; 3 Pintu Masuk Hook</h3>
                     </div>
                     <span class="text-xs font-mono px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300">
                         Nyawa Cerita • Anti-Clickbait
                     </span>
                 </div>
 
-                <!-- 3 Hukum Utama Hook -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
                     <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-rose-400 text-sm">1. Buka Loop (Efek Zeigarnik)</span>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">Wajib</span>
                         </div>
-                        <p class="text-slate-300">
-                            Hook <strong>BUKAN</strong> kalimat puitis, filosofis, atau sok pintar yang membuat audiens cuma bilang <em>"wah"</em> lalu tetap geser layar.
-                        </p>
-                        <p class="text-slate-400">
-                            Hook harus <strong>membuka pertanyaan menggantung</strong> di kepala penonton (<em>"Lah, terus gimana?"</em> / <em>"Kok bisa?"</em>) yang baru terjawab tuntas di akhir cerita.
-                        </p>
+                        <p class="text-slate-300">Hook <strong>BUKAN</strong> kalimat puitis, filosofis, atau sok pintar yang membuat audiens cuma bilang <em>"wah"</em> lalu tetap geser layar.</p>
+                        <p class="text-slate-400">Hook harus <strong>membuka pertanyaan menggantung</strong> di kepala penonton (<em>"Lah, terus gimana?"</em> / <em>"Kok bisa?"</em>).</p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
@@ -504,12 +481,8 @@
                             <span class="font-bold text-amber-400 text-sm">2. In Medias Res</span>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Potong Basa-Basi</span>
                         </div>
-                        <p class="text-slate-300">
-                            Buang bagian awal kronologis yang membosankan seperti <em>"Halo guys, jadi kemarin pagi pas gue baru bangun..."</em>.
-                        </p>
-                        <p class="text-slate-400">
-                            Langsung lempar penonton ke <strong>tengah momen paling genting</strong>, lalu suapkan konteks latar belakang (<em>"Dulu ada & Setiap hari"</em>) pelan-pelan setelah mereka penasaran.
-                        </p>
+                        <p class="text-slate-300">Buang bagian awal kronologis yang membosankan seperti <em>"Halo guys, jadi kemarin pagi pas gue baru bangun..."</em>.</p>
+                        <p class="text-slate-400">Langsung lempar penonton ke <strong>tengah momen paling genting</strong>, lalu suapkan konteks latar belakang pelan-pelan.</p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
@@ -517,54 +490,28 @@
                             <span class="font-bold text-emerald-400 text-sm">3. Hook adalah Janji</span>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Anti-Clickbait</span>
                         </div>
-                        <p class="text-slate-300">
-                            Setiap Hook adalah kontrak janji dengan penonton. Jangan pernah menjanjikan ketegangan atau rahasia besar yang ternyata tidak dibahas di isi.
-                        </p>
-                        <p class="text-slate-400">
-                            Isi cerita wajib <strong>benar-benar sampai</strong> ke titik yang dijanjikan di awal agar audiens percaya dan mau mengikuti akunmu jangka panjang.
-                        </p>
+                        <p class="text-slate-300">Setiap Hook adalah kontrak janji dengan penonton. Jangan pernah menjanjikan ketegangan atau rahasia besar yang tidak dibahas di isi.</p>
+                        <p class="text-slate-400">Isi cerita wajib <strong>benar-benar sampai</strong> ke titik yang dijanjikan di awal.</p>
                     </div>
                 </div>
 
-                <!-- 3 Pintu Masuk Hook yang Hampir Selalu Works -->
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold text-white">🚪 3 Pintu Masuk Hook yang Hampir Selalu Works</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
-                        <div class="p-4 rounded-xl bg-gradient-to-b from-rose-950/30 to-slate-950 border border-rose-500/30 space-y-2.5">
-                            <span class="inline-block px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[11px]">PINTU 01</span>
-                            <h5 class="font-bold text-white text-sm">Kasih Lihat Hasilnya Duluan</h5>
-                            <p class="text-slate-300">
-                                Tampilkan hasil akhir yang kontras atau mencolok di detik pertama, sambil <strong>menahan proses di baliknya</strong> sehingga muncul pertanyaan: <em>"Kok bisa?"</em>.
-                            </p>
-                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-                                <span class="text-[10px] font-bold uppercase text-rose-400 block mb-1">Contoh Kalimat:</span>
-                                <em>"Video ini gue edit cuma 12 menit pakai HP kentang, tapi tembus 1,2 juta views tanpa iklan."</em>
-                            </div>
-                        </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+                    <div class="p-4 rounded-xl bg-gradient-to-b from-rose-950/30 to-slate-950 border border-rose-500/30 space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[11px]">PINTU 01</span>
+                        <h5 class="font-bold text-white text-sm">Kasih Lihat Hasilnya Duluan</h5>
+                        <p class="text-slate-300">Tampilkan hasil akhir yang kontras di detik pertama sambil menahan prosesnya agar muncul tanya <em>"Kok bisa?"</em>.</p>
+                    </div>
 
-                        <div class="p-4 rounded-xl bg-gradient-to-b from-amber-950/30 to-slate-950 border border-amber-500/30 space-y-2.5">
-                            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[11px]">PINTU 02</span>
-                            <h5 class="font-bold text-white text-sm">Buka dengan Pertanyaan / Gap</h5>
-                            <p class="text-slate-300">
-                                Sadarkan audiens bahwa ada <strong>1 informasi atau celah penting</strong> yang selama ini luput dari perhatian mereka (<em>"Hal apa?"</em> / <em>"Kesalahan apa?"</em>).
-                            </p>
-                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-                                <span class="text-[10px] font-bold uppercase text-amber-400 block mb-1">Contoh Kalimat:</span>
-                                <em>"Ada 1 kebiasaan kecil di 3 detik pertama yang diam-diam bikin 80% penonton langsung swipe videomu."</em>
-                            </div>
-                        </div>
+                    <div class="p-4 rounded-xl bg-gradient-to-b from-amber-950/30 to-slate-950 border border-amber-500/30 space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[11px]">PINTU 02</span>
+                        <h5 class="font-bold text-white text-sm">Buka dengan Pertanyaan / Gap</h5>
+                        <p class="text-slate-300">Sadarkan audiens ada 1 informasi atau celah penting yang selama ini luput dari perhatian mereka (<em>"Hal apa?"</em>).</p>
+                    </div>
 
-                        <div class="p-4 rounded-xl bg-gradient-to-b from-indigo-950/30 to-slate-950 border border-indigo-500/30 space-y-2.5">
-                            <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[11px]">PINTU 03</span>
-                            <h5 class="font-bold text-white text-sm">Tabrak Ekspektasi</h5>
-                            <p class="text-slate-300">
-                                Pertemukan kejadian buruk, aneh, atau tidak terduga dengan <strong>kesimpulan yang berlawanan</strong> dari dugaan umum penonton.
-                            </p>
-                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-                                <span class="text-[10px] font-bold uppercase text-indigo-400 block mb-1">Contoh Kalimat:</span>
-                                <em>"Ditolak 14 klien berturut-turut dalam seminggu ternyata justru jadi penyelamat terbesar bisnis gue."</em>
-                            </div>
-                        </div>
+                    <div class="p-4 rounded-xl bg-gradient-to-b from-indigo-950/30 to-slate-950 border border-indigo-500/30 space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[11px]">PINTU 03</span>
+                        <h5 class="font-bold text-white text-sm">Tabrak Ekspektasi</h5>
+                        <p class="text-slate-300">Pertemukan kejadian buruk atau tidak terduga dengan kesimpulan yang berlawanan dari dugaan umum penonton.</p>
                     </div>
                 </div>
             </div>
@@ -574,7 +521,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bagian 03 • Menghidupkan Bagian Isi ("Gara-gara itu ____")</span>
-                        <h3 class="text-lg font-bold text-white mt-0.5">3 Teknik Penguat Cerita (Anti-Datar & Anti-Robot)</h3>
+                        <h3 class="text-lg font-bold text-white mt-0.5">3 Teknik Penguat Cerita (Anti-Datar &amp; Anti-Robot)</h3>
                     </div>
                     <span class="text-xs font-mono px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300">
                         Rantai • Detail Zoom-In • Tempo
@@ -582,73 +529,17 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
-                    <!-- Teknik 1: Rantai -->
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-base">🔗</span>
-                                <h4 class="font-bold text-amber-300 text-sm">1. Teknik Rantai (Sebab-Akibat)</h4>
-                            </div>
-                            <p class="text-slate-300">
-                                Jangan menulis isi cerita seperti daftar poin datar (<em>"Pertama..., kedua..., ketiga..."</em>). Hubungkan setiap kejadian sebagai <strong>rantai sebab-akibat yang menanjak</strong>: karena A terjadi, maka memicu B; karena B terjadi, terpaksa melakukan C.
-                            </p>
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-                            <div class="p-2.5 rounded-lg bg-rose-950/20 border border-rose-500/20">
-                                <span class="text-[10px] font-bold text-rose-400 block">❌ Datar (Daftar Poin):</span>
-                                <span class="text-slate-400">"Gue telat bangun, terus macet di jalan, terus dimarahin bos."</span>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/20">
-                                <span class="text-[10px] font-bold text-emerald-400 block">✅ Teknik Rantai:</span>
-                                <span class="text-slate-200">"Gara-gara alarm mati, gue buru-buru nerobos jalan tikus; gara-gara itu ban motor bocor di gang sempit, dan file presentasi klien tertinggal di meja kos."</span>
-                            </div>
-                        </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-amber-300 text-sm">🔗 1. Teknik Rantai (Sebab-Akibat)</h4>
+                        <p class="text-slate-300">Hubungkan setiap kejadian sebagai rantai sebab-akibat yang menanjak: karena A terjadi, maka memicu B; karena B terjadi, memicu C—bukan sekadar daftar poin datar.</p>
                     </div>
-
-                    <!-- Teknik 2: Detail Zoom-In -->
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-base">🔍</span>
-                                <h4 class="font-bold text-sky-300 text-sm">2. Teknik Detail (Zoom-In)</h4>
-                            </div>
-                            <p class="text-slate-300">
-                                Otak manusia sulit membayangkan kata sifat abstrak (<em>"sedih banget", "bokek parah", "capek"</em>). Lakukan <strong>Zoom-In ke 1–2 detail kecil spesifik & indrawi</strong> agar penonton langsung merasakan suasananya.
-                            </p>
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-                            <div class="p-2.5 rounded-lg bg-rose-950/20 border border-rose-500/20">
-                                <span class="text-[10px] font-bold text-rose-400 block">❌ Abstrak / Umum:</span>
-                                <span class="text-slate-400">"Waktu itu kondisi keuangan gue lagi hancur banget."</span>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/20">
-                                <span class="text-[10px] font-bold text-emerald-400 block">✅ Detail Zoom-In:</span>
-                                <span class="text-slate-200">"Jam 11 malam gue berdiri depan ATM, layar cuma nunjukin saldo Rp14.200, sementara notif tagihan kos baru aja bunyi."</span>
-                            </div>
-                        </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-sky-300 text-sm">🔍 2. Teknik Detail (Zoom-In)</h4>
+                        <p class="text-slate-300">Ganti label abstrak (<em>"bokek banget"</em> atau <em>"tegang"</em>) dengan 1–2 detail kecil spesifik &amp; indrawi (<em>"saldo tinggal Rp14.200 di layar ATM jam 11 malam"</em>).</p>
                     </div>
-
-                    <!-- Teknik 3: Tempo -->
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-base">⏱️</span>
-                                <h4 class="font-bold text-purple-300 text-sm">3. Teknik Tempo (Ritme & Jeda)</h4>
-                            </div>
-                            <p class="text-slate-300">
-                                Cerita yang dibacakan dengan kecepatan rata dari awal sampai akhir terasa melelahkan. Mainkan <strong>ritme kalimat pendek-panjang</strong> dan beri <strong>jeda hening ([jeda])</strong> tepat sebelum kalimat inti atau titik balik emosional.
-                            </p>
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-                            <div class="p-2.5 rounded-lg bg-rose-950/20 border border-rose-500/20">
-                                <span class="text-[10px] font-bold text-rose-400 block">❌ Monoton Tanpa Napas:</span>
-                                <span class="text-slate-400">"Pas gue buka amplopnya ternyata isinya surat PHK dan di situ gue langsung sadar."</span>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/20">
-                                <span class="text-[10px] font-bold text-emerald-400 block">✅ Teknik Tempo:</span>
-                                <span class="text-slate-200">"Amplop putih itu gue buka pelan. Isinya cuma satu lembar. <strong>[jeda 1.5 detik]</strong> Surat pemutusan kerja."</span>
-                            </div>
-                        </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-purple-300 text-sm">⏱️ 3. Teknik Tempo (Ritme &amp; Jeda)</h4>
+                        <p class="text-slate-300">Variasikan panjang-pendek kalimat dan beri jeda hening <code>[jeda]</code> sebelum momen penting agar penonton punya ruang bernapas dan merasakan bobot cerita.</p>
                     </div>
                 </div>
             </div>
@@ -657,8 +548,8 @@
             <div data-materi-block="resolusi" class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 shadow-xl space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 04 • Resolusi Cerita & Adaptasi Short Movie</span>
-                        <h3 class="text-lg font-bold text-white mt-0.5">Prinsip "Pulang Berubah" & Peta 5 Babak Dramatik</h3>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 04 • Resolusi Cerita &amp; Adaptasi Short Movie</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Prinsip "Pulang Berubah" &amp; Peta 5 Babak Dramatik</h3>
                     </div>
                     <span class="text-xs font-mono px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                         05. "Sampai akhirnya ____"
@@ -666,61 +557,152 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs leading-relaxed">
-                    <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-3">
-                        <h4 class="font-bold text-emerald-300 text-sm">🧭 Apa Maksud Prinsip "Pulang Berubah"?</h4>
-                        <p class="text-slate-300">
-                            Banyak cerita gagal berkesan karena tokohnya hanya <em>melewati kejadian</em> tanpa perubahan batin. Dalam storytelling yang kuat, tokoh harus <strong>"Pulang Berubah"</strong>:
-                        </p>
-                        <ul class="space-y-2 text-slate-300 list-disc pl-4">
-                            <li><strong>Sebelum Kejadian (01–02):</strong> Punya keyakinan keliru, ketakutan, gengsi, atau kebiasaan lama.</li>
-                            <li><strong>Setelah Badai Konflik (03–04):</strong> Mengambil keputusan atau menyadari kebenaran baru.</li>
-                            <li><strong>Akhir Cerita (05. "Sampai akhirnya ____"):</strong> Kembali ke dunia nyata dengan <strong>sikap, sudut pandang, atau tindakan yang berbeda</strong> dari awal cerita—sekaligus menutup Loop Hook di detik 0–3.</li>
-                        </ul>
+                    <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-2.5">
+                        <h4 class="font-bold text-emerald-300 text-sm">🧭 Prinsip "Pulang Berubah"</h4>
+                        <p class="text-slate-300">Di akhir cerita (<em>05. Sampai akhirnya</em>), tokoh tidak sekadar lolos dari masalah—ia <strong>pulang dengan perubahan sikap, kesadaran, atau cara pandang baru</strong> yang menutup Loop Hook di awal.</p>
                     </div>
 
-                    <div class="lg:col-span-7 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-                        <h4 class="font-bold text-amber-300 text-sm">🎬 Sinkronisasi Peta 5 Babak Dramatik (Untuk Short Movie)</h4>
-                        <div class="space-y-2">
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3">
-                                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold shrink-0">Babak 1</span>
-                                <div>
-                                    <strong class="text-white">Setup / Dunia Normal</strong> <span class="text-slate-400">(01. Dulu ada & 02. Setiap hari)</span> — Perkenalkan tokoh & luka/keinginan batinnya lewat aksi visual.
-                                </div>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3">
-                                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold shrink-0">Babak 2</span>
-                                <div>
-                                    <strong class="text-white">Inciting Incident</strong> <span class="text-slate-400">(03. "Suatu hari, ____.")</span> — Kejadian gangguan yang memecah rutinitas & membuka tanda tanya cerita.
-                                </div>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3">
-                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold shrink-0">Babak 3</span>
-                                <div>
-                                    <strong class="text-white">Eskalasi Rantai Konflik</strong> <span class="text-slate-400">(04. Gara-gara itu + Teknik Rantai & Detail)</span> — Masalah makin berat akibat pilihan tokoh sendiri.
-                                </div>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3">
-                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold shrink-0">Babak 4</span>
-                                <div>
-                                    <strong class="text-white">Climax</strong> <span class="text-slate-400">(Detail Zoom-In + Teknik Tempo)</span> — Titik pilihan tersulit dengan permainan jeda sunyi sebelum keputusan diambil.
-                                </div>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3">
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono font-bold shrink-0">Babak 5</span>
-                                <div>
-                                    <strong class="text-white">Resolusi — Pulang Berubah</strong> <span class="text-slate-400">(05. "Sampai akhirnya ____")</span> — Perubahan nyata pada sikap tokoh yang membekas di penonton.
-                                </div>
-                            </div>
-                        </div>
+                    <div class="lg:col-span-7 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-amber-300 text-sm">🎬 Peta 5 Babak Dramatik (Short Movie)</h4>
+                        <p class="text-slate-300"><strong>Babak 1 (Setup):</strong> Dunia normal &amp; keinginan tokoh → <strong>Babak 2 (Inciting Incident / "Suatu hari..."):</strong> Pemicu konflik → <strong>Babak 3 (Eskalasi Rantai):</strong> Konflik menanjak → <strong>Babak 4 (Climax):</strong> Titik pilihan tersulit → <strong>Babak 5 (Resolusi / Pulang Berubah):</strong> Perubahan nyata tokoh.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- BAGIAN 5: INTERACTIVE AUDIT CHECKLIST -->
+            <!-- BAGIAN 5: SAINS OTAK, BUKTI & ETIKA KEJUJURAN (BAB 1–3 & BAB 11) -->
+            <div data-materi-block="sains" class="bg-slate-900 border border-cyan-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Bagian 05 • Sains Otak, Mindset &amp; Etika Kejujuran</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Kenapa Otak Menyukai Cerita &amp; Batas Kejujuran (Bab 1–3 &amp; Bab 11)</h3>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
+                        Triune Brain • Neural Coupling • Emotional Truth
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-cyan-300 text-sm">🧠 Triune Brain &amp; Kimia Darah</h4>
+                        <p class="text-slate-300">Otak menyaring emosi &amp; urgensi (<strong>Reptil &amp; Mamalia</strong>) sebelum logika (<strong>Neokorteks</strong>). Cerita memicu <strong>Neural Coupling</strong>, menaikkan <strong>kortisol</strong> saat tegang, dan melepas <strong>oksitosin</strong> saat empati muncul.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-indigo-300 text-sm">📊 63% vs 5% &amp; Curse of Knowledge</h4>
+                        <p class="text-slate-300">Dalam eksperimen Jennifer Aaker, <strong>63%</strong> mengingat cerita vs <strong>5%</strong> yang mengingat statistik lepas. Jangan terjebak <em>Curse of Knowledge</em>—yang tampak jelas bagi pembuat belum tentu jelas bagi audiens.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-emerald-300 text-sm">⚖️ Emotional Truth vs Bohong (Bab 11)</h4>
+                        <p class="text-slate-300">Boleh memadatkan detail atau waktu demi <em>Emotional Truth</em>, tetapi <strong>dilarang mengarang inti kejadian palsu, memalsukan angka/testimoni</strong>, dan wajib akurat untuk kesehatan, keuangan, serta hukum.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 6: TEKNIK ONION & 5 INSTRUMEN DELIVERY (BAB 8 & BAB 9) -->
+            <div data-materi-block="delivery" class="bg-slate-900 border border-purple-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Bagian 06 • Teknik Onion (Kupas Bawang) &amp; Delivery Suara</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Kupas Informasi Lapis demi Lapis &amp; 5 Instrumen Penyampaian</h3>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300">
+                        Onion • Intonasi • Pace • Jeda • Show Don't Tell
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-purple-300 text-sm">🧅 Teknik Onion (Jangan Tumpahkan Jawaban di Detik ke-5)</h4>
+                        <p class="text-slate-300">Kupas informasi lapis demi lapis dari luar ke dalam agar rasa penasaran bertahan hingga <em>payoff</em> di akhir, bukan membocorkan kesimpulan utama terlalu cepat.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-amber-300 text-sm">🎙️ 5 Instrumen Delivery (Bab 9)</h4>
+                        <p class="text-slate-300"><strong>1.</strong> 3 Mode Intonasi (<em>Datar, Mencekam, Ringan</em>) • <strong>2.</strong> Kecepatan/<em>Pace</em> (<em>Terlalu Pelan, Terlalu Cepat, Ideal</em>) • <strong>3.</strong> Energi naik sejak 3 detik pertama • <strong>4.</strong> Jeda sebagai tanda baca (<code>[...]</code>) • <strong>5.</strong> <em>Show, Don't Tell</em> lewat tindakan/sensasi fisik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 7: MESIN 16 KONTEN INTERAKTIF (BAB 10: 4 FORMAT × 4 ANGLE) -->
+            <div data-materi-block="matrix16" class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 07 • Bab 10 Multiplikasi Konten</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Mesin 16 Konten Interaktif (1 Cerita × 4 Format × 4 Angle)</h3>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">
+                        4 Format × 4 Angle = 16 Konten
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="matrix16StoryInput" oninput="render16Matrix()" placeholder="Ketik 1 cerita utamamu di sini... Contoh: Klien batal bayar pas tanggal tua tapi malah buka jalan ke 4 klien baru" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                    <button type="button" onclick="render16Matrix()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shrink-0">
+                        ⚡ Pecah Jadi 16 Konten
+                    </button>
+                </div>
+
+                <div id="matrix16Output" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+            </div>
+
+            <!-- BAGIAN 8: COPY DARI HATI (9 LEGO BLOCK & AGENT KIT) -->
+            <div data-materi-block="lego" class="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bagian 08 • Copy dari Hati &amp; Agent Kit</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">9 Lego Block (3 Tugas) &amp; Interaksi Manusiawi Agent Kit</h3>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                        Bikin Penasaran • Bikin Percaya • Bikin Beli
+                    </span>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Blok disusun mengikuti isi kepala pembeli, bukan rumus kaku; blok yang tidak menjawab apa-apa boleh dilewati. Struktur 3 bagiannya: <strong>01 The Science</strong> (suara kecil pembeli, kesadaran masalah, <em>Curse of Knowledge</em>), <strong>02 Copywriting Lego Block</strong> (9 blok dalam 3 tugas), dan <strong>03 Analytic &amp; Statistic</strong> (membaca angka iklan/halaman &amp; menghindari jebakan angka kecil).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-amber-300 text-sm">1. Bikin Penasaran</h4>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                            <li><strong>Stopper:</strong> Menahan perhatian awal</li>
+                            <li><strong>Mirror:</strong> Mencerminkan kondisi &amp; isi kepala pembeli</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-sky-300 text-sm">2. Bikin Percaya</h4>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                            <li><strong>Root Cause:</strong> Akar masalah sebenarnya</li>
+                            <li><strong>How It Works:</strong> Cara kerja solusi</li>
+                            <li><strong>Why This:</strong> Kenapa memilih pendekatan ini</li>
+                            <li><strong>Proof:</strong> Bukti nyata</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <h4 class="font-bold text-emerald-300 text-sm">3. Bikin Beli</h4>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                            <li><strong>Deal:</strong> Penawaran utama</li>
+                            <li><strong>Safe Deal:</strong> Menghilangkan rasa takut/risiko (tanpa hitung mundur palsu)</li>
+                            <li><strong>What's Next:</strong> Langkah lanjut yang jelas &amp; wajar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Tanpa Agent Kit (Kaku / Transaksional)</span>
+                        <p class="text-slate-300 leading-relaxed">"Harga 350rb sudah termasuk desain bebas sesuai request, dibuat H-1 biar fresh, plus gratis lilin dan kartu ucapan, Kak 😊 Kalau mau lebih hemat, ada juga ukuran kecil 220rb."</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/40 space-y-1.5">
+                        <span class="text-[11px] font-bold text-amber-300 uppercase block">Pakai Agent Kit (Empatik + Nilai + Pertanyaan Ringan)</span>
+                        <p class="text-slate-200 leading-relaxed">"Wajar kok nanya, Kak 😊 Yang 350rb desainnya bebas sesuai request, dibikin H-1 biar fresh, plus gratis lilin dan kartu ucapan. Kalau mau lebih hemat, ada ukuran kecil 220rb. Rencananya buat tanggal berapa, Kak?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 9: INTERACTIVE AUDIT CHECKLIST -->
             <div data-materi-block="audit" class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 shadow-xl space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 05 • Quality Control Sebelum Shooting / Posting</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 09 • Quality Control Sebelum Shooting / Posting</span>
                         <h3 class="text-lg font-bold text-white mt-0.5">Checklist Audit Naskah Interaktif</h3>
                     </div>
                     <div class="flex items-center gap-2">
@@ -756,7 +738,7 @@
                     </label>
                     <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-indigo-500/50">
                         <input type="checkbox" onchange="updateMateriAuditScore()" class="materi-audit-chk mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-0">
-                        <span><strong>6. Detail Zoom-In & Teknik Tempo:</strong> Ada minimal 1 detail kecil indrawi yang nyata dan tanda jeda napas <code>[jeda]</code> sebelum momen inti.</span>
+                        <span><strong>6. Detail Zoom-In &amp; Teknik Tempo:</strong> Ada minimal 1 detail kecil indrawi yang nyata dan tanda jeda napas <code>[jeda]</code> sebelum momen inti.</span>
                     </label>
                     <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-indigo-500/50 md:col-span-2">
                         <input type="checkbox" onchange="updateMateriAuditScore()" class="materi-audit-chk mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-0">
@@ -769,11 +751,11 @@
                         Centang poin di atas untuk menguji kekuatan draf ceritamu sebelum direkam atau diposting.
                     </p>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="switchTab('brainstorm')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+                        <button type="button" onclick="switchTab('brainstorm')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
                             Lanjut ke Tab 4: Diskusi Ide →
                         </button>
-                        <button onclick="switchTab('atm')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
-                            Lanjut ke Tab 5: Racik Naskah →
+                        <button type="button" onclick="switchTab('atm')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
+                            Lanjut ke Tab 5: Naskah &amp; Copy →
                         </button>
                     </div>
                 </div>
@@ -781,12 +763,12 @@
         </section>
 
         <!-- VIEW 4: DISKUSI IDE & CERITA -->
-        <section id="view-brainstorm" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section id="view-brainstorm" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <span id="bsTag" class="text-xs font-bold uppercase tracking-wider text-indigo-400">Ruang Brainstorming & Gali Sudut Pandang</span>
-                        <h2 id="bsTitle" class="text-xl font-bold mt-1">Diskusi Ide & Cerita Mentah</h2>
+                        <span id="bsTag" class="text-xs font-bold uppercase tracking-wider text-indigo-400">Ruang Brainstorming &amp; Gali Sudut Pandang</span>
+                        <h2 id="bsTitle" class="text-xl font-bold mt-1">Diskusi Ide &amp; Cerita Mentah</h2>
                         <p id="bsSubtitle" class="text-xs text-slate-400 mt-1">Tumpahkan cerita atau keresahanmu di sini agar Gemini membantu menggali sudut pandang terbaik.</p>
                     </div>
                     <button type="button" onclick="fillSampleBrainstorm()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 text-[11px] font-semibold transition shrink-0">
@@ -807,8 +789,8 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">3. Apa yang Kamu Butuhkan dari Gemini?</label>
                     <select id="bsGoal" onchange="generateBrainstormPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
-                        <option value="heia_spine">Susun ke Wadah HEIA + 5 Kalimat & 3 Pintu Masuk Hook</option>
-                        <option value="angles">Carikan 4 Sudut Pandang (Angle) & Topik Utama Terbaik</option>
+                        <option value="heia_spine">Susun ke Wadah HEIA + 5 Kalimat &amp; 3 Pintu Masuk Hook</option>
+                        <option value="angles">Carikan 4 Sudut Pandang (Angle) &amp; Topik Utama Terbaik</option>
                         <option value="interview">Tanya Balik Aku (Sesi Ngobrol) untuk Menggali Emosi Cerita</option>
                         <option value="recommend">Cocokkan Ceritaku dengan Nomor Formula di Katalog</option>
                         <option value="series">Pecah Jadi Konten Berseri (Part 1 - Part 3)</option>
@@ -821,8 +803,8 @@
                 </div>
 
                 <div class="pt-1">
-                    <button onclick="transferIdeaToATM()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-lg">
-                        Bawa Hasil Diskusi Ini ke Tab 5 (Naskah/Skenario) →
+                    <button type="button" onclick="transferIdeaToATM()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-lg">
+                        Bawa Hasil Diskusi Ini ke Tab 5 (Naskah/Copy) →
                     </button>
                 </div>
             </div>
@@ -834,7 +816,7 @@
                             <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Prompt Partner Diskusi</span>
                             <h3 class="text-base font-bold text-white">Siap Paste ke Chat Gemini</h3>
                         </div>
-                        <button onclick="copyText('bsPromptOutput', 'Prompt Diskusi disalin!')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+                        <button type="button" onclick="copyText('bsPromptOutput', 'Prompt Diskusi disalin!')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
                             Salin Prompt Diskusi
                         </button>
                     </div>
@@ -843,12 +825,12 @@
             </div>
         </section>
 
-        <!-- VIEW 5: TIRU & MODIFIKASI (NASKAH & SKENARIO) -->
-        <section id="view-atm" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- VIEW 5: TIRU & MODIFIKASI (NASKAH, SKENARIO & 9 LEGO BLOCK / AGENT KIT) -->
+        <section id="view-atm" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
                 <div>
                     <span id="atmTag" class="text-xs font-bold uppercase tracking-wider text-indigo-400">Amati • Tiru • Modifikasi</span>
-                    <h2 id="atmTitle" class="text-xl font-bold mt-1">Racik Naskah & Dialog Manusiawi</h2>
+                    <h2 id="atmTitle" class="text-xl font-bold mt-1">Racik Naskah &amp; Dialog Manusiawi</h2>
                     <p id="atmSubtitle" class="text-xs text-slate-400 mt-1">Pilih struktur formula, atur Pintu Masuk Hook ("Suatu hari..."), isi 5 Kalimat HEIA, dan aktifkan 3 Teknik Penguat.</p>
                 </div>
 
@@ -862,8 +844,8 @@
                     <input type="text" id="atmTopic" oninput="generateATMPrompt()" placeholder="Contoh: Tips atur gaji UMR buat anak rantau..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
                 </div>
 
-                <!-- NEW: HOOK LAB ("Suatu hari, ____." + 3 Pintu Masuk + Audit Checklist) -->
-                <div class="bg-slate-950/90 border border-rose-500/30 rounded-xl p-3.5 space-y-2.5">
+                <!-- HOOK LAB -->
+                <div id="hookLabBox" class="bg-slate-950/90 border border-rose-500/30 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-rose-400">🪝 Hook Lab: "Suatu hari, ____." (Nyawa Cerita)</span>
                         <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">Open Loop • In Medias Res</span>
@@ -897,15 +879,15 @@
                     </div>
                 </div>
 
-                <!-- NEW: WADAH HEIA + 5 KALIMAT (STORY SPINE) & 3 TEKNIK PENGUAT -->
-                <div class="bg-slate-950/90 border border-indigo-500/30 rounded-xl p-3.5 space-y-2.5">
+                <!-- WADAH HEIA + 5 KALIMAT & 3 TEKNIK PENGUAT -->
+                <div id="spineLabBox" class="bg-slate-950/90 border border-indigo-500/30 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span id="spineBoxTitle" class="text-xs font-bold text-indigo-400">🧱 Kerangka Wadah HEIA + 5 Kalimat (Opsional)</span>
                         <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Story Spine</span>
                     </div>
                     <div class="grid grid-cols-1 gap-2">
                         <div>
-                            <label id="lblSpineEmpathy" class="block text-[11px] text-sky-300 font-medium mb-0.5">E — Empati (01. Dulu ada & 02. Setiap hari ____)</label>
+                            <label id="lblSpineEmpathy" class="block text-[11px] text-sky-300 font-medium mb-0.5">E — Empati (01. Dulu ada &amp; 02. Setiap hari ____)</label>
                             <input type="text" id="spineEmpathy" oninput="generateATMPrompt()" placeholder="Situasi normal & keresahan awal tokoh sebelum kejadian..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
                         </div>
                         <div>
@@ -914,11 +896,10 @@
                         </div>
                         <div>
                             <label id="lblSpineAction" class="block text-[11px] text-emerald-300 font-medium mb-0.5">A — Aksi / Pulang Berubah (05. Sampai akhirnya ____)</label>
-                            <input type="text" id="spineAction" oninput="generateATMPrompt()" placeholder="Titik balik, perubahan sikap tokoh (Pulang Berubah), & jawaban Hook..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <input type="text" id="spineAction" oninput="generateATMPrompt()" placeholder="Titik balik, perubahan sikap tokoh (Pulang Berubah), &amp; jawaban Hook..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
                         </div>
                     </div>
 
-                    <!-- 3 Teknik Penguat Cerita -->
                     <div class="pt-1.5 border-t border-slate-800/80">
                         <span class="block text-[11px] font-semibold text-slate-300 mb-1.5">⚡ Aktifkan 3 Teknik Penguat Cerita:</span>
                         <div class="flex flex-wrap gap-2 text-[11px]">
@@ -938,25 +919,87 @@
                     </div>
                 </div>
 
+                <!-- 9 LEGO BLOCK & AGENT KIT PANEL (ACTIVE IN COPYWRITING MODE) -->
+                <div id="legoKitBox" class="hidden bg-slate-950/90 border border-amber-500/40 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-300">🧱 9 Lego Block &amp; Agent Kit (Copy dari Hati)</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">3 Tugas Pembeli</span>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Format Output Copywriting:</label>
+                        <select id="copyFormatSelect" onchange="generateATMPrompt()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                            <option value="agent_chat">Balas Chat Pembeli / Keberatan ("Kemahalan / Ragu") ala Agent Kit</option>
+                            <option value="sales_caption">Caption IG / WhatsApp / Landing Page (Susunan Lego Block)</option>
+                            <option value="soft_video">Script Video Soft-Selling / Edukasi Jualan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Pilih Blok yang Menjawab Isi Kepala Pembeli (Boleh Dikosongkan Jika Tak Perlu):</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] text-slate-300">
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-stopper" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>1. Stopper</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-mirror" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>2. Mirror</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-root" onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>3. Root Cause</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-how" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>4. How It Works</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-why" onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>5. Why This</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-proof" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>6. Proof</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-deal" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>7. Deal</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-safe" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>8. Safe Deal</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="blk-next" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-0">
+                                <span>9. What's Next</span>
+                            </label>
+                        </div>
+                    </div>
+                    <label class="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer pt-1">
+                        <input type="checkbox" id="chkAgentKitFlow" checked onchange="generateATMPrompt()" class="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0">
+                        <span><strong>Alur Agent Kit:</strong> Validasi empatik dulu → jelaskan nilai &amp; opsi hemat/aman → tutup pertanyaan ringan (tanpa timer palsu).</span>
+                    </label>
+                </div>
+
                 <div>
-                    <label id="atmLabelDiscussion" class="block text-xs font-medium text-emerald-400 mb-1">3. Hasil Diskusi & Konsep Terpilih (Dari Tab 4)</label>
+                    <label id="atmLabelDiscussion" class="block text-xs font-medium text-emerald-400 mb-1">3. Hasil Diskusi &amp; Konsep Terpilih (Dari Tab 4)</label>
                     <textarea id="atmDiscussionResult" rows="3" oninput="generateATMPrompt()" placeholder="Otomatis terisi saat kamu klik 'Bawa Hasil Diskusi Ini ke Tab 5', atau bisa kamu edit langsung di sini..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-emerald-500"></textarea>
                 </div>
 
                 <div>
-                    <label id="atmLabelAngle" class="block text-xs font-medium text-slate-300 mb-1">4. Bumbu Cerita / Pengalaman Nyata</label>
+                    <label id="atmLabelAngle" class="block text-xs font-medium text-slate-300 mb-1">4. Bumbu Cerita / Pengalaman Nyata / Detail Produk</label>
                     <textarea id="atmPersonalAngle" rows="3" oninput="generateATMPrompt()" placeholder="Tulis detail kecil yang nyata..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label id="atmLabelTone" class="block text-xs font-medium text-slate-300 mb-1">5. Gaya Bahasa & Tutur</label>
+                        <label id="atmLabelTone" class="block text-xs font-medium text-slate-300 mb-1">5. Gaya Bahasa &amp; Tutur</label>
                         <input type="text" id="atmTone" list="tonePresets" oninput="generateATMPrompt()" placeholder="Ketik atau pilih gaya..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
                         <datalist id="tonePresets">
                             <option value="Gue-Lo santai kayak ngobrol di warkop"></option>
                             <option value="Aku-Kamu hangat & intim (curhat malam)"></option>
                             <option value="Blak-blakan, jujur & sedikit satir"></option>
                             <option value="Natural sehari-hari penuh subteks (Dialog Film)"></option>
+                            <option value="Ramah, empatik & mengundang balasan (Agent Kit)"></option>
                         </datalist>
                     </div>
                     <div>
@@ -967,26 +1010,27 @@
                             <option value="Tertampar kenyataan tapi termotivasi"></option>
                             <option value="Tegang, penasaran & penuh misteri"></option>
                             <option value="Hangat, haru & bikin kangen rumah"></option>
+                            <option value="Tenang, dipercaya & tidak tertekan"></option>
                         </datalist>
                     </div>
                 </div>
 
                 <div>
-                    <label id="atmLabelCta" class="block text-xs font-medium text-slate-300 mb-1">7. Target CTA / Ending Adegan (Opsional)</label>
-                    <input type="text" id="atmCta" oninput="generateATMPrompt()" placeholder="Contoh: Ending menggantung (open ending) / Pesan moral halus" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                    <label id="atmLabelCta" class="block text-xs font-medium text-slate-300 mb-1">7. Target CTA / Ending Adegan / Pertanyaan Penutup</label>
+                    <input type="text" id="atmCta" oninput="generateATMPrompt()" placeholder="Contoh: Rencananya buat tanggal berapa, Kak? / Save video ini" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
                 </div>
             </div>
 
-            <!-- Right Panel: Anti-AI Script / Screenplay Prompt Output -->
+            <!-- Right Panel: Prompt Output -->
             <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
                 <div class="sticky top-24">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                         <div>
-                            <span id="atmOutputTag" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Prompt Penulis Naskah & Dialog Anti-AI</span>
+                            <span id="atmOutputTag" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Prompt Penulis Naskah &amp; Dialog Anti-AI</span>
                             <h3 class="text-base font-bold text-white mt-0.5">Siap Paste ke Chat Gemini</h3>
-                            <p id="atmOutputDesc" class="text-xs text-slate-400 mt-1">Prompt ini sudah terintegrasi dengan Wadah HEIA, 5 Kalimat, 3 Teknik Penguat, Anatomi Hook (Open Loop + In Medias Res + Janji), dan Anti-AI Guardrails.</p>
+                            <p id="atmOutputDesc" class="text-xs text-slate-400 mt-1">Prompt ini sudah terintegrasi dengan Wadah HEIA, 5 Kalimat, 3 Teknik Penguat, Anatomi Hook, 9 Lego Block &amp; Agent Kit.</p>
                         </div>
-                        <button onclick="copyText('atmPromptOutput', 'Prompt Naskah & Skenario disalin!')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shrink-0">
+                        <button type="button" onclick="copyText('atmPromptOutput', 'Prompt Naskah &amp; Copy disalin!')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shrink-0">
                             Salin Prompt
                         </button>
                     </div>
@@ -1001,14 +1045,14 @@
                 <div>
                     <h2 class="text-xl font-bold">Master Content Brain (Untuk Gemini Gems)</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Salin seluruh bank formula konten + kerangka <strong>The Art of Story Telling (HEIA, 5 Kalimat, Anatomi Hook Open Loop & In Medias Res, 3 Teknik Penguat, & 5 Babak)</strong> di bawah ini dan masukkan ke kolom <strong>Instructions / Knowledge</strong> saat membuat <strong>Gem baru di Gemini</strong>.
+                        Salin seluruh bank formula + kerangka <strong>The Art of Story Telling (HEIA, 5 Kalimat, Hook Open Loop, 3 Teknik Penguat, 5 Babak, Onion &amp; Delivery, 16 Konten)</strong> serta <strong>Copy dari Hati (9 Lego Block &amp; Agent Kit)</strong> ke kolom <strong>Instructions / Knowledge</strong> di Gemini Gems.
                     </p>
                 </div>
 
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-mono text-indigo-400">System_Instructions_Content_Brain_HEIA.txt</span>
-                        <button onclick="copyText('masterBrainText', 'Master Content Brain disalin!')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+                        <span class="text-xs font-mono text-indigo-400">System_Instructions_Content_Brain_Complete.txt</span>
+                        <button type="button" onclick="copyText('masterBrainText', 'Master Content Brain disalin!')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
                             Salin Semua Knowledge Base
                         </button>
                     </div>
@@ -1020,12 +1064,12 @@
     </main>
 
     <script>
-        // Default Viral Content Formulas Database (including The Art of Story Telling frameworks)
         const defaultStyles = [
             {
                 id: '001',
                 name: 'Pattern Interrupt + Contrarian Hook',
                 category: 'Hook & Retensi',
+                mode: 'content',
                 badgeColor: 'from-amber-500 to-orange-600',
                 pacing: 'Membuka dengan pernyataan yang mematahkan kepercayaan umum audiens (misal: "Berhenti melakukan X kalau mau Y") dalam 2.5 detik pertama tanpa basa-basi sapaan.',
                 typography: 'Menyentuh rasa takut rugi (FOMO/Loss Aversion) dan rasa penasaran karena bertentangan dengan saran mayoritas kreator.',
@@ -1036,6 +1080,7 @@
                 id: '002',
                 name: 'Problem-Agitation-Bridge (PAB)',
                 category: 'Edukasi / Problem-Solve',
+                mode: 'content',
                 badgeColor: 'from-emerald-500 to-teal-600',
                 pacing: 'Menyebutkan masalah spesifik yang dialami target audiens sehari-hari di kalimat pertama agar penonton merasa "ini gue banget".',
                 typography: 'Memperbesar dampak buruk jika masalah dibiarkan (Agitation) sebelum menunjukkan jalan keluar yang simpel.',
@@ -1046,6 +1091,7 @@
                 id: '003',
                 name: 'Before-After Transformation Story',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-purple-500 to-pink-600',
                 pacing: 'Menampilkan hasil akhir atau titik terendah terlebih dahulu di detik awal (In Media Res), lalu mundur menceritakan prosesnya.',
                 typography: 'Membangun empati & kredibilitas lewat kegagalan nyata, bukan pamer kesuksesan instan.',
@@ -1056,6 +1102,7 @@
                 id: '004',
                 name: 'Stealth Value + Soft Selling',
                 category: 'Soft Selling / CTA',
+                mode: 'content',
                 badgeColor: 'from-blue-500 to-indigo-600',
                 pacing: 'Memberikan 80% edukasi daging yang langsung bisa dipraktikkan gratis tanpa syarat, lalu menyelipkan produk/tools sebagai jalan pintas.',
                 typography: 'Menghilangkan resistensi jualan (sales resistance) karena penonton sudah merasa berhutang budi mendapat ilmu gratis.',
@@ -1066,9 +1113,10 @@
                 id: '005',
                 name: '3-Act Micro Drama (Short Movie)',
                 category: 'Short Movie / Film',
+                mode: 'movie',
                 badgeColor: 'from-amber-600 to-red-600',
-                pacing: 'Babak 1 (Setup 0-20%): Perkenalkan tokoh utama dalam rutinitas normal beserta keinginan/keresahan tersembunyinya lewat tindakan visual, bukan eksposisi dialog panjang.',
-                typography: 'Subtext & Konflik Batin: Karakter tidak mengatakan perasaannya secara gamblang; emosi ditunjukkan lewat bahasa tubuh, jeda diam, dan benda-benda di sekitarnya.',
+                pacing: 'Babak 1 (Setup 0-20%): Perkenalkan tokoh utama dalam rutinitas normal beserta keinginan/keresahan tersembunyinya lewat tindakan visual.',
+                typography: 'Subtext & Konflik Batin: Karakter tidak mengatakan perasaannya secara gamblang; emosi ditunjukkan lewat bahasa tubuh, jeda diam, dan benda di sekitarnya.',
                 motion: 'Setup & Inciting Incident (0-1m) → Eskalasi Konflik / Confrontation (1-3m) → Climax Emosional & Resolution (3-4m).',
                 sfx: 'Ending & Resonansi: Ditutup dengan adegan sunyi atau simbol visual yang menyisakan rasa haru/renungan panjang setelah layar gelap.'
             },
@@ -1076,9 +1124,10 @@
                 id: '006',
                 name: 'Silent Visual Storytelling (Show, Don\'t Tell)',
                 category: 'Short Movie / Film',
+                mode: 'movie',
                 badgeColor: 'from-cyan-600 to-blue-700',
                 pacing: 'Minim atau tanpa dialog sama sekali. Mengandalkan aksi fisik tokoh, ekspresi mikro wajah, dan suara sekitar (diegetic sound) untuk bercerita.',
-                typography: 'Psikologi Empati: Memaksa penonton menebak isi kepala tokoh lewat detail kecil (misal: menatap layar HP yang tak kunjung berdering, membagi satu porsi makanan).',
+                typography: 'Psikologi Empati: Memaksa penonton menebak isi kepala tokoh lewat detail kecil.',
                 motion: 'Establishing Mood (0-30s) → Pengulangan Rutinitas (30s-1.5m) → Perubahan Kecil yang Memecah Emosi (1.5m-2.5m) → Final Shot.',
                 sfx: 'Audio & Foley: Suara detak jam, hujan, langkah kaki, atau helaan napas menjadi pengganti narasi.'
             },
@@ -1086,19 +1135,21 @@
                 id: '007',
                 name: 'Single-Location Dialogue Tension & Twist',
                 category: 'Short Movie / Film',
+                mode: 'movie',
                 badgeColor: 'from-fuchsia-600 to-purple-700',
-                pacing: 'Dua karakter terjebak dalam satu ruangan/meja obrolan biasa (misal: di warung kopi, dalam mobil, atau meja makan) dengan agenda tersembunyi masing-masing.',
-                typography: 'Subteks & Ketegangan: Obrolan di permukaan terdengar santai, tetapi setiap kalimat menyimpan sindiran atau petunjuk menuju pengungkapan rahasia (Twist).',
+                pacing: 'Dua karakter terjebak dalam satu ruangan/meja obrolan biasa dengan agenda tersembunyi masing-masing.',
+                typography: 'Subteks & Ketegangan: Obrolan di permukaan terdengar santai, tetapi setiap kalimat menyimpan sindiran atau petunjuk menuju twist.',
                 motion: 'Obrolan Santai Berduri (0-1m) → Petunjuk Janggal Mulai Muncul (1-2m) → Konfrontasi & Twist Pengungkapan (2-3m).',
-                sfx: 'Pacing & Cut: Memainkan jeda hening canggung (awkward silence) sebelum kalimat penentu diucapkan.'
+                sfx: 'Pacing & Cut: Memainkan jeda hening canggung sebelum kalimat penentu diucapkan.'
             },
             {
                 id: '008',
                 name: 'In Media Res (Mulai dari Titik Terendah)',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-rose-500 to-red-600',
-                pacing: 'Langsung melempar penonton ke tengah puncak konflik atau momen paling emosional/panik di 3 detik pertama tanpa perkenalan ("Saldo tinggal 14 ribu, dan besok...").',
-                typography: 'Empati Instan & Ketegangan: Otak penonton langsung mencari tahu penyebab kejadian buruk tersebut sebelum sempat melakukan swipe.',
+                pacing: 'Langsung melempar penonton ke tengah puncak konflik atau momen paling emosional/panik di 3 detik pertama tanpa perkenalan.',
+                typography: 'Empati Instan & Ketegangan: Otak penonton langsung mencari tahu penyebab kejadian buruk tersebut sebelum swipe.',
                 motion: 'Puncak Krisis (0-4s) → Flashback Penyebab (4-14s) → Proses Bertahan / Keputusan Kecil (14-26s) → Refleksi Hangat (26-35s).',
                 sfx: 'CTA Relatable: "Pernah ada di fase sepanik ini juga nggak? Cerita di komen."'
             },
@@ -1106,9 +1157,10 @@
                 id: '009',
                 name: 'Slice of Life (Momen Kecil Sehari-hari)',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-amber-500 to-yellow-600',
-                pacing: 'Mengangkat detail kejadian sepele yang sering dialami banyak orang tapi jarang dibicarakan (misal: pura-pura tidur di ruang tamu, atau menunda balas chat orang tua).',
-                typography: 'Validasi Emosi (Unspoken Truth): Penonton merasa "ternyata bukan gue doang yang kayak gini" sehingga muncul ikatan emosional kuat dengan kreator.',
+                pacing: 'Mengangkat detail kejadian sepele yang sering dialami banyak orang tapi jarang dibicarakan.',
+                typography: 'Validasi Emosi (Unspoken Truth): Penonton merasa "ternyata bukan gue doang yang kayak gini".',
                 motion: 'Adegan Detail Sehari-hari (0-6s) → Monolog Isi Kepala yang Sebenarnya (6-18s) → Sudut Pandang Baru yang Menenangkan (18-30s).',
                 sfx: 'CTA Share: "Kirim ke temanmu yang sering ngalamin hal ini diam-diam."'
             },
@@ -1116,9 +1168,10 @@
                 id: '010',
                 name: 'Mistake & Honest Lesson (Kegagalan Jujur)',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-orange-500 to-amber-600',
-                pacing: 'Mengakui satu kesalahan fatal atau keputusan bodoh secara blak-blakan di kalimat pertama tanpa membela diri ("Gara-gara sok tahu di awal, gue rugi...").',
-                typography: 'High Trust & Kerendahan Hati: Kejujuran atas kegagalan meruntuhkan benteng skeptis penonton jauh lebih cepat daripada pamer pencapaian.',
+                pacing: 'Mengakui satu kesalahan fatal atau keputusan bodoh secara blak-blakan di kalimat pertama tanpa membela diri.',
+                typography: 'High Trust & Kerendahan Hati: Kejujuran atas kegagalan meruntuhkan benteng skeptis penonton.',
                 motion: 'Pengakuan Kesalahan + Kerugian (0-5s) → Kronologi Salah Langkah (5-16s) → Pelajaran Mahal yang Didapat (16-28s).',
                 sfx: 'CTA Save: "Simpan biar kamu nggak ngulangin kesalahan bodoh yang sama."'
             },
@@ -1126,9 +1179,10 @@
                 id: '011',
                 name: 'Open Loop / Cliffhanger Story',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-violet-600 to-indigo-600',
-                pacing: 'Membuka misteri atau keputusan besar yang memicu tanda tanya besar di awal ("Cuma gara-gara satu pesan singkat jam 2 pagi ini, besoknya gue langsung resign..."), lalu menahan jawabannya.',
-                typography: 'Zeigarnik Effect (Curiosity Gap): Otak manusia tidak nyaman membiarkan cerita menggantung, sehingga retensi penonton terkunci sampai akhir video.',
+                pacing: 'Membuka misteri atau keputusan besar yang memicu tanda tanya besar di awal, lalu menahan jawabannya.',
+                typography: 'Zeigarnik Effect (Curiosity Gap): Otak manusia tidak nyaman membiarkan cerita menggantung.',
                 motion: 'Misteri / Keputusan Ekstrem (0-4s) → Bangun Suasana & Konteks (4-18s) → Pengungkapan Isi Misteri / Twist (18-28s) → Makna Akhir (28-35s).',
                 sfx: 'CTA Diskusi: "Kalau kamu di posisi itu, bakal ambil keputusan yang sama nggak?"'
             },
@@ -1136,10 +1190,11 @@
                 id: '012',
                 name: 'Silent Visual + Monolog Batin (B-Roll Puitis)',
                 category: 'Storytelling',
+                mode: 'content',
                 badgeColor: 'from-teal-500 to-cyan-600',
-                pacing: 'Tanpa ngomong menghadap kamera (talking head). Menggunakan rekaman aktivitas sunyi (nyeduh kopi, jalan pulang kerja, hujan di jendela) diiringi Voice Over pelan dan intim.',
-                typography: 'Intimacy & Kontemplasi: Terasa seperti mendengarkan isi buku harian atau obrolan tengah malam bersama sahabat dekat.',
-                motion: 'Visual Sunyi + Kalimat Pembuka Pelan (0-5s) → Potongan Adegan Aktivitas + Narasi Mengalir (5-25s) → Jeda Musik + Kalimat Penutup Ngena (25-35s).',
+                pacing: 'Menggunakan rekaman aktivitas sunyi diiringi Voice Over pelan dan intim.',
+                typography: 'Intimacy & Kontemplasi: Terasa seperti mendengarkan isi buku harian atau obrolan tengah malam.',
+                motion: 'Visual Sunyi + Kalimat Pembuka Pelan (0-5s) → Potongan Adegan Aktivitas + Narasi Mengalir (5-25s) → Jeda + Penutup Ngena (25-35s).',
                 sfx: 'CTA Bookmark: "Simpan buat pengingat diri sendiri pas lagi capek."'
             },
             {
@@ -1148,10 +1203,10 @@
                 category: 'Storytelling',
                 mode: 'content',
                 badgeColor: 'from-indigo-500 to-blue-600',
-                pacing: 'H (Hook — 03. "Suatu hari, ____."): Langsung lempar kejutan yang mengganggu keadaan normal di 0-3 detik pertama dengan membuka Loop (Zeigarnik) & In Medias Res.',
-                typography: 'E (Empati — 01. "Dulu ada" & 02. "Setiap hari"): Sisipkan konteks tokoh dan keresahan rutinnya pelan-pelan setelah penonton terpancing oleh Hook.',
-                motion: 'I (Isi — 04. "Gara-gara itu"): Bangun rangkaian sebab-akibat menanjak (Teknik Rantai), perkuat dengan detail spesifik (Zoom-In), dan atur ritme jeda (Tempo).',
-                sfx: 'A (Aksi — 05. "Sampai akhirnya" + CTA): Tunjukkan perubahan tokoh (Pulang Berubah), jawab tuntas janji Hook di awal, lalu tutup dengan CTA natural.'
+                pacing: 'H (Hook — 03. "Suatu hari, ____."): Ganggu keadaan normal di 0-3 detik pertama dengan membuka Loop (Zeigarnik) & In Medias Res.',
+                typography: 'E (Empati — 01. "Dulu ada" & 02. "Setiap hari"): Sisipkan konteks tokoh dan keresahan rutinnya pelan-pelan.',
+                motion: 'I (Isi — 04. "Gara-gara itu"): Bangun sebab-akibat menanjak (Teknik Rantai), perkuat dengan Detail Zoom-In & Teknik Tempo.',
+                sfx: 'A (Aksi — 05. "Sampai akhirnya" + CTA): Tokoh "Pulang Berubah", jawab janji Hook, lalu tutup dengan CTA natural.'
             },
             {
                 id: '014',
@@ -1159,10 +1214,10 @@
                 category: 'Hook & Retensi',
                 mode: 'content',
                 badgeColor: 'from-rose-600 to-pink-600',
-                pacing: 'Hindari mengejar kalimat "wah"/puitis dan hindari mulai dari awal kronologis ("kemarin gue bangun pagi..."). Gunakan 1 dari 3 Pintu Masuk: (1) Kasih Lihat Hasilnya Duluan, (2) Pertanyaan/Gap, atau (3) Tabrak Ekspektasi.',
-                typography: 'Efek Zeigarnik: Membuka pertanyaan menggantung di otak audiens ("Lah, terus gimana?") sehingga satu-satunya cara menutup loop tersebut adalah menonton sampai habis.',
-                motion: 'Detik 0-3: Buka Loop dengan 1 Pintu Masuk → Detik 3-10: Suapkan konteks In Medias Res pelan-pelan → Detik 10-25: Rantai kejadian → Detik 25-30: Tutup Loop.',
-                sfx: 'Aturan Mutlak: Hook adalah Janji. Isi cerita wajib benar-benar sampai ke hal yang dijanjikan di Hook agar kepercayaan audiens tidak jatuh.'
+                pacing: 'Gunakan 1 dari 3 Pintu Masuk: (1) Kasih Lihat Hasilnya Duluan, (2) Pertanyaan/Gap, atau (3) Tabrak Ekspektasi.',
+                typography: 'Efek Zeigarnik: Membuka pertanyaan menggantung ("Lah, terus gimana?") agar penonton bertahan sampai akhir.',
+                motion: 'Detik 0-3: Buka Loop → Detik 3-10: Konteks In Medias Res → Detik 10-25: Rantai kejadian → Detik 25-30: Tutup Loop.',
+                sfx: 'Aturan Mutlak: Hook adalah Janji. Isi cerita wajib menepati janji yang dibuka di Hook.'
             },
             {
                 id: '015',
@@ -1170,14 +1225,46 @@
                 category: '5 Babak Dramatik',
                 mode: 'movie',
                 badgeColor: 'from-amber-500 to-red-600',
-                pacing: 'Babak 1 (Setup / "Dulu ada & Setiap hari"): Perkenalkan dunia normal dan luka/keinginan tersembunyi tokoh lewat aksi visual. Babak 2 (Inciting Incident / "Suatu hari..."): Kejadian tak terduga yang merusak keseimbangan.',
-                typography: 'Babak 3 (Eskalasi Rantai Konflik / "Gara-gara itu"): Setiap keputusan tokoh memicu masalah baru yang lebih berat, diperkuat detail fisik (Zoom-In) & subteks diam.',
-                motion: 'Babak 4 (Climax): Momen pilihan tersulit saat tokoh dipaksa menghadapi ketakutan terbesarnya dengan memainkan tempo & jeda sunyi sebelum titik balik.',
-                sfx: 'Babak 5 (Resolusi / "Sampai akhirnya" — Pulang Berubah): Tokoh kembali ke rutinitas dengan cara pandang atau sikap batin yang sudah berubah secara nyata.'
+                pacing: 'Babak 1 (Setup) → Babak 2 (Inciting Incident / "Suatu hari...") → Babak 3 (Eskalasi Rantai) → Babak 4 (Climax) → Babak 5 (Resolusi / Pulang Berubah).',
+                typography: 'Subteks, Detail Zoom-In, dan Tempo/jeda hening membangun emosi tanpa pidato penjelasan.',
+                motion: 'Konflik memuncak pada pilihan tersulit tokoh di Babak 4.',
+                sfx: 'Tokoh kembali ke rutinitas dengan perubahan batin nyata (Pulang Berubah).'
+            },
+            {
+                id: '016',
+                name: '9 Lego Block: Copy dari Hati (3 Tugas)',
+                category: '9 Lego Block',
+                mode: 'copywriting',
+                badgeColor: 'from-amber-500 to-orange-600',
+                pacing: 'Susun blok mengikuti isi kepala pembeli, bukan rumus kaku; blok yang tidak menjawab apa-apa boleh dilewati.',
+                typography: 'Bikin Penasaran (Stopper, Mirror) → Bikin Percaya (Root Cause, How It Works, Why This, Proof).',
+                motion: 'Urutan blok menyesuaikan tingkat kesadaran & pertanyaan di kepala calon pembeli.',
+                sfx: 'Bikin Beli (Deal, Safe Deal tanpa timer palsu, What\'s Next).'
+            },
+            {
+                id: '017',
+                name: 'Agent Kit: Balasan Chat & Interaksi Manusiawi',
+                category: 'Agent Kit Chat',
+                mode: 'copywriting',
+                badgeColor: 'from-yellow-500 to-amber-600',
+                pacing: 'Buka dengan validasi empatik ("Wajar kok nanya/mastiin, Kak 😊") agar pembeli tidak merasa dihakimi atau ditekan.',
+                typography: 'Jelaskan nilai konkret & berikan opsi aman/lebih hemat secara transparan.',
+                motion: 'Alur obrolan terasa seperti manusia yang membantu, bukan mesin katalog.',
+                sfx: 'Tutup dengan satu pertanyaan ringan yang mengundang balasan alami.'
+            },
+            {
+                id: '018',
+                name: 'Suara Kecil Pembeli & Safe Deal',
+                category: 'Penawaran & Keberatan',
+                mode: 'copywriting',
+                badgeColor: 'from-emerald-500 to-teal-600',
+                pacing: 'Jawab suara ragu tersembunyi di kepala pembeli sebelum mereka sempat membatalkan niat.',
+                typography: 'Hindari Curse of Knowledge dan klaim berlebihan yang memicu skeptisisme.',
+                motion: 'Bangun rasa aman langkah demi langkah hingga keputusan terasa wajar.',
+                sfx: 'Safe Deal yang menenangkan & langkah lanjut yang jelas.'
             }
         ];
 
-        // Load from localStorage and merge new default formulas without deleting user's custom ones
         const storedStyles = JSON.parse(localStorage.getItem('contentBrainFormulas'));
         let styles = [...defaultStyles];
         if (storedStyles && Array.isArray(storedStyles)) {
@@ -1189,7 +1276,6 @@
             }
         }
 
-        // Comprehensive Category Lists per Studio Mode
         const contentCategories = [
             'Hook & Retensi',
             'Storytelling',
@@ -1226,13 +1312,22 @@
             'Dokumenter Pendek / Esai Visual'
         ];
 
+        const copywritingCategories = [
+            '9 Lego Block',
+            'Agent Kit Chat',
+            'Penawaran & Keberatan',
+            'Sales Page & Landing Page',
+            'Caption Jualan & WA',
+            'Soft-Selling Video Script',
+            'Follow-Up & Closing'
+        ];
+
         let selectedStyleId = styles.length > 0 ? styles[0].id : '';
         let currentFilter = 'ALL';
-        let studioMode = 'content'; // 'content' | 'movie'
+        let studioMode = 'content'; // 'content' | 'movie' | 'copywriting'
         let currentVideoObjectUrl = null;
         let pendingDeleteId = null;
 
-        // Toggle Cheat Sheet Drawer in Gallery
         function toggleCheatSheet() {
             const body = document.getElementById('cheatSheetBody');
             const btn = document.getElementById('toggleCheatBtn');
@@ -1247,7 +1342,6 @@
             }
         }
 
-        // IndexedDB Helper for Local Video Storage
         function openVideoDB() {
             return new Promise((resolve, reject) => {
                 const request = indexedDB.open('ContentBrainVideoDB', 1);
@@ -1296,63 +1390,74 @@
             }
         }
 
-        // Helper: Return formulas filtered strictly by active Studio Mode
         function getActiveModeStyles() {
             if (studioMode === 'movie') {
                 return styles.filter(s => s.mode === 'movie' || (!s.mode && (movieCategories.includes(s.category) || s.category.includes('Short Movie'))));
             }
-            return styles.filter(s => s.mode === 'content' || (!s.mode && !movieCategories.includes(s.category) && !s.category.includes('Short Movie')));
+            if (studioMode === 'copywriting') {
+                return styles.filter(s => s.mode === 'copywriting' || copywritingCategories.includes(s.category));
+            }
+            return styles.filter(s => (!s.mode && !movieCategories.includes(s.category) && !s.category.includes('Short Movie') && !copywritingCategories.includes(s.category)) || s.mode === 'content');
         }
 
-        // Populate Category Datalist in Tab 1 based on active Mode
         function populateCategoryDropdown() {
             const catList = document.getElementById('categoryPresets');
             const catInput = document.getElementById('newStyleCategory');
             if (!catList) return;
-            const list = studioMode === 'movie' ? movieCategories : contentCategories;
+            const list = studioMode === 'movie' ? movieCategories : (studioMode === 'copywriting' ? copywritingCategories : contentCategories);
             catList.innerHTML = list.map(cat => `<option value="${cat}">`).join('');
             if (catInput) catInput.value = '';
         }
 
-        // Compute Next Available Formula Code
         function getNextFormulaCode() {
             const nums = styles.map(s => parseInt(s.id, 10)).filter(n => !isNaN(n));
             const maxNum = nums.length > 0 ? Math.max(...nums) : 0;
             return String(maxNum + 1).padStart(3, '0');
         }
 
-        // Render Dynamic Filter Pills in Gallery
         function renderFilterPills() {
             const container = document.getElementById('filterPillsContainer');
             if (!container) return;
             const modeStyles = getActiveModeStyles();
             const activeCats = [...new Set(modeStyles.map(s => s.category))];
             
-            let html = `<button onclick="filterStyles('ALL')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium ${currentFilter === 'ALL' ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'}">Semua (${modeStyles.length})</button>`;
+            let html = `<button type="button" onclick="filterStyles('ALL')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium ${currentFilter === 'ALL' ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'}">Semua (${modeStyles.length})</button>`;
             activeCats.forEach(cat => {
                 const isActive = currentFilter === cat;
-                html += `<button onclick="filterStyles('${cat.replace(/'/g, "\\'")}')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium ${isActive ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'}">${cat}</button>`;
+                html += `<button type="button" onclick="filterStyles('${cat.replace(/'/g, "\\'")}')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium ${isActive ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'}">${cat}</button>`;
             });
             container.innerHTML = html;
         }
 
-        // Switch Studio Mode (Konten Medsos vs Short Movie)
         function setStudioMode(mode) {
             studioMode = mode;
             const btnContent = document.getElementById('mode-btn-content');
             const btnMovie = document.getElementById('mode-btn-movie');
+            const btnCopy = document.getElementById('mode-btn-copywriting');
             const analysisSelect = document.getElementById('analysisFocus');
             const bsGoalSelect = document.getElementById('bsGoal');
+            const hookLabBox = document.getElementById('hookLabBox');
+            const spineLabBox = document.getElementById('spineLabBox');
+            const legoKitBox = document.getElementById('legoKitBox');
 
             populateCategoryDropdown();
             currentFilter = 'ALL';
             pendingDeleteId = null;
 
+            btnContent.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+            btnContent.classList.add('text-slate-400');
+            btnMovie.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+            btnMovie.classList.add('text-slate-400');
+            btnCopy.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow');
+            btnCopy.classList.add('text-slate-400');
+
             if (mode === 'movie') {
                 btnMovie.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
                 btnMovie.classList.remove('text-slate-400');
-                btnContent.classList.remove('bg-indigo-600', 'text-white', 'shadow');
-                btnContent.classList.add('text-slate-400');
+                document.getElementById('modeBadge').textContent = '5 Babak • Pulang Berubah';
+                if (hookLabBox) hookLabBox.classList.remove('hidden');
+                if (spineLabBox) spineLabBox.classList.remove('hidden');
+                if (legoKitBox) legoKitBox.classList.add('hidden');
 
                 document.getElementById('trainerTitle').textContent = 'Bedah Struktur 5 Babak Dramatik & Adegan Film';
                 document.getElementById('trainerSubtitle').textContent = 'Gunakan prompt di bawah untuk menyuruh Gemini membedah peta 5 babak, momen "Suatu hari..." (Inciting Incident), subteks dialog, dan transformasi "Pulang Berubah".';
@@ -1373,7 +1478,7 @@
                 document.getElementById('bsTitle').textContent = 'Diskusi Premis, Karakter & Konflik Film';
                 document.getElementById('bsSubtitle').textContent = 'Punya ide cerita mentah atau premis yang masih menggantung? Curhatin di sini, Gemini bantu merancang 5 Babak Dramatik, profil tokoh, hingga perubahan "Pulang Berubah".';
                 document.getElementById('bsLabelDump').textContent = '1. Tumpahkan Premis / Ide Cerita / Konflik Tokoh';
-                document.getElementById('bsStoryDump').placeholder = 'Tulis ide ceritamu bebas... Misal: Dua sahabat lama ketemu lagi di stasiun kereta setelah 5 tahun nggak kontakan, padahal salah satunya nyimpen rahasia besar...';
+                document.getElementById('bsStoryDump').placeholder = 'Tulis ide ceritamu bebas... Misal: Dua sahabat lama ketemu lagi di stasiun kereta setelah 5 tahun nggak kontakan...';
                 document.getElementById('bsLabelAud').textContent = '2. Genre Film & Target Durasi';
                 document.getElementById('bsAudience').placeholder = 'Contoh: Drama Keluarga (3-5 menit), Thriller Psikologis (5-8 menit)...';
 
@@ -1395,19 +1500,64 @@
                 document.getElementById('lblSpineValue').textContent = 'Babak 3–4 — Eskalasi Rantai Konflik & Climax (04. Gara-gara itu ____)';
                 document.getElementById('lblSpineAction').textContent = 'Babak 5 — Resolusi / Pulang Berubah (05. Sampai akhirnya ____)';
                 document.getElementById('atmLabelDiscussion').textContent = '3. Hasil Diskusi Premis, Sinopsis & Treatment (Dari Tab 4)';
-                document.getElementById('atmDiscussionResult').placeholder = 'Hasil brainstorming premis/treatment dari Tab 4 akan masuk ke sini...';
                 document.getElementById('atmLabelAngle').textContent = '4. Profil Tokoh, Latar Lokasi & Konflik Batin';
-                document.getElementById('atmPersonalAngle').placeholder = 'Contoh: Tokoh Raka (25, pendiam) & Bapak (58, keras kepala). Lokasi di ruang tunggu stasiun malam hari. Raka mau pamit merantau jauh tapi nggak tega...';
                 document.getElementById('atmLabelTone').textContent = '5. Gaya Dialog & Akting';
                 document.getElementById('atmLabelCta').textContent = '7. Arah Ending Adegan (Opsional)';
-                document.getElementById('atmCta').placeholder = 'Contoh: Open ending sunyi / Twist di 30 detik terakhir';
                 document.getElementById('atmOutputTag').textContent = 'Prompt Penulis Skenario Film (INT./EXT. + 5 Babak + Subteks)';
-                document.getElementById('atmOutputDesc').textContent = 'Prompt ini menyuruh Gemini menulis skenario standar film (Scene Heading, Action Visual, Subtext Akting, Peta 5 Babak, dan Dialog Natural tanpa narator kaku).';
+                document.getElementById('atmOutputDesc').textContent = 'Prompt ini menyuruh Gemini menulis skenario standar film (Scene Heading, Action Visual, Subtext Akting, Peta 5 Babak, dan Dialog Natural).';
+            } else if (mode === 'copywriting') {
+                btnCopy.classList.add('bg-emerald-500', 'text-slate-950', 'shadow');
+                btnCopy.classList.remove('text-slate-400');
+                document.getElementById('modeBadge').textContent = '9 Lego Block • Agent Kit';
+                if (hookLabBox) hookLabBox.classList.add('hidden');
+                if (spineLabBox) spineLabBox.classList.add('hidden');
+                if (legoKitBox) legoKitBox.classList.remove('hidden');
+
+                document.getElementById('trainerTitle').textContent = 'Bedah Copywriting, 9 Lego Block & Balasan Chat Agent Kit';
+                document.getElementById('trainerSubtitle').textContent = 'Analisa halaman jualan, caption, skrip jualan, atau chat pembeli ("kemahalan / ragu") berdasarkan isi kepala pembeli & prinsip Copy dari Hati.';
+                document.getElementById('trainerHint').textContent = 'Paste teks sales page, caption, skrip jualan, atau percakapan chat pembeli ke Gemini, lalu kirim prompt ini:';
+
+                analysisSelect.innerHTML = `
+                    <option value="copy_lego">Bedah 9 Lego Block (Bikin Penasaran, Percaya, Beli) & Suara Pembeli</option>
+                    <option value="copy_agent_kit">Bandingkan Balas Chat Tanpa Agent Kit vs Pakai Agent Kit</option>
+                    <option value="copy_objection">Bedah Keberatan Pembeli ("Kemahalan / Ragu") & Safe Deal</option>
+                `;
+
+                document.getElementById('galleryTitle').textContent = 'Katalog Formula Copywriting & Agent Kit';
+                document.getElementById('gallerySubtitle').textContent = 'Pola susunan 9 Lego Block, interaksi empatik Agent Kit, dan penawaran tanpa paksaan.';
+
+                document.getElementById('bsTag').textContent = 'Copy Lab • Isi Kepala Pembeli & Keberatan';
+                document.getElementById('bsTitle').textContent = 'Diskusi Produk, Pembeli & Agent Kit';
+                document.getElementById('bsSubtitle').textContent = 'Ceritakan produk/jasa dan keberatan pembeli (misal bilang kemahalan atau ragu) agar Gemini menyusun blok yang pas.';
+                document.getElementById('bsLabelDump').textContent = '1. Ceritakan Produk/Jasa & Situasi / Keberatan Pembeli';
+                document.getElementById('bsStoryDump').placeholder = 'Misal: Jual kue ulang tahun custom 350rb (ada ukuran kecil 220rb), pembeli bilang "kok mahal ya kak?"...';
+                document.getElementById('bsLabelAud').textContent = '2. Siapa Pembelinya & Apa Kekhawatiran Utamanya?';
+                document.getElementById('bsAudience').placeholder = 'Contoh: Pembeli kado ulang tahun, khawatir desain nggak sesuai atau keburu basi...';
+
+                bsGoalSelect.innerHTML = `
+                    <option value="copy_lego_map">Susun Blok Lego yang Relevan (Bikin Penasaran, Percaya, Beli)</option>
+                    <option value="copy_agent_reply">Racik Balasan Chat Manusiawi Ala Agent Kit (Empatik + Nilai + Tanya Ringan)</option>
+                    <option value="copy_head_voice">Gali Suara Kecil di Kepala Pembeli & Cara Menjawabnya</option>
+                `;
+
+                document.getElementById('atmTag').textContent = 'Copy dari Hati • 9 Lego Block & Agent Kit';
+                document.getElementById('atmTitle').textContent = 'Racik Copywriting & Balasan Chat Agent Kit';
+                document.getElementById('atmSubtitle').textContent = 'Pilih blok Lego yang menjawab kepala pembeli dan atur alur balasan chat empatik ala Agent Kit.';
+                document.getElementById('atmLabelTopic').textContent = '2. Produk / Jasa / Konteks Chat Pembeli';
+                document.getElementById('atmTopic').placeholder = 'Contoh: Kue ulang tahun custom 350rb, pembeli chat "kok mahal ya kak?"';
+                document.getElementById('atmLabelDiscussion').textContent = '3. Hasil Diskusi Pembeli & Keberatan (Dari Tab 4)';
+                document.getElementById('atmLabelAngle').textContent = '4. Detail Nilai, Paket/Opsi & Keunggulan Nyata';
+                document.getElementById('atmLabelTone').textContent = '5. Gaya Sapaan & Nada Bicara';
+                document.getElementById('atmLabelCta').textContent = '7. Pertanyaan Ringan Penutup / Langkah Lanjut';
+                document.getElementById('atmOutputTag').textContent = 'Prompt Copywriting 9 Lego Block & Agent Kit';
+                document.getElementById('atmOutputDesc').textContent = 'Prompt ini menghasilkan balasan chat/copywriting empatik yang wajar, jelas nilainya, dan mengundang balasan tanpa memaksa.';
             } else {
                 btnContent.classList.add('bg-indigo-600', 'text-white', 'shadow');
                 btnContent.classList.remove('text-slate-400');
-                btnMovie.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
-                btnMovie.classList.add('text-slate-400');
+                document.getElementById('modeBadge').textContent = 'HEIA • 5 Kalimat';
+                if (hookLabBox) hookLabBox.classList.remove('hidden');
+                if (spineLabBox) spineLabBox.classList.remove('hidden');
+                if (legoKitBox) legoKitBox.classList.add('hidden');
 
                 document.getElementById('trainerTitle').textContent = 'Bedah Strategi & Psikologi Konten';
                 document.getElementById('trainerSubtitle').textContent = 'Gunakan prompt di bawah untuk menyuruh Gemini menganalisa struktur hook (Open Loop & In Medias Res), Wadah HEIA, 5 Kalimat, serta 3 Teknik Penguat.';
@@ -1429,9 +1579,9 @@
                 document.getElementById('bsTitle').textContent = 'Diskusi Ide & Cerita Mentah';
                 document.getElementById('bsSubtitle').textContent = 'Lagi buntu atau punya banyak cerita berantakan di kepala? Tumpahkan aja di sini, biar Gemini bantu merumuskan topik utama, Wadah HEIA, dan Pintu Masuk Hook yang pas.';
                 document.getElementById('bsLabelDump').textContent = '1. Tumpahkan Cerita / Keresahan / Kejadian Mentahmu';
-                document.getElementById('bsStoryDump').placeholder = 'Tulis bebas aja kayak lagi curhat ke teman... Misal: Kepikiran bikin cerita soal anak rantau yang tiap ditelpon ibunya selalu bilang "aman bu, baru makan enak", padahal di kos lagi ngirit banget...';
+                document.getElementById('bsStoryDump').placeholder = 'Tulis bebas aja kayak lagi curhat ke teman...';
                 document.getElementById('bsLabelAud').textContent = '2. Niche Akun / Siapa Penontonmu?';
-                document.getElementById('bsAudience').placeholder = 'Contoh: Anak rantau, pekerja kantoran, freelancer desain, ibu muda...';
+                document.getElementById('bsAudience').placeholder = 'Contoh: Anak rantau, pekerja kantoran, freelancer desain...';
 
                 bsGoalSelect.innerHTML = `
                     <option value="heia_spine">Susun ke Wadah HEIA + 5 Kalimat & 3 Pintu Masuk Hook</option>
@@ -1451,12 +1601,9 @@
                 document.getElementById('lblSpineValue').textContent = 'I — Isi / Value (04. Gara-gara itu ____)';
                 document.getElementById('lblSpineAction').textContent = 'A — Aksi / Pulang Berubah (05. Sampai akhirnya ____)';
                 document.getElementById('atmLabelDiscussion').textContent = '3. Hasil Diskusi & Konsep Terpilih (Dari Tab 4)';
-                document.getElementById('atmDiscussionResult').placeholder = 'Otomatis terisi saat kamu klik "Bawa Hasil Diskusi Ini ke Tab 5", atau bisa kamu edit langsung di sini...';
                 document.getElementById('atmLabelAngle').textContent = '4. Bumbu Cerita / Pengalaman Nyata (Biar Nggak Kaku)';
-                document.getElementById('atmPersonalAngle').placeholder = 'Tulis detail kecil yang nyata. Misal: Waktu itu saldo tinggal 15 ribu pas tanggal 24, akhirnya mutusin nyatet pengeluaran pakai kertas struk...';
                 document.getElementById('atmLabelTone').textContent = '5. Gaya Bahasa & Tutur';
                 document.getElementById('atmLabelCta').textContent = '7. Target CTA / Ajakan (Opsional)';
-                document.getElementById('atmCta').placeholder = 'Contoh: Ajak komen pengalaman serupa / Save video ini';
                 document.getElementById('atmOutputTag').textContent = 'Prompt Penulis Naskah & Dialog Anti-AI';
                 document.getElementById('atmOutputDesc').textContent = 'Prompt ini sudah terintegrasi dengan Wadah HEIA, 5 Kalimat, 3 Teknik Penguat, Anatomi Hook (Open Loop + In Medias Res + Janji), dan Anti-AI Guardrails.';
             }
@@ -1479,20 +1626,21 @@
             updateCountBadge();
         }
 
-        // Fill sample raw story in Tab 3 for instant testing
         function fillSampleBrainstorm() {
             if (studioMode === 'movie') {
-                document.getElementById('bsStoryDump').value = 'Bapak (58) selalu nyisihin sepiring nasi hangat di meja makan setiap malam padahal anaknya, Raka (25), udah 2 tahun merantau dan jarang pulang. Malam ini Raka pulang mendadak tanpa ngabarin karena baru aja di-PHK, tapi dia gengsi ngaku dan pura-pura bawa oleh-oleh mahal pakai sisa tabungan terakhirnya.';
+                document.getElementById('bsStoryDump').value = 'Bapak (58) selalu nyisihin sepiring nasi hangat di meja makan setiap malam padahal anaknya, Raka (25), udah 2 tahun merantau dan jarang pulang. Malam ini Raka pulang mendadak tanpa ngabarin karena baru aja di-PHK, tapi dia gengsi ngaku.';
                 document.getElementById('bsAudience').value = 'Drama Keluarga & Melankolis (Durasi 4-5 menit)';
+            } else if (studioMode === 'copywriting') {
+                document.getElementById('bsStoryDump').value = 'Jual kue ulang tahun custom harga 350rb (sudah termasuk desain bebas sesuai request, dibuat H-1 biar fresh, gratis lilin & kartu ucapan; ada ukuran kecil 220rb). Pembeli chat: "kok mahal ya kak?"';
+                document.getElementById('bsAudience').value = 'Pembeli kue ulang tahun custom yang sensitif harga & butuh kepastian hasil';
             } else {
-                document.getElementById('bsStoryDump').value = 'Tanggal 25 bulan lalu klien terbesar gue tiba-tiba batalin kontrak di hari yang sama pas gue harus bayar gaji tim dan cicilan. Awalnya panik parah dan ngerasa gagal, tapi gara-gara kejadian itu gue sadar selama ini terlalu bergantung sama 1 klien dan sistem kerja gue berantakan. Bulan depannya malah dapet 4 klien baru yang jauh lebih sehat.';
+                document.getElementById('bsStoryDump').value = 'Tanggal 25 bulan lalu klien terbesar gue tiba-tiba batalin kontrak di hari yang sama pas gue harus bayar gaji tim dan cicilan. Awalnya panik parah, tapi gara-gara kejadian itu gue sadar selama ini terlalu bergantung sama 1 klien. Bulan depannya malah dapet 4 klien baru.';
                 document.getElementById('bsAudience').value = 'Freelancer, kreator jasa kreatif & pebisnis pemula';
             }
             generateBrainstormPrompt();
-            showToast('Contoh cerita mentah diisi! Klik "Salin Prompt Diskusi" untuk mulai ngobrol dengan Gemini.');
+            showToast('Contoh diisi! Klik "Salin Prompt Diskusi" untuk mulai ngobrol dengan Gemini.');
         }
 
-        // Update Analyzer Prompt based on focus & mode
         function updateAnalyzerPrompt() {
             const focusEl = document.getElementById('analysisFocus');
             const outEl = document.getElementById('analyzerPromptText');
@@ -1503,36 +1651,43 @@
 
             if (studioMode === 'movie') {
                 if (focus === 'movie_5act') {
-                    prompt = `Bertindaklah sebagai Sutradara & Story Editor Film Pendek. Bedah film/adegan referensi ini menggunakan kerangka Peta 5 Babak Dramatik & 5 Kalimat (Story Spine):\n\n1. BABAK 1 — SETUP ("Dulu ada ____" & "Setiap hari ____"): Bagaimana dunia normal dan luka/keinginan batin tokoh diperkenalkan secara visual?\n2. BABAK 2 — INCITING INCIDENT ("Suatu hari, ____"): Kejadian gangguan apa yang memicu cerita mulai bergerak?\n3. BABAK 3 — ESKALASI RANTAI KONFLIK ("Gara-gara itu ____"): Bagaimana sebab-akibat berlapis (Teknik Rantai) membuat masalah makin membesar?\n4. BABAK 4 — CLIMAX: Momen pilihan tersulit apa yang dihadapi tokoh, dan bagaimana Detail Zoom-In serta Tempo/jeda hening dimainkan?\n5. BABAK 5 — RESOLUSI ("Sampai akhirnya ____" — PULANG BERUBAH): Perubahan sikap atau cara pandang nyata apa yang terjadi pada tokoh di akhir?\n\nRangkum dalam blueprint teknis yang siap saya tiru untuk naskah film pendek saya.`;
+                    prompt = `Bertindaklah sebagai Sutradara & Story Editor Film Pendek. Bedah film/adegan referensi ini menggunakan kerangka Peta 5 Babak Dramatik & 5 Kalimat (Story Spine):\n\n1. BABAK 1 — SETUP ("Dulu ada ____" & "Setiap hari ____")\n2. BABAK 2 — INCITING INCIDENT ("Suatu hari, ____")\n3. BABAK 3 — ESKALASI RANTAI KONFLIK ("Gara-gara itu ____" + Detail Zoom-In)\n4. BABAK 4 — CLIMAX (Tempo & jeda hening)\n5. BABAK 5 — RESOLUSI ("Sampai akhirnya ____" — PULANG BERUBAH)\n\nRangkum dalam blueprint teknis yang siap saya tiru.`;
                 } else if (focus === 'movie_full') {
-                    prompt = `Bertindaklah sebagai Sutradara & Penulis Skenario Film Pendek profesional. Analisa video/adegan film referensi ini secara mendalam untuk dijadikan Blueprint Struktur Dramatik:\n\n1. PREMI & SETUP (0-20% Durasi): Bagaimana tokoh utama dan konflik batinnya diperkenalkan tanpa eksposisi kaku?\n2. SUBTEKS & PSIKOLOGI KARAKTER: Apa yang sebenarnya dirasakan tokoh vs apa yang mereka ucapkan?\n3. ESKALASI KONFLIK & VISUAL STORYTELLING: Bagaimana ketegangan atau emosi dibangun lewat gestur, benda, dan framing?\n4. CLIMAX & RESOLUSI ENDING: Bagaimana titik balik emosionalnya dieksekusi?\n\nTuliskan dalam poin-poin teknis yang jelas agar bisa saya tiru polanya untuk naskah film pendek saya.`;
+                    prompt = `Bertindaklah sebagai Sutradara & Penulis Skenario Film Pendek. Analisa video/adegan film referensi ini untuk dijadikan Blueprint Struktur Dramatik (Premis, Subteks, Eskalasi Konflik, Climax, dan Resolusi).`;
                 } else if (focus === 'movie_opening') {
-                    prompt = `Analisa khusus 30 detik pertama (Opening Scene & Inciting Incident "Suatu hari...") dari film pendek referensi ini:\n1. Bagaimana adegan pembuka langsung mengunci rasa penasaran penonton (Open Loop)?\n2. Informasi visual dan atmosfer suara (diegetic sound) apa yang langsung membangun mood?\n3. Pertanyaan dramatik (dramatic question) apa yang muncul di kepala penonton sejak detik awal?`;
+                    prompt = `Analisa 30 detik pertama (Opening Scene & Inciting Incident "Suatu hari...") dari film pendek referensi ini dan bagaimana rasa penasaran penonton dibuka.`;
                 } else if (focus === 'movie_dialogue') {
-                    prompt = `Bedah khusus kualitas dialog dan subteks dalam adegan film ini:\n1. Mengapa dialog antar tokoh terasa alami dan tidak seperti robot/teater kaku?\n2. Di bagian mana tokoh menggunakan jeda diam (silence/tempo) atau tindakan fisik untuk menggantikan kata-kata?\n3. Contoh baris dialog paling kuat beserta subteks tersembunyinya.`;
+                    prompt = `Bedah kualitas dialog, subteks, dan jeda diam/tindakan fisik dalam adegan film referensi ini.`;
                 } else {
-                    prompt = `Bedah struktur Climax, Twist, dan Ending ("Pulang Berubah") dari film referensi ini:\n1. Petunjuk halus (foreshadowing) apa yang ditanam sejak awal menuju ending?\n2. Bagaimana pacing dan emosi memuncak tepat sebelum akhir?\n3. Mengapa ending-nya meninggalkan kesan mendalam bagi penonton?`;
+                    prompt = `Bedah struktur Climax, Twist, dan Ending ("Pulang Berubah") dari film referensi ini.`;
+                }
+            } else if (studioMode === 'copywriting') {
+                if (focus === 'copy_lego') {
+                    prompt = `Bertindaklah sebagai Copywriter ahli kerangka "Copy dari Hati" (9 Lego Block dalam 3 Tugas: Bikin Penasaran [Stopper, Mirror], Bikin Percaya [Root Cause, How It Works, Why This, Proof], Bikin Beli [Deal, Safe Deal, What's Next]). Bedah materi copywriting/jualan ini dan tunjukkan blok mana yang sudah kuat, mana yang bertele-tele, serta suara kecil di kepala pembeli.`;
+                } else if (focus === 'copy_agent_kit') {
+                    prompt = `Bandingkan cara membalas chat/keberatan pembeli secara kaku/transaksional ("tanpa Agent Kit") vs balasan empatik yang wajar, jelas nilainya, dan menutup dengan pertanyaan ringan ("pakai Agent Kit") berdasarkan konteks yang saya lampirkan.`;
+                } else {
+                    prompt = `Bedah keberatan pembeli (seperti "kemahalan" atau ragu) pada materi ini, lalu susun ulang pesan yang menenangkan tanpa memaksa atau memakai hitung mundur palsu.`;
                 }
             } else {
                 if (focus === 'heia_spine') {
-                    prompt = `Bertindaklah sebagai Creative Strategist & Storyteller ahli kerangka "The Art of Story Telling". Bedah video/konten referensi ini menggunakan rumus Wadah HEIA + Isi 5 Kalimat (Story Spine) + 3 Teknik Penguat:\n\n1. H — HOOK (03. "Suatu hari, ____." — Nyawa Cerita): Bagaimana kreator mengganggu keadaan normal di 0-3 detik pertama? Pintu masuk mana yang dipakai (Kasih Lihat Hasil Duluan / Pertanyaan Gap / Tabrak Ekspektasi)? Apakah berhasil membuka Loop (Efek Zeigarnik) & In Medias Res?\n2. E — EMPATI (01. "Dulu ada ____" & 02. "Setiap hari ____"): Bagaimana konteks tokoh dan keresahan rutinnya disisipkan agar penonton merasa "ini gue banget"?\n3. I — ISI / VALUE (04. "Gara-gara itu ____" + 3 Teknik Penguat): Analisa bagaimana kreator memakai Teknik Rantai (sebab-akibat menanjak), Teknik Detail (zoom-in hal kecil nyata), dan Teknik Tempo (pacing & jeda).\n4. A — AKSI (05. "Sampai akhirnya ____" + CTA): Bagaimana tokoh "Pulang Berubah", apakah janji Hook ditepati tuntas (anti-clickbait), dan bagaimana CTA-nya dirangkai?\n\nTuliskan dalam blueprint praktis yang siap saya tiru (ATM).`;
+                    prompt = `Bertindaklah sebagai Creative Strategist & Storyteller ahli kerangka "The Art of Story Telling". Bedah video/konten referensi ini menggunakan rumus Wadah HEIA + Isi 5 Kalimat (Story Spine) + 3 Teknik Penguat:\n\n1. H — HOOK (03. "Suatu hari, ____."): Pintu masuk mana yang dipakai (Hasil Duluan / Pertanyaan Gap / Tabrak Ekspektasi), efek Zeigarnik & In Medias Res.\n2. E — EMPATI (01. "Dulu ada ____" & 02. "Setiap hari ____")\n3. I — ISI / VALUE (04. "Gara-gara itu ____"): Teknik Rantai, Detail Zoom-In, dan Teknik Tempo.\n4. A — AKSI (05. "Sampai akhirnya ____" + CTA): Prinsip "Pulang Berubah" & menepati janji Hook.`;
                 } else if (focus === 'hook_loop') {
-                    prompt = `Bedah khusus anatomi HOOK dari konten referensi ini berdasarkan prinsip "Hook Bukan Kalimat Keren, Tapi Loop yang Kebuka":\n\n1. EFEK ZEIGARNIK (BUKA LOOP): Pertanyaan spesifik apa yang langsung terbuka di kepala penonton (misal: "Lah, terus gimana?")?\n2. TEKNIK IN MEDIAS RES: Bagian awal membosankan apa yang berhasil dipotong sehingga cerita langsung mulai dari tengah kejadian penting?\n3. PINTU MASUK HOOK: Dari 3 pintu masuk (01. Kasih Lihat Hasilnya Duluan, 02. Buka dengan Pertanyaan/Gap, 03. Tabrak Ekspektasi), mana yang dipakai dan bagaimana polanya?\n4. VALIDASI JANJI HOOK: Bagaimana isi video menepati janji yang dibuka di Hook tanpa terasa clickbait?`;
+                    prompt = `Bedah khusus anatomi HOOK dari konten referensi ini: Efek Zeigarnik (Buka Loop), In Medias Res, 3 Pintu Masuk Hook, dan validasi janji Hook (anti-clickbait).`;
                 } else if (focus === 'full') {
-                    prompt = `Bertindaklah sebagai Creative Strategist & Viral Content Analyst. Bedah video/konten referensi ini secara mendalam untuk dijadikan Formula Konten:\n\n1. HOOK 3 DETIK PERTAMA: Kalimat pembuka, visual, atau pattern interrupt apa yang menghentikan scroll?\n2. STRUKTUR ALUR & RETENSI: Bagaimana alur cerita/informasi disusun detik demi detik agar penonton betah sampai akhir?\n3. PSIKOLOGI AUDIENS & EMOSI: Pain point, keinginan, atau emosi apa yang disentuh?\n4. POLA CTA (CALL TO ACTION): Bagaimana kreator memancing komentar, save, atau share secara halus?\n\nRangkum dalam pola terstruktur yang siap saya tiru (ATM) untuk niche saya.`;
+                    prompt = `Bedah video/konten referensi ini secara mendalam: Hook 3 detik pertama, struktur alur & retensi, psikologi emosi audiens, dan pola CTA.`;
                 } else if (focus === 'hook') {
-                    prompt = `Bedah khusus 3 detik pertama (Hook & Retention) dari konten referensi ini:\n1. Apa kalimat/teks pertama yang muncul di layar?\n2. Jenis hook apa yang dipakai (Contrarian, Curiosity Gap, Relatable Pain, atau In Media Res)?\n3. Bagaimana transisi dari hook ke isi utama agar penonton tidak drop-off di detik ke-4?`;
+                    prompt = `Bedah khusus 3 detik pertama (Hook & Retention) dan transisi ke bagian isi agar penonton tidak drop-off.`;
                 } else if (focus === 'psychology') {
-                    prompt = `Bedah sisi psikologi dan pemicu emosi dari konten ini:\n1. Siapa target audiens spesifik yang langsung merasa "ini gue banget"?\n2. Ketakutan, keresahan terpendam (unspoken truth), atau harapan apa yang disentuh?\n3. Mengapa penonton terdorong untuk membagikan (share) atau menyimpan (save) konten ini?`;
+                    prompt = `Bedah sisi psikologi, target audiens, pain point/unspoken truth, dan pemicu share/save dari konten ini.`;
                 } else {
-                    prompt = `Bertindaklah sebagai Content Auditor yang jujur dan tajam. Evaluasi konten saya ini untuk mencari tahu kenapa retensi/views-nya kurang maksimal:\n1. Apakah 3 detik pertamanya terjebak memulai dari bagian paling membosankan (kronologis dari awal) dan gagal membuka Loop (Efek Zeigarnik)?\n2. Di detik ke berapa penonton kemungkinan besar bosan dan melakukan swipe?\n3. Berikan 3 opsi perbaikan Hook menggunakan 3 Pintu Masuk (Kasih Lihat Hasil Duluan, Pertanyaan/Gap, dan Tabrak Ekspektasi) yang tetap menepati isi video.`;
+                    prompt = `Evaluasi konten saya ini: apakah 3 detik pertamanya memotong basa-basi & membuka Loop? Berikan 3 opsi perbaikan Hook menggunakan 3 Pintu Masuk.`;
                 }
             }
 
             outEl.value = prompt;
         }
 
-        // Render Formula Cards in Gallery
         function renderGallery() {
             const grid = document.getElementById('styleGrid');
             if (!grid) return;
@@ -1546,7 +1701,7 @@
                 grid.innerHTML = `
                     <div class="col-span-full bg-slate-900/60 border border-dashed border-slate-800 rounded-2xl p-8 text-center">
                         <p class="text-sm text-slate-400">Belum ada formula di kategori ini.</p>
-                        <button onclick="switchTab('trainer')" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">+ Tambah Formula Baru</button>
+                        <button type="button" onclick="switchTab('trainer')" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">+ Tambah Formula Baru</button>
                     </div>
                 `;
                 return;
@@ -1583,7 +1738,6 @@
             }).join('');
         }
 
-        // Filter Gallery by Category
         function filterStyles(category) {
             currentFilter = category;
             pendingDeleteId = null;
@@ -1591,7 +1745,6 @@
             renderGallery();
         }
 
-        // Select Formula and Display Full Breakdown + Video Player
         async function selectStyle(id) {
             const preview = document.getElementById('selectedStylePreview');
             const badge = document.getElementById('selectedCodeBadge');
@@ -1645,26 +1798,25 @@
                         <h4 class="text-base font-bold text-white mt-0.5">${style.name}</h4>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
-                        <span class="font-bold text-amber-400 block mb-1">${studioMode === 'movie' ? '1. Setup & Hook Awal ("Suatu hari..."):' : '1. Hook & Pembuka ("Suatu hari..."):'}</span>
+                        <span class="font-bold text-amber-400 block mb-1">1. Pembuka / Blok Awal:</span>
                         <p class="text-slate-300 whitespace-pre-line">${style.pacing}</p>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
-                        <span class="font-bold text-pink-400 block mb-1">${studioMode === 'movie' ? '2. Subteks & Psikologi Karakter:' : '2. Empati, Psikologi & Trigger Emosi:'}</span>
+                        <span class="font-bold text-pink-400 block mb-1">2. Psikologi / Empati / Subteks:</span>
                         <p class="text-slate-300 whitespace-pre-line">${style.typography}</p>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
-                        <span class="font-bold text-emerald-400 block mb-1">${studioMode === 'movie' ? '3. Eskalasi Rantai Konflik & Climax:' : '3. Isi / Value & 3 Teknik Penguat:'}</span>
+                        <span class="font-bold text-emerald-400 block mb-1">3. Alur &amp; Penguat:</span>
                         <p class="text-slate-300 whitespace-pre-line">${style.motion}</p>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
-                        <span class="font-bold text-cyan-400 block mb-1">${studioMode === 'movie' ? '4. Resolusi ("Pulang Berubah") & Resonansi:' : '4. Aksi ("Pulang Berubah") & Pola CTA:'}</span>
+                        <span class="font-bold text-cyan-400 block mb-1">4. Penutup / Resolusi / CTA:</span>
                         <p class="text-slate-300 whitespace-pre-line">${style.sfx}</p>
                     </div>
                 </div>
             `;
         }
 
-        // Delete Formula (2-step inline confirmation without confirm())
         async function deleteFormula(id) {
             if (!id) return;
             if (pendingDeleteId !== id) {
@@ -1701,7 +1853,6 @@
             showToast(`Formula #${id} berhasil dihapus dari katalog.`);
         }
 
-        // Save New Formula to LocalStorage & Video to IndexedDB
         async function saveNewStyle(e) {
             e.preventDefault();
             const code = document.getElementById('newStyleCode').value.trim().padStart(3, '0');
@@ -1739,8 +1890,8 @@
                 badgeColor: randomColor,
                 pacing: blueprintRaw,
                 typography: 'Tersimpan dari hasil bedah strategi Gemini.',
-                motion: 'Ikuti alur struktur hook hingga resolusi pada catatan utama.',
-                sfx: 'Gunakan CTA/Ending yang selaras dengan emosi target.',
+                motion: 'Ikuti alur struktur hingga resolusi pada catatan utama.',
+                sfx: 'Sesuaikan penutup/CTA dengan konteks target.',
                 videoUrl: videoUrlInput || '',
                 hasLocalVideo: hasLocalVideo
             };
@@ -1765,7 +1916,6 @@
             document.getElementById('newStyleCode').value = getNextFormulaCode();
         }
 
-        // Generate Brainstorming & Story Discussion Prompt
         function generateBrainstormPrompt() {
             const dump = document.getElementById('bsStoryDump')?.value.trim() || '[Belum diisi — tulis ide/cerita mentahmu di kotak kiri]';
             const audience = document.getElementById('bsAudience')?.value.trim() || 'Umum';
@@ -1779,34 +1929,41 @@
             let taskInstruction = '';
             if (studioMode === 'movie') {
                 if (goal === 'movie_5act') {
-                    taskInstruction = `Petakan ide cerita mentah di atas menggunakan kerangka Peta 5 Babak Dramatik + 5 Kalimat (Story Spine) dari buku "The Art of Story Telling":\n1. BABAK 1 — SETUP (01. "Dulu ada ____" & 02. "Setiap hari ____"): Dunia normal & keresahan batin tokoh.\n2. BABAK 2 — INCITING INCIDENT (03. "Suatu hari, ____"): Gangguan/kejutan yang membuka Loop ketegangan sejak awal (In Medias Res).\n3. BABAK 3 — ESKALASI RANTAI KONFLIK (04. "Gara-gara itu ____"): Rangkaian sebab-akibat menanjak (Teknik Rantai) + Detail kecil simbolis (Zoom-In).\n4. BABAK 4 — CLIMAX: Pilihan tersulit tokoh & permainan Tempo/jeda sunyi.\n5. BABAK 5 — RESOLUSI (05. "Sampai akhirnya ____" — PULANG BERUBAH): Perubahan sikap/cara pandang nyata tokoh di akhir.`;
+                    taskInstruction = `Petakan ide cerita mentah di atas menggunakan Peta 5 Babak Dramatik + 5 Kalimat (Story Spine):\n1. Babak 1 — Setup (01. Dulu ada & 02. Setiap hari)\n2. Babak 2 — Inciting Incident (03. Suatu hari...)\n3. Babak 3 — Eskalasi Rantai Konflik (04. Gara-gara itu + Detail Zoom-In)\n4. Babak 4 — Climax (Tempo & jeda hening)\n5. Babak 5 — Resolusi / Pulang Berubah (05. Sampai akhirnya)`;
                 } else if (goal === 'movie_package') {
-                    taskInstruction = `Buatkan paket pengembangan cerita lengkap secara berurutan:\n1. PREMIS (1 kalimat inti sebab-akibat dramatik)\n2. LOGLINE (2-3 kalimat yang menjual konflik utama tokoh)\n3. SINOPSIS LENGKAP (Awal, Tengah, Akhir tanpa menyembunyikan ending)\n4. TREATMENT FILM (Uraian alur adegan demi adegan dalam bentuk prosa naratif singkat)\n5. REKOMENDASI FORMULA KATALOG yang paling cocok.`;
+                    taskInstruction = `Buatkan Premis, Logline, Sinopsis Lengkap, Treatment Film, dan rekomendasi Formula Katalog.`;
                 } else if (goal === 'movie_interview') {
-                    taskInstruction = `JANGAN langsung menulis skenario dulu. Bertindaklah sebagai Co-Writer film yang kritis dan hangat: ajukan 5 pertanyaan tajam kepada saya untuk menggali latar belakang tokoh, motivasi tersembunyi, luka batin, dan detail lokasi agar cerita ini terasa sangat manusiawi.`;
+                    taskInstruction = `Ajukan 5 pertanyaan tajam kepada saya untuk menggali latar belakang tokoh, motivasi tersembunyi, dan detail lokasi.`;
                 } else if (goal === 'movie_recommend') {
-                    taskInstruction = `Analisa ide cerita mentah di atas, lalu pilihkan 2 nomor Formula dari daftar katalog di bawah yang paling kuat untuk mengeksekusi cerita ini menjadi film pendek, lengkap dengan alasan dramatiknya.`;
+                    taskInstruction = `Pilihkan 2 nomor Formula dari katalog di bawah yang paling kuat untuk cerita film pendek ini.`;
                 } else {
-                    taskInstruction = `Berikan 3 opsi ending berbeda untuk cerita film pendek ini (dengan prinsip tokoh "Pulang Berubah"): (1) Ending Haru / Bittersweet, (2) Ending Plot Twist Tak Terduga, dan (3) Open Ending Sunyi yang membekas di kepala penonton.`;
+                    taskInstruction = `Berikan 3 opsi ending berbeda (Haru, Plot Twist, Open Ending) dengan prinsip tokoh "Pulang Berubah".`;
+                }
+            } else if (studioMode === 'copywriting') {
+                if (goal === 'copy_lego_map') {
+                    taskInstruction = `Susun draf blok Lego yang paling relevan (Bikin Penasaran: Stopper, Mirror; Bikin Percaya: Root Cause, How It Works, Why This, Proof; Bikin Beli: Deal, Safe Deal, What's Next) tanpa memakai blok yang tidak perlu.`;
+                } else if (goal === 'copy_agent_reply') {
+                    taskInstruction = `Bandingkan balasan kaku ("tanpa Agent Kit") vs balasan empatik yang wajar, jelas nilainya, dan menutup dengan satu pertanyaan ringan ("pakai Agent Kit").`;
+                } else {
+                    taskInstruction = `Gali suara kecil di kepala pembeli dan keberatan tersembunyi mereka sebelum membeli, lalu berikan cara menjawab yang menenangkan.`;
                 }
             } else {
                 if (goal === 'heia_spine') {
-                    taskInstruction = `Susun cerita mentah di atas ke dalam kerangka Wadah HEIA + Isi 5 Kalimat (Story Spine) + 3 Teknik Penguat dari buku "The Art of Story Telling":\n1. H — HOOK (03. "Suatu hari, ____." — Nyawa Cerita): Buatkan 3 opsi Hook menggunakan 3 Pintu Masuk (01. Kasih Lihat Hasilnya Duluan, 02. Buka dengan Pertanyaan/Gap, 03. Tabrak Ekspektasi). Wajib membuka Loop (Efek Zeigarnik), memotong awal membosankan (In Medias Res), dan 100% menepati janji isi cerita (Anti-Clickbait).\n2. E — EMPATI (01. "Dulu ada ____" & 02. "Setiap hari ____"): Rumuskan situasi normal & keresahan audiens yang bikin penonton bilang "ini gue banget".\n3. I — ISI / VALUE (04. "Gara-gara itu ____" + 3 Teknik Penguat): Susun sebab-akibat menanjak (Teknik Rantai), tentukan 1-2 detail kecil nyata (Detail Zoom-In), dan tandai jeda/ritme (Teknik Tempo).\n4. A — AKSI (05. "Sampai akhirnya ____" + CTA): Tunjukkan perubahan tokoh ("Pulang Berubah") dan tutup dengan CTA natural.`;
+                    taskInstruction = `Susun cerita mentah di atas ke dalam Wadah HEIA + Isi 5 Kalimat (Story Spine) + 3 Teknik Penguat:\n1. H — Hook (03. "Suatu hari, ____.") dengan 3 opsi dari 3 Pintu Masuk (Hasil Duluan / Pertanyaan Gap / Tabrak Ekspektasi) + Efek Zeigarnik & In Medias Res.\n2. E — Empati (01. Dulu ada & 02. Setiap hari)\n3. I — Isi / Value (04. "Gara-gara itu" + Teknik Rantai, Detail Zoom-In, Teknik Tempo)\n4. A — Aksi (05. "Sampai akhirnya" / Pulang Berubah + CTA yang menepati janji Hook).`;
                 } else if (goal === 'angles') {
-                    taskInstruction = `Carikan 4 sudut pandang (Angle) dan topik utama yang paling kuat dari cerita mentah di atas. Untuk setiap angle, berikan: (1) Judul/Topik Utama, (2) Kenapa angle ini relatable, dan (3) Contoh kalimat Hook 3 detik pertama yang membuka Loop (Efek Zeigarnik) & In Medias Res.`;
+                    taskInstruction = `Carikan 4 sudut pandang (Angle) & topik utama terbaik lengkap dengan Hook pembuka Loop (Zeigarnik) & In Medias Res.`;
                 } else if (goal === 'interview') {
-                    taskInstruction = `JANGAN langsung menulis skrip dulu. Bertindaklah sebagai Creative Partner yang hangat dan kritis: ajukan 5 pertanyaan mendalam kepada saya untuk menggali detail kecil (Zoom-In) dan sisi emosional paling menyentuh dari cerita mentah di atas.`;
+                    taskInstruction = `Ajukan 5 pertanyaan mendalam untuk menggali detail kecil (Zoom-In) dan emosi cerita ini.`;
                 } else if (goal === 'recommend') {
-                    taskInstruction = `Analisa cerita mentah di atas, lalu pilih 2 nomor Formula dari daftar katalog saya di bawah yang paling cocok untuk mengemas cerita ini menjadi konten viral, lengkap dengan alasan psikologisnya.`;
+                    taskInstruction = `Cocokkan cerita ini dengan 2 nomor Formula terbaik dari katalog di bawah.`;
                 } else {
-                    taskInstruction = `Pecah cerita mentah di atas menjadi 3 bagian konten berseri (Part 1, Part 2, Part 3) yang masing-masing punya Hook pembuka Loop (Zeigarnik) dan cliffhanger agar penonton mengikuti kelanjutannya.`;
+                    taskInstruction = `Pecah menjadi 3 konten berseri (Part 1, Part 2, Part 3) dengan Hook pembuka Loop.`;
                 }
             }
 
-            outEl.value = `Bertindaklah sebagai Partner Diskusi Kreatif & Story Strategist yang jujur, tajam, dan anti-klise.\n\n=== CERITA / IDE MENTAH SAYA ===\n${dump}\n\n=== TARGET AUDIENS / GENRE ===\n${audience}\n\n=== TUGAS DISKUSI ===\n${taskInstruction}\n\n=== DAFTAR FORMULA KATALOG SAYA ===\n${catalogSummary || '(Belum ada formula di katalog)'}`;
+            outEl.value = `Bertindaklah sebagai Partner Diskusi Kreatif, Story Strategist & Copywriter yang jujur, tajam, dan anti-klise.\n\n=== CERITA / IDE / KASUS SAYA ===\n${dump}\n\n=== TARGET AUDIENS / PEMBELI / GENRE ===\n${audience}\n\n=== TUGAS DISKUSI ===\n${taskInstruction}\n\n=== DAFTAR FORMULA KATALOG SAYA ===\n${catalogSummary || '(Belum ada formula di katalog)'}`;
         }
 
-        // Transfer Idea & Gemini Discussion Result from Tab 3 to Tab 4
         function transferIdeaToATM() {
             const dump = document.getElementById('bsStoryDump')?.value.trim();
             const audience = document.getElementById('bsAudience')?.value.trim();
@@ -1826,10 +1983,9 @@
             generateATMPrompt();
             showToast(discussionResult
                 ? 'Hasil diskusi Gemini & ceritamu berhasil dibawa ke Tab 5!'
-                : 'Cerita mentah dipindahkan ke Tab 5! (Tips: Isi kolom Hasil Diskusi di Tab 4 biar makin matang).');
+                : 'Cerita mentah dipindahkan ke Tab 5!');
         }
 
-        // Populate Formula Dropdown in Tab 4
         function populateATMSelect() {
             const select = document.getElementById('atmFormulaSelect');
             if (!select) return;
@@ -1844,24 +2000,21 @@
             }
         }
 
-        // Generate Anti-AI Emotional Script / Screenplay Prompt in Tab 4
         function generateATMPrompt() {
             const formulaId = document.getElementById('atmFormulaSelect')?.value;
-            const topic = document.getElementById('atmTopic')?.value.trim() || '[Isi topik/premis di kotak sebelah kiri]';
+            const topic = document.getElementById('atmTopic')?.value.trim() || '[Isi topik/produk/konteks di kotak sebelah kiri]';
             const discussion = document.getElementById('atmDiscussionResult')?.value.trim();
-            const angle = document.getElementById('atmPersonalAngle')?.value.trim() || '[Isi detail pengalaman nyata / profil tokoh di kotak sebelah kiri]';
+            const angle = document.getElementById('atmPersonalAngle')?.value.trim() || '[Isi detail pengalaman nyata / nilai produk di kotak sebelah kiri]';
             const tone = document.getElementById('atmTone')?.value.trim() || 'Natural sehari-hari & jujur';
             const emotion = document.getElementById('atmEmotion')?.value.trim() || 'Relatable & menyentuh';
-            const cta = document.getElementById('atmCta')?.value.trim() || 'Menyisakan kesan mendalam / ajakan diskusi halus';
+            const cta = document.getElementById('atmCta')?.value.trim() || 'Penutup natural & mengundang respon';
 
-            // Hook Lab inputs
             const hookDoor = document.getElementById('atmHookDoor')?.value || 'auto';
             const hookMoment = document.getElementById('atmHookMoment')?.value.trim();
             const chkOpenLoop = document.getElementById('chkOpenLoop')?.checked;
             const chkInMediasRes = document.getElementById('chkInMediasRes')?.checked;
             const chkKeepPromise = document.getElementById('chkKeepPromise')?.checked;
 
-            // HEIA + 5 Kalimat + 3 Teknik inputs
             const spineEmpathy = document.getElementById('spineEmpathy')?.value.trim();
             const spineValue = document.getElementById('spineValue')?.value.trim();
             const spineAction = document.getElementById('spineAction')?.value.trim();
@@ -1874,14 +2027,32 @@
 
             const formula = styles.find(s => s.id === formulaId);
             const formulaBlock = formula
-                ? `Formula #${formula.id}: ${formula.name}\n- Pembuka/Setup: ${formula.pacing}\n- Psikologi/Subteks: ${formula.typography}\n- Alur: ${formula.motion}\n- Penutup/Ending: ${formula.sfx}`
-                : 'Gunakan struktur storytelling yang mengalir alami.';
+                ? `Formula #${formula.id}: ${formula.name}\n- Pembuka/Blok Awal: ${formula.pacing}\n- Psikologi/Subteks: ${formula.typography}\n- Alur: ${formula.motion}\n- Penutup/CTA: ${formula.sfx}`
+                : 'Gunakan struktur yang mengalir alami.';
 
             const discussionBlock = discussion
                 ? `\n=== HASIL DISKUSI & KONSEP TERPILIH ===\n${discussion}\n`
                 : '';
 
-            // Build Hook Rules Block
+            if (studioMode === 'copywriting') {
+                const copyFormat = document.getElementById('copyFormatSelect')?.value || 'agent_chat';
+                const agentFlow = document.getElementById('chkAgentKitFlow')?.checked;
+                const blocks = [
+                    document.getElementById('blk-stopper')?.checked ? 'Stopper' : null,
+                    document.getElementById('blk-mirror')?.checked ? 'Mirror' : null,
+                    document.getElementById('blk-root')?.checked ? 'Root Cause' : null,
+                    document.getElementById('blk-how')?.checked ? 'How It Works' : null,
+                    document.getElementById('blk-why')?.checked ? 'Why This' : null,
+                    document.getElementById('blk-proof')?.checked ? 'Proof' : null,
+                    document.getElementById('blk-deal')?.checked ? 'Deal' : null,
+                    document.getElementById('blk-safe')?.checked ? 'Safe Deal' : null,
+                    document.getElementById('blk-next')?.checked ? 'What\'s Next' : null
+                ].filter(Boolean);
+
+                outEl.value = `Bertindaklah sebagai Copywriter & Conversational Strategist yang menulis dengan empati manusiawi (bukan template kaku atau AI robotic).\n\n=== FORMULA RUJUKAN ===\n${formulaBlock}\n${discussionBlock}=== KONTEKS & DATA ===\n- Topik / Produk / Chat Pembeli: ${topic}\n- Detail Nilai / Paket / Opsi: ${angle}\n- Gaya Sapaan & Nada: ${tone}\n- Emosi Target: ${emotion}\n- Penutup / Pertanyaan Ringan: ${cta}\n\n=== PENGATURAN LEGO BLOCK & AGENT KIT ===\n- Format Output: ${copyFormat}\n- Blok Aktif (hanya gunakan yang relevan): ${blocks.length > 0 ? blocks.join(', ') : 'Pilih secara selektif sesuai isi kepala pembeli'}\n- Alur Agent Kit Aktif: ${agentFlow ? 'Ya — buka dengan validasi empatik yang wajar, jelaskan nilai & opsi aman/hemat, lalu tutup dengan satu pertanyaan ringan (tanpa hitung mundur palsu)' : 'Tidak'}\n\n=== FORMAT OUTPUT YANG DIMINTA ===\n1. Perbandingan singkat (jika relevan): versi kaku/transaksional vs versi natural/empatik ala Agent Kit.\n2. Hasil final siap pakai sesuai format (${copyFormat}) dengan bahasa yang wajar dibaca manusia.`;
+                return;
+            }
+
             const doorMap = {
                 auto: 'Pilih pintu masuk terkuat sesuai konteks cerita (Kasih Lihat Hasil Duluan / Pertanyaan Gap / Tabrak Ekspektasi).',
                 door1: 'PINTU 01 — KASIH LIHAT HASILNYA DULUAN: Tampilkan hasil akhir yang kontras di awal sambil menahan prosesnya agar muncul tanya "Kok bisa?".',
@@ -1895,7 +2066,6 @@
             if (chkInMediasRes) hookRules.push(`- IN MEDIAS RES: JANGAN mulai dari awal kronologis yang membosankan ("kemarin gue bangun pagi..."). Langsung lempar penonton ke tengah momen paling genting, lalu suapkan konteks pelan-pelan.`);
             if (chkKeepPromise) hookRules.push(`- HOOK ADALAH JANJI (ANTI-CLICKBAIT): Isi cerita wajib benar-benar sampai dan menepati apa yang dijanjikan di Hook agar kepercayaan audiens terjaga.`);
 
-            // Build Story Spine (HEIA / 5 Babak) Block
             let spineLines = [];
             if (hookMoment) spineLines.push(`- H / 03. "Suatu hari, ____." (Gangguan Awal): ${hookMoment}`);
             if (spineEmpathy) spineLines.push(`- E / 01–02. "Dulu ada & Setiap hari ____" (Empati / Setup): ${spineEmpathy}`);
@@ -1903,22 +2073,21 @@
             if (spineAction) spineLines.push(`- A / 05. "Sampai akhirnya ____" (Aksi / Pulang Berubah): ${spineAction}`);
 
             let techLines = [];
-            if (techChain) techLines.push('Teknik Rantai (bangun sebab-akibat berlapis & menanjak, bukan daftar poin datar)');
-            if (techDetail) techLines.push('Teknik Detail Zoom-In (masukkan detail kecil spesifik & indrawi agar terasa nyata)');
-            if (techTempo) techLines.push('Teknik Tempo (mainkan ritme kalimat pendek-panjang & jeda hening [jeda])');
+            if (techChain) techLines.push('Teknik Rantai (bangun sebab-akibat berlapis & menanjak)');
+            if (techDetail) techLines.push('Teknik Detail Zoom-In (detail kecil spesifik & indrawi)');
+            if (techTempo) techLines.push('Teknik Tempo (ritme kalimat & jeda hening [jeda])');
 
             const spineBlock = (spineLines.length > 0 || techLines.length > 0)
                 ? `\n=== KERANGKA STORY SPINE (HEIA / 5 BABAK) & TEKNIK PENGUAT ===\n${spineLines.length > 0 ? spineLines.join('\n') + '\n' : ''}${techLines.length > 0 ? '- Teknik Penguat Aktif: ' + techLines.join(' + ') + '\n' : ''}`
                 : '';
 
             if (studioMode === 'movie') {
-                outEl.value = `Bertindaklah sebagai Penulis Skenario Film Pendek pemenang festival yang ahli menulis dialog natural dan penuh subteks emosional menggunakan struktur 5 Babak Dramatik.\n\n=== STRUKTUR DRAMATIK YANG DITIRU ===\n${formulaBlock}\n${discussionBlock}${spineBlock}\n=== ATURAN OPENING HOOK & "SUATU HARI..." ===\n${hookRules.join('\n')}\n\n=== DETAIL FILM PENDEK SAYA ===\n- Judul Kerja / Premis: ${topic}\n- Profil Tokoh, Lokasi & Konflik Batin: ${angle}\n- Gaya Dialog & Akting: ${tone}\n- Rasa Emosi Utama: ${emotion}\n- Arah Ending (Pulang Berubah): ${cta}\n\n=== ATURAN ANTI-AI (WAJIB DIPATUHI) ===\n1. SHOW, DON'T TELL: Jangan biarkan tokoh menjelaskan perasaannya lewat pidato panjang. Tunjukkan lewat tindakan fisik, detail objek kecil (Zoom-In), jeda diam (BEAT), dan dialog sehari-hari yang terpotong alami.\n2. DILARANG menggunakan bahasa baku kaku atau kata-kata klise sinetron/AI.\n3. Pastikan tokoh mengalami perubahan batin nyata di akhir ("Pulang Berubah") dan menjawab pertanyaan dramatik dari adegan pembuka.\n\n=== FORMAT OUTPUT YANG DIMINTA ===\n1. PAKET PENGEMBANGAN CERITA: Premis, Logline, Sinopsis Lengkap, dan Peta 5 Babak (Setup → Inciting Incident "Suatu hari..." → Eskalasi Rantai → Climax → Resolusi "Pulang Berubah").\n2. TREATMENT FILM: Uraian adegan demi adegan (Scene-by-Scene Prose).\n3. SKENARIO LENGKAP: Format standar film (INT./EXT. LOKASI - WAKTU, Action Visual, Nama Karakter, Subteks, dan Dialog).\n4. DIRECTOR'S NOTE: Catatan pencahayaan, suasana audio (foley), tempo jeda, dan akting kunci.`;
+                outEl.value = `Bertindaklah sebagai Penulis Skenario Film Pendek yang ahli menulis dialog natural dan penuh subteks emosional menggunakan struktur 5 Babak Dramatik.\n\n=== STRUKTUR DRAMATIK YANG DITIRU ===\n${formulaBlock}\n${discussionBlock}${spineBlock}\n=== ATURAN OPENING HOOK & "SUATU HARI..." ===\n${hookRules.join('\n')}\n\n=== DETAIL FILM PENDEK SAYA ===\n- Judul Kerja / Premis: ${topic}\n- Profil Tokoh, Lokasi & Konflik Batin: ${angle}\n- Gaya Dialog & Akting: ${tone}\n- Rasa Emosi Utama: ${emotion}\n- Arah Ending (Pulang Berubah): ${cta}\n\n=== FORMAT OUTPUT YANG DIMINTA ===\n1. Premis, Logline, Sinopsis & Peta 5 Babak (Setup → Inciting Incident "Suatu hari..." → Eskalasi Rantai → Climax → Resolusi "Pulang Berubah").\n2. Treatment Film.\n3. Skenario Lengkap (INT./EXT., Action Visual, Subteks, dan Dialog Natural).\n4. Director's Note.`;
             } else {
-                outEl.value = `Bertindaklah sebagai Creative Scriptwriter & Storyteller yang menulis seperti manusia sungguhan sedang bercerita ke teman dekat (bukan seperti AI), dengan kerangka Wadah HEIA + 5 Kalimat (Story Spine).\n\n=== STRUKTUR FORMULA YANG DITIRU (ATM) ===\n${formulaBlock}\n${discussionBlock}${spineBlock}\n=== ATURAN HOOK ("SUATU HARI, ____.") ===\n${hookRules.join('\n')}\n\n=== DATA KONTEN SAYA ===\n- Topik / Target Audiens: ${topic}\n- Bumbu Cerita / Detail Nyata: ${angle}\n- Gaya Bahasa & Tutur: ${tone}\n- Rasa Emosi Utama: ${emotion}\n- Target CTA / Penutup: ${cta}\n\n=== ATURAN ANTI-AI (WAJIB DIPATUHI) ===\n1. HARAM memakai kata klise AI seperti: "Di era digital ini", "Pernahkah kamu merasa", "Mari kita simak", "Kesimpulannya", atau kalimat motivasi tempelan.\n2. Gunakan bahasa lisan yang mengalir, kalimat pendek-pendek yang enak diucapkan saat Voice Over, dan tandai jeda napas dengan [jeda].\n3. Pastikan cerita mengikuti alur Wadah HEIA (Hook Buka Loop → Empati konteks In Medias Res → Isi dengan Rantai & Detail Zoom-In → Aksi/Pulang Berubah + CTA yang menepati janji Hook).\n\n=== FORMAT OUTPUT YANG DIMINTA ===\n1. 3 OPSI HOOK 3 DETIK PERTAMA (menggunakan 3 Pintu Masuk Hook yang membuka Loop Zeigarnik & In Medias Res).\n2. PEMETAAN SINGKAT WADAH HEIA + 5 KALIMAT (01. Dulu ada → 02. Setiap hari → 03. Suatu hari → 04. Gara-gara itu → 05. Sampai akhirnya).\n3. NASKAH LENGKAP (Tabel/Urutan: Detik | Wadah HEIA | Visual / B-Roll Detail | Naskah VO / Dialog Lengkap dengan [jeda]).\n4. CAPTION PERSONAL yang memancing penonton ikut berbagi cerita di komentar.`;
+                outEl.value = `Bertindaklah sebagai Creative Scriptwriter & Storyteller yang menulis seperti manusia sungguhan sedang bercerita ke teman dekat, dengan kerangka Wadah HEIA + 5 Kalimat (Story Spine).\n\n=== STRUKTUR FORMULA YANG DITIRU (ATM) ===\n${formulaBlock}\n${discussionBlock}${spineBlock}\n=== ATURAN HOOK ("SUATU HARI, ____.") ===\n${hookRules.join('\n')}\n\n=== DATA KONTEN SAYA ===\n- Topik / Target Audiens: ${topic}\n- Bumbu Cerita / Detail Nyata: ${angle}\n- Gaya Bahasa & Tutur: ${tone}\n- Rasa Emosi Utama: ${emotion}\n- Target CTA / Penutup: ${cta}\n\n=== FORMAT OUTPUT YANG DIMINTA ===\n1. 3 Opsi Hook 3 Detik Pertama (3 Pintu Masuk Hook + Efek Zeigarnik & In Medias Res).\n2. Pemetaan Wadah HEIA + 5 Kalimat.\n3. Naskah Lengkap (Detik | Wadah HEIA | Visual / Detail Zoom-In | Naskah VO / Dialog dengan [jeda]).\n4. Caption Personal.`;
             }
         }
 
-        // Send Selected Formula from Gallery directly to Tab 4
         function sendToATMTab() {
             switchTab('atm');
             const select = document.getElementById('atmFormulaSelect');
@@ -1929,49 +2098,33 @@
             showToast(`Formula #${selectedStyleId} siap dimodifikasi di Tab 5!`);
         }
 
-        // Copy Selected Formula Blueprint in Gallery
         function copySelectedBlueprint() {
             const style = styles.find(s => s.id === selectedStyleId);
             if (!style) return;
-            const text = `FORMULA #${style.id}: ${style.name} (${style.category})\n\n1. Hook/Setup:\n${style.pacing}\n\n2. Empati/Psikologi/Subteks:\n${style.typography}\n\n3. Alur Struktur & Teknik Penguat:\n${style.motion}\n\n4. Penutup/Pulang Berubah/CTA:\n${style.sfx}`;
+            const text = `FORMULA #${style.id}: ${style.name} (${style.category})\n\n1. Pembuka/Blok Awal:\n${style.pacing}\n\n2. Psikologi/Empati/Subteks:\n${style.typography}\n\n3. Alur & Penguat:\n${style.motion}\n\n4. Penutup/Resolusi/CTA:\n${style.sfx}`;
             copyRawText(text, `Formula #${style.id} berhasil disalin!`);
         }
 
-        // Update Master Knowledge Base for Gemini Gems
         function updateMasterBrain() {
             const outEl = document.getElementById('masterBrainText');
             if (!outEl) return;
 
-            const methodology = `=== KERANGKA INTI: THE ART OF STORY TELLING ===
+            const methodology = `=== KERANGKA INTI: THE ART OF STORY TELLING & COPY DARI HATI ===
 1. WADAH HEIA + ISI 5 KALIMAT (STORY SPINE):
-   - H (Hook — 03. "Suatu hari, ____." — Nyawa Cerita): Ganggu kondisi normal di 0-3 detik pertama.
-   - E (Empati — 01. "Dulu ada ____" & 02. "Setiap hari ____"): Kenalkan tokoh & keresahan rutinnya agar audiens merasa "ini gue banget".
-   - I (Isi / Value — 04. "Gara-gara itu ____"): Rangkaian sebab-akibat yang diperkuat dengan 3 Teknik Penguat:
-     * Teknik Rantai: Sebab-akibat berlapis dan menanjak (bukan daftar poin datar).
-     * Teknik Detail (Zoom-In): Detail kecil spesifik & indrawi agar cerita terasa hidup.
-     * Teknik Tempo: Pengaturan ritme kalimat dan jeda hening [jeda].
-   - A (Aksi — 05. "Sampai akhirnya ____" + CTA): Tokoh "Pulang Berubah" (mengalami perubahan sikap/pemahaman nyata) + ajakan bertindak.
-
-2. ANATOMI HOOK ("SUATU HARI, ____."):
-   - Hook = Buka Loop (Efek Zeigarnik), BUKAN kalimat "wah"/puitis/pintar. Harus membuka pertanyaan menggantung ("Lah, terus gimana?").
-   - In Medias Res: Potong bagian awal yang membosankan/kronologis ("kemarin gue bangun pagi..."). Langsung masuk ke tengah momen paling genting, lalu suapkan konteks pelan-pelan.
-   - 3 Pintu Masuk Hook:
-     * 01 — Kasih Lihat Hasilnya Duluan (tahan prosesnya → "Kok bisa?")
-     * 02 — Buka dengan Pertanyaan atau Gap ("Ada 1 hal yang..." → "Hal apa?")
-     * 03 — Tabrak Ekspektasi (kejadian buruk bertabrakan dengan kesimpulan tak terduga)
-   - Aturan Mutlak: Hook adalah Janji (Anti-Clickbait). Isi cerita wajib benar-benar menepati janji yang dibuka di Hook.
-
-3. PETA 5 BABAK DRAMATIK (SHORT MOVIE):
-   - Babak 1 (Setup / Dunia Normal) → Babak 2 (Inciting Incident / "Suatu hari...") → Babak 3 (Eskalasi Rantai Konflik) → Babak 4 (Climax) → Babak 5 (Resolusi / Pulang Berubah).
+   - H (Hook — 03. "Suatu hari, ____."): Ganggu kondisi normal di 0-3 detik pertama, buka Loop (Zeigarnik), In Medias Res, dan tepati janji Hook.
+   - E (Empati — 01. "Dulu ada ____" & 02. "Setiap hari ____"): Konteks & keresahan tokoh/audiens.
+   - I (Isi — 04. "Gara-gara itu ____"): Rantai sebab-akibat, Detail Zoom-In, dan Tempo/jeda.
+   - A (Aksi — 05. "Sampai akhirnya ____" + CTA): "Pulang Berubah" & ajakan bertindak.
+2. TEKNIK ONION, DELIVERY (5 INSTRUMEN) & MESIN 16 KONTEN (4 Format × 4 Angle).
+3. COPY DARI HATI: 9 Lego Block (3 Tugas: Bikin Penasaran, Bikin Percaya, Bikin Beli) & Agent Kit (empati + nilai/opsi aman + pertanyaan ringan).
 
 `;
 
-            const header = `Kamu adalah AI Creative Strategist, Story Editor, dan Scriptwriter pribadi saya. Di bawah ini adalah metodologi storytelling dan database Formula Konten & Struktur Cerita milik saya. Gunakan pola-pola ini saat saya meminta kamu menganalisa referensi baru atau menulis naskah/skenario dengan menyebut nomor kodenya.\n\n` + methodology + `=== DATABASE FORMULA SAYA (${styles.length} FORMULA) ===\n\n`;
-            const body = styles.map(s => `[FORMULA #${s.id}] ${s.name} | Kategori: ${s.category}\n- Hook/Setup: ${s.pacing}\n- Empati/Psikologi/Subteks: ${s.typography}\n- Alur & Teknik Penguat: ${s.motion}\n- Penutup/Pulang Berubah/CTA: ${s.sfx}`).join('\n\n----------------------------------------\n\n');
+            const header = `Kamu adalah AI Creative Strategist, Story Editor, Scriptwriter & Copywriter pribadi saya.\n\n` + methodology + `=== DATABASE FORMULA (${styles.length} FORMULA) ===\n\n`;
+            const body = styles.map(s => `[FORMULA #${s.id}] ${s.name} | Kategori: ${s.category}\n- Pembuka: ${s.pacing}\n- Psikologi: ${s.typography}\n- Alur: ${s.motion}\n- Penutup: ${s.sfx}`).join('\n\n----------------------------------------\n\n');
             outEl.value = header + body;
         }
 
-        // Update Badge Count in Header
         function updateCountBadge() {
             const badge = document.getElementById('styleCountBadge');
             if (!badge) return;
@@ -1979,8 +2132,43 @@
             badge.textContent = `${count} Formula`;
         }
 
+        function render16Matrix() {
+            const container = document.getElementById('matrix16Output');
+            if (!container) return;
+            const rawStory = document.getElementById('matrix16StoryInput')?.value.trim() || 'Cerita utamamu';
+            const formats = [
+                { key: 'Video 60 Detik', hint: 'Hook 3s + Rantai + Jeda [jeda]' },
+                { key: 'Carousel Slide', hint: 'Slide 1 Hook + poin ringkas per slide' },
+                { key: 'Caption Panjang', hint: 'Cerita personal + refleksi & CTA' },
+                { key: 'Utas / Thread', hint: 'Alur beruntun tiap post saling menyambung' }
+            ];
+            const angles = [
+                { key: 'Pelajaran', desc: 'Insight & langkah praktis' },
+                { key: 'Inspirasi', desc: 'Titik balik & semangat baru' },
+                { key: 'Relatable', desc: 'Rasa senasib sehari-hari' },
+                { key: 'Di Balik Layar', desc: 'Proses jujur & detail nyata' }
+            ];
 
-        // Tab 3 (Materi Storytelling) Sub-Filter & Interactive Audit Checklist
+            let cardsHtml = '';
+            let idx = 1;
+            formats.forEach(fmt => {
+                angles.forEach(ang => {
+                    cardsHtml += `
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-indigo-400">
+                                <span>#${String(idx).padStart(2, '0')} • ${fmt.key}</span>
+                                <span class="text-amber-300">${ang.key}</span>
+                            </div>
+                            <p class="text-slate-200 font-medium leading-snug">${rawStory}</p>
+                            <p class="text-[11px] text-slate-400">${ang.desc} • ${fmt.hint}</p>
+                        </div>
+                    `;
+                    idx += 1;
+                });
+            });
+            container.innerHTML = cardsHtml;
+        }
+
         function filterMateriSection(sectionKey) {
             const blocks = document.querySelectorAll('[data-materi-block]');
             const pills = document.querySelectorAll('.mat-pill');
@@ -2020,10 +2208,10 @@
             }
             if (feedback) {
                 if (checkedCount === total) {
-                    feedback.textContent = '🔥 Mantap! Semua elemen HEIA, Hook Open Loop, 3 Teknik Penguat, dan Pulang Berubah sudah terpenuhi. Siap produksi!';
+                    feedback.textContent = '🔥 Mantap! Semua elemen HEIA, Hook Open Loop, 3 Teknik Penguat, dan Pulang Berubah sudah terpenuhi.';
                     feedback.className = 'text-xs text-emerald-400 font-medium';
                 } else if (checkedCount >= 4) {
-                    feedback.textContent = `Bagus! ${checkedCount} dari ${total} elemen sudah masuk. Cek sisa poin yang belum tercentang biar retensi makin kuat.`;
+                    feedback.textContent = `Bagus! ${checkedCount} dari ${total} elemen sudah masuk.`;
                     feedback.className = 'text-xs text-amber-300';
                 } else {
                     feedback.textContent = 'Centang poin di atas untuk menguji kekuatan draf ceritamu sebelum direkam atau diposting.';
@@ -2038,7 +2226,6 @@
             showToast('Checklist audit naskah di-reset.');
         }
 
-        // Switch Navigation Tabs
         function switchTab(tabName) {
             const tabs = ['trainer', 'gallery', 'materi', 'brainstorm', 'atm', 'brain'];
             tabs.forEach(t => {
@@ -2049,8 +2236,12 @@
                 if (view) {
                     if (t === tabName) {
                         view.classList.remove('hidden');
+                        if (t === 'brainstorm' || t === 'atm') {
+                            view.classList.add('grid');
+                        }
                     } else {
                         view.classList.add('hidden');
+                        view.classList.remove('grid');
                     }
                 }
 
@@ -2076,7 +2267,6 @@
             });
         }
 
-        // Clipboard Copy Helpers (iFrame-safe using execCommand)
         function copyText(elementId, successMsg) {
             const el = document.getElementById(elementId);
             if (!el) return;
@@ -2104,7 +2294,6 @@
             document.body.removeChild(temp);
         }
 
-        // Toast Notification
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -2118,10 +2307,10 @@
             }, 3000);
         }
 
-        // Initialize App on Load
         window.onload = function () {
             document.getElementById('newStyleCode').value = getNextFormulaCode();
             setStudioMode('content');
+            render16Matrix();
         };
     </script>
 </body>
