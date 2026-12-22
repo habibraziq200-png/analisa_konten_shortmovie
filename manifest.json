@@ -1,0 +1,24 @@
+{
+  "name": "Ruang Kerja Raziq",
+  "short_name": "Ruang Kerja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5f0d10",
+  "theme_color": "#1e0e0e",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "ikon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
