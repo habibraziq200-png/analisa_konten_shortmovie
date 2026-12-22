@@ -310,6 +310,9 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
   .hari{min-height:96px}.hari b{align-self:flex-start}.titik{display:none}.isi-hari{display:grid;gap:3px;min-width:0}
   .isi-hari i{font-style:normal;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac{padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--j) 15%,transparent);border-left:3px solid var(--j)}.lagi{color:var(--redup)}
 }
+
+.anak{margin:-4px 0 6px 14px;border-left:2px solid var(--garis2);padding-left:12px}.anak>.daftar{margin-top:8px}
+.pecahan{align-items:start;padding:12px;border:1px solid var(--garis);border-radius:12px}.pecahan span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.pecahan small{color:var(--redup);font-size:14px}
 :root{--foto:url(latar.jpg)}</style>
 </head>
 <body>
@@ -591,6 +594,57 @@ function promptBedah(d) {
   ]);
 }
 
+// Pecah satu ide jadi banyak konten: [kunci, nama format, jumlah awal, jenis di papan ide]
+const PECAH = [['reels', 'Reels', 4, 'konten'], ['carousel', 'Carousel', 2, 'design'], ['poster', 'Design feed / poster', 2, 'design'], ['story', 'Story', 0, 'konten'], ['threads', 'Threads', 0, 'konten']];
+const MAKS_PECAH = 15;
+const jumlahPecah = d => PECAH.map(p => [p[1], Math.max(0, Math.min(MAKS_PECAH, Math.floor(Number(d['n_' + p[0]] ?? p[2])) || 0))]);
+const totalPecah = d => jumlahPecah(d).reduce((a, x) => a + x[1], 0);
+function promptPecah(d, ctx, ide) {
+  const konsep = (d.konsep || '').trim() || (ide && ide.hasil) || '', n = totalPecah(d), l = jumlahPecah(d).filter(x => x[1]);
+  return susun([
+    `Bertindaklah sebagai Content Strategist. Pecah SATU ide di bawah menjadi ${n} konten yang berbeda dan bisa berdiri sendiri. Pakai prinsip ${BUKU.dua}.`,
+    blokBrand((ide && ide.brand) || d.brand, ctx),
+    'IDE INDUK\n' + (ide ? `${ide.judul}\n` : '') + (konsep || '[Belum diisi. Minta idenya kepadaku dulu.]'),
+    `PEMBAGIAN FORMAT\n${l.map(x => `- ${x[0]}: ${x[1]}`).join('\n') || '- [Belum diisi. Tanyakan jumlahnya kepadaku.]'}\nTotal harus tepat ${n} konten.` + (d.periode ? '\n' + baris('Periode tayang', d.periode) : '') + (d.catatan ? '\n' + baris('Catatan', d.catatan) : ''),
+    `ATURAN MEMECAH
+- Semua konten memegang benang merah yang sama dari ide induk, tapi tiap konten hanya membawa SATU pesan.
+- Bedakan angle-nya: pelajaran, inspirasi, relatable, di balik layar, bukti, jawaban atas keraguan, sudut pandang tokoh lain, atau satu detail kecil yang diperbesar. Pasangan format dan angle tidak boleh kembar.
+- Hook tiap konten harus berbeda. Orang yang baru melihat satu konten tetap paham tanpa menonton yang lain.
+- Jangan menempel isi yang sama ke format lain. Pilih format karena paling cocok: gerak dan emosi untuk Reels, langkah atau perbandingan untuk Carousel, satu pesan sekali lihat untuk poster.
+- Urutkan supaya enak diikuti: bikin penasaran, inti cerita, bukti atau detail, lalu ajakan. Jangan semuanya jualan.
+- Kelompokkan yang bisa diambil dalam satu kali syuting supaya hemat tenaga.
+- Kalau idenya terlalu tipis untuk ${n} konten, bilang terus terang dan sebut jumlah yang masih layak. Jangan diisi pengulangan.`,
+    'PRINSIP\n' + ringkasMateri(['1 cerita, banyak wajah', '5 Kalimat', 'HEIA', 'Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Ajakan']),
+    BAHASA, JUJUR,
+    `CARA KERJA
+1. Tanyakan maksimal 2 hal yang paling menentukan. Tunggu jawabanku.
+2. Tunjukkan rencana singkat: nomor, format, angle, hook, dan pesannya. Tunggu koreksiku.
+3. Saat aku mengetik KUNCI, tulis SEMUA konten tanpa pembuka dan penutup, tanpa tabel, persis dengan format ini untuk tiap konten:
+
+=== KONTEN 1 ===
+JUDUL: ...
+FORMAT: (${l.map(x => x[0]).join(' / ') || 'Reels / Carousel'})
+RINGKASAN: (angle, lalu pesannya dalam satu kalimat)
+HASIL:
+Urutan tayang: (hari ke berapa)
+Hook: ...
+(Untuk Reels, Story, dan Threads, tulis 5 baris ini)
+${KALIMAT5.map(k => k[1] + ': ...').join('\n')}
+(Untuk Carousel dan poster, tulis: teks utama, isi tiap slide atau susunan gambar, dan yang dilihat mata pertama)
+Visual yang dibutuhkan: ...
+Ajakan: ...
+
+Lanjutkan sampai === KONTEN ${n} ===. Kalau terpotong, berhenti di akhir satu konten, lalu lanjutkan saat aku mengetik LANJUT.`,
+  ]);
+}
+function bacaPecahan(teks) {
+  const potong = String(teks).split(/^[^\S\n]*[^\w\n]*KONTEN\s*#?\s*\d+\b[^\n]*$/im).slice(1);
+  return potong.map(t => {
+    const h = bacaHasil(t), m = t.match(/^[\s*#>_-]*FORMAT[\s*_]*:[\s*_]*(.+)$/im), format = (m ? m[1] : '').replace(/[*_()]+/g, '').trim();
+    return { judul: h.judul, ringkasan: h.ringkasan, format, jenis: /carousel|poster|design|desain|infografis|banner|feed/i.test(format) ? 'design' : 'konten', hasil: (format ? `Format: ${format}\n` : '') + h.isi.replace(/\n[^\w\n]*$/, '').trim() };
+  }).filter(x => x.judul && x.hasil);
+}
+
 function promptOtak(ctx, formula) {
   return susun([
     'Kamu adalah partner kreatif Raziq, Content Strategist & Video Producer. Tugasmu berdiskusi soal program, konten, short movie, design, naskah, dan copy. Pegang prinsip ' + BUKU.dua + ' berikut. Untuk short movie, pakai bagian cerita saja; untuk jualan, utamakan bagian copy.',
@@ -646,7 +700,7 @@ const gudang = {
 const DB = Object.assign(Object.fromEntries(NAMA_TABEL.map(t => [t, []])), gudang.baca('db', {}));
 let antre = gudang.baca('antre', []);
 let kon = gudang.baca('koneksi', { url: '', pin: '' });
-const drafAwal = r => ({ ide: { jenis: r === 'kerja' ? 'konten' : 'film', brand: BRAND_RUANG[r][0] }, naskah: { jenis: r === 'kerja' ? 'konten' : 'film', brand: BRAND_RUANG[r][0] }, bedah: { jenis: 'video', brand: BRAND_RUANG[r][0] } });
+const drafAwal = r => ({ ide: { jenis: r === 'kerja' ? 'konten' : 'film', brand: BRAND_RUANG[r][0] }, naskah: { jenis: r === 'kerja' ? 'konten' : 'film', brand: BRAND_RUANG[r][0] }, bedah: { jenis: 'video', brand: BRAND_RUANG[r][0] }, pecah: { jenis: 'konten', brand: BRAND_RUANG[r][0] } });
 const semuaDraf = { kerja: { ...drafAwal('kerja'), ...gudang.baca('draf', {}) }, pribadi: { ...drafAwal('pribadi'), ...gudang.baca('draf_pribadi', {}) } };
 const S = { tab: '', periode: 'bulan', geser: 0, studio: 'diskusi', bedah: 'amati', kerja: 'aktif', cari: '', bulanLap: '', ruang: gudang.baca('ruang', 'kerja'), edit: 'kpi', hal: '', halEdit: false, materi: '' };
 let draf = semuaDraf[S.ruang];
@@ -940,9 +994,9 @@ const HAL = {
   },
 
   studio() {
-    const isi = { diskusi: studioDiskusi, naskah: studioNaskah, papan: studioPapan, buku: studioBuku }[S.studio]();
+    const isi = { diskusi: studioDiskusi, pecah: studioPecah, naskah: studioNaskah, papan: studioPapan, buku: studioBuku }[S.studio]();
     return `<div class="judul"><div><h1>Studio Ide</h1><p class="redup">Diskusikan idenya di Gemini, kembangkan jadi naskah, lalu jalankan.</p></div></div>
-      ${pilih('studio', [['diskusi', '1. Diskusi ide'], ['naskah', '2. Naskah & rencana'], ['papan', '3. Papan ide'], ['buku', 'Isi buku']], S.studio, 'Langkah Studio Ide')}${isi}`;
+      ${pilih('studio', [['diskusi', '1. Diskusi ide'], ['pecah', '2. Pecah konten'], ['naskah', '3. Naskah & rencana'], ['papan', '4. Papan ide'], ['buku', 'Isi buku']], S.studio, 'Langkah Studio Ide')}${isi}`;
   },
 
   bedah() {
@@ -1019,10 +1073,31 @@ function studioNaskah() {
     <section class="panel lengket">${kotakPrompt('p-naskah', teksPrompt('naskah'), 'Diskusikan sampai enak dibaca keras-keras. Kalau sudah final, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasil final</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-naskah" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-naskah">${d.ideId && cari('ide', d.ideId) ? 'Simpan ke ide ini' : 'Simpan sebagai ide baru'}</button></div></div></section></div>`;
 }
+// Anak konten memakai id "<id induk>__<urutan>", jadi hubungannya ikut tersimpan di Sheet tanpa kolom baru
+const idInduk = i => i.id.includes('__') ? i.id.slice(0, i.id.lastIndexOf('__')) : '';
+const indukDari = i => idInduk(i) ? cari('ide', idInduk(i)) : null;
+const anakDari = id => DB.ide.filter(i => idInduk(i) === id).sort((a, b) => a.id.localeCompare(b.id));
+const formatAnak = i => (/^Format: (.+)$/m.exec(i.hasil || '') || [])[1] || JENIS[i.jenis]?.nama || '';
+const barisAnak = i => `<button class="butir" data-act="buka-ide" data-v="${esc(i.id)}"><h3>${esc(i.judul)}</h3><span class="st${i.status === 'Tayang' ? ' ok' : ''}">${esc(i.status || 'Ide')}</span><p>${esc([formatAnak(i), i.ringkasan].filter(Boolean).join(' · '))}</p></button>`;
+function studioPecah() {
+  const d = draf.pecah, ide = cari('ide', d.ideId), n = totalPecah(d), l = S.pecahan || [];
+  return `<div class="dua"><section class="panel"><h2>Satu ide, banyak konten</h2>
+    <div class="isian"><label class="f">Ambil dari papan ide<select data-act-ubah="ide-pecah">${opsi(diRuang(DB.ide).filter(i => !idInduk(i)).map(i => [i.id, i.judul]), d.ideId, 'Tulis ide sendiri')}</select></label>
+    ${ide ? '' : pilihBrand('pecah') + field('pecah', ['judul', 'Judul ide', 'Contoh: Jumat dan menu yang sama'], d.judul)}
+    ${field('pecah', ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}</div>
+    <fieldset><legend>Jumlah konten <span class="redup" id="total-pecah">${n} konten</span></legend><div class="isian grid2">${PECAH.map(p => `<label class="f">${p[1]}<input type="number" min="0" max="${MAKS_PECAH}" step="1" inputmode="numeric" data-d="pecah.n_${p[0]}" value="${esc(d['n_' + p[0]] ?? p[2])}"></label>`).join('')}</div></fieldset>
+    <div class="isian">${field('pecah', ['periode', 'Periode tayang', 'Contoh: 2 minggu, 4 konten seminggu'], d.periode)}${field('pecah', ['catatan', 'Catatan', 'Contoh: cuma bisa syuting satu hari di Gajah Mada', 'area'], d.catatan)}</div>
+    <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="pecah">Kosongkan isian</button></div></section>
+    <section class="panel lengket">${kotakPrompt('p-pecah', teksPrompt('pecah'), 'Koreksi dulu rencana dari Gemini. Kalau sudah pas, ketik <b>KUNCI</b>.')}
+    <div class="langkah"><h2>Simpan semua konten</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-pecah" placeholder="=== KONTEN 1 ===">${esc(S.teksPecah)}</textarea></label><div class="baris-aksi"><button class="tbl${l.length ? '' : ' inti'}" data-act="baca-pecah">Periksa hasil</button></div>
+    ${l.length ? `<p class="kecil" role="status">Terbaca <b>${l.length} konten</b>${l.length === n ? '.' : `, padahal yang diminta ${n}. Cek lagi apakah jawabannya terpotong.`}</p><div class="daftar">${l.map((x, i) => `<label class="cek pecahan"><input type="checkbox" data-pecahan="${i}"${x.buang ? '' : ' checked'}><span><b>${esc(x.judul)}</b><small>${esc([x.format, x.ringkasan].filter(Boolean).join(' · '))}</small></span></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-pecah">Simpan ${l.filter(x => !x.buang).length} konten</button></div>` : ''}</div></section></div>`;
+}
 function studioPapan() {
   const milik = diRuang(DB.ide);
   if (!milik.length) return `<section class="panel"><div class="kosong"><p>Papan ide masih kosong. Mulai dari diskusi, lalu tempel hasilnya ke sini.</p><button class="tbl" data-act="studio" data-v="diskusi">Mulai diskusi</button></div></section>`;
-  return ST_IDE.map(s => [s, milik.filter(i => (ST_IDE.includes(i.status) ? i.status : 'Ide') === s)]).filter(x => x[1].length).map(([s, l]) => `<section class="panel"><h2>${s} <span class="redup">${l.length}</span></h2><div class="daftar">${l.sort((a, b) => b.diubah.localeCompare(a.diubah)).map(barisIde).join('')}</div></section>`).join('');
+  // anak konten tampil di bawah induknya; kalau induknya sudah dihapus, tampil sendiri
+  const utama = milik.filter(i => !indukDari(i));
+  return ST_IDE.map(s => [s, utama.filter(i => (ST_IDE.includes(i.status) ? i.status : 'Ide') === s)]).filter(x => x[1].length).map(([s, l]) => `<section class="panel"><h2>${s} <span class="redup">${l.length}</span></h2><div class="daftar">${l.sort((a, b) => b.diubah.localeCompare(a.diubah)).map(i => { const a = anakDari(i.id), siap = a.filter(x => x.naskah).length; return barisIde(i) + (a.length ? `<details class="anak"${S.bukaInduk === i.id ? ' open' : ''}><summary>${a.length} konten dari ide ini${siap ? `, ${siap} sudah ada naskah` : ''}</summary><div class="daftar">${a.map(barisAnak).join('')}</div></details>` : ''); }).join('')}</div></section>`).join('');
 }
 function studioBuku() {
   return `<section class="panel"><h2>Bekal untuk Gemini</h2><p class="redup" style="max-width:68ch">Berisi ringkasan kedua buku, konteks brand, dan semua pola di katalogmu. Tempel di awal chat, atau simpan sebagai instruksi Gem di Gemini supaya tidak perlu diulang.</p><div class="baris-aksi"><button class="tbl inti" data-act="salin-otak">Salin bekal</button><a class="tbl" href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini</a></div></section>
@@ -1032,6 +1107,7 @@ function studioBuku() {
 const dramaAktif = d => d.drama ?? !pribadi();
 function teksPrompt(f) {
   const d = { ...draf[f], drama: dramaAktif(draf[f]) };
+  if (f === 'pecah') return promptPecah(d, ctxBrand(), cari('ide', d.ideId)) + tambahanPrompt('konten');
   if (f === 'ide') return promptIde(d, ctxBrand(), ambilPola(d)) + tambahanPrompt(d.jenis);
   if (f === 'naskah') return promptNaskah(d, ctxBrand(), ambilPola(d), cari('ide', d.ideId)) + tambahanPrompt(d.jenis);
   return promptBedah(d) + tambahanPrompt('bedah');
@@ -1083,9 +1159,10 @@ function saatKerja() {
   $('#hitung-plan').textContent = `${f.querySelectorAll('[name=isiPlan]:checked').length} dari ${PLAN10.length} lengkap`;
 }
 function dlgIde(i) {
-  dialog(`<form data-form="ide" data-id="${esc(i.id)}"><label class="f">Judul<input name="judul" required value="${esc(i.judul)}"></label><label class="f">Ringkasan<input name="ringkasan" value="${esc(i.ringkasan)}"></label><label class="f">Tahap<select name="status">${opsi(ST_IDE, i.status)}</select></label>
-    <label class="f">Konsep<textarea name="hasil" style="min-height:180px">${esc(i.hasil)}</textarea></label><label class="f">${esc(JENIS[i.jenis]?.tahap2 || 'Naskah')}<textarea name="naskah" style="min-height:180px" placeholder="Belum ada. Lanjutkan ke langkah 2.">${esc(i.naskah)}</textarea></label>
-    <div class="baris-aksi"><button class="tbl inti">Simpan</button><button type="button" class="tbl" data-act="ke-naskah" data-v="${esc(i.id)}">Lanjut ke naskah</button><button type="button" class="tbl" data-act="ide-kerja" data-v="${esc(i.id)}">${ruangDari(i) === 'pribadi' ? 'Jadikan proyek' : 'Jadikan kerjaan KPI'}</button></div><div class="baris-aksi"><button type="button" class="tbl" data-act="tutup">Tutup</button><button type="button" class="tbl hapus" data-act="hapus" data-t="ide" data-v="${esc(i.id)}">Hapus</button></div></form>`);
+  const induk = indukDari(i);
+  dialog(`<form data-form="ide" data-id="${esc(i.id)}">${induk ? `<p class="redup kecil">Bagian dari ide: ${esc(induk.judul)}</p>` : ''}<label class="f">Judul<input name="judul" required value="${esc(i.judul)}"></label><label class="f">Ringkasan<input name="ringkasan" value="${esc(i.ringkasan)}"></label><label class="f">Tahap<select name="status">${opsi(ST_IDE, i.status)}</select></label>
+    <label class="f">Konsep<textarea name="hasil" style="min-height:180px">${esc(i.hasil)}</textarea></label><label class="f">${esc(JENIS[i.jenis]?.tahap2 || 'Naskah')}<textarea name="naskah" style="min-height:180px" placeholder="Belum ada. Lanjutkan ke langkah 3.">${esc(i.naskah)}</textarea></label>
+    <div class="baris-aksi"><button class="tbl inti">Simpan</button><button type="button" class="tbl" data-act="ke-naskah" data-v="${esc(i.id)}">Lanjut ke naskah</button>${idInduk(i) ? '' : `<button type="button" class="tbl" data-act="ke-pecah" data-v="${esc(i.id)}">Pecah jadi konten</button>`}<button type="button" class="tbl" data-act="ide-kerja" data-v="${esc(i.id)}">${ruangDari(i) === 'pribadi' ? 'Jadikan proyek' : 'Jadikan kerjaan KPI'}</button></div><div class="baris-aksi"><button type="button" class="tbl" data-act="tutup">Tutup</button><button type="button" class="tbl hapus" data-act="hapus" data-t="ide" data-v="${esc(i.id)}">Hapus</button></div></form>`);
 }
 function dlgFormula(f) {
   dialog(`<form data-form="formula" data-id="${esc(f.id)}"><p class="redup">Pola #${esc(f.kode)}${f.akun ? ' · ' + esc(f.akun) : ''}${linkAman(f.link) ? ` · <a href="${esc(f.link)}" target="_blank" rel="noopener">Lihat karya</a>` : ''}</p>
@@ -1124,7 +1201,7 @@ function ambilHasil(id) { const v = $('#' + id).value.trim(); if (!v) { kabar('T
 const AKSI = {
   tab(v) { S.tab = v; S.cari = ''; gambar(true); },
   tugas(v) { draf.naskah.tugas = v; simpanDraf(); gambar(); },
-  ruang(v) { simpanNote(); S.note = ''; S.noteDari = ''; S.kalDraf = ''; S.ruang = v; draf = semuaDraf[v]; S.cari = ''; S.bulanLap = ''; gudang.tulis('ruang', v); if (S.tab === 'atur') S.tab = 'kpi'; gambar(true); },
+  ruang(v) { simpanNote(); S.note = ''; S.noteDari = ''; S.kalDraf = ''; S.pecahan = null; S.teksPecah = ''; S.ruang = v; draf = semuaDraf[v]; S.cari = ''; S.bulanLap = ''; gudang.tulis('ruang', v); if (S.tab === 'atur') S.tab = 'kpi'; gambar(true); },
   periode(v) { S.periode = v; S.geser = 0; gambar(); },
   geser(v) { S.geser = Math.min(0, S.geser + Number(v)); gambar(); },
   kerja(v) { S.kerja = v; gambar(); }, studio(v) { S.studio = v; gambar(); }, bedah(v) { S.bedah = v; gambar(); },
@@ -1139,8 +1216,25 @@ const AKSI = {
   'ide-kerja'(v) {
     if (ruangDari(cari('ide', v)) === 'pribadi') { const i = cari('ide', v); return dlgKerja({ ideId: v, judul: i.judul, brand: i.brand, status: 'Proses', format: { film: 'Short movie', design: 'Design / poster' }[i.jenis] || FORMAT_PRIBADI[0], catatan: i.ringkasan }); }
     // Satu ide berjalan lewat tiga catatan KPI: ide, plan & brief, lalu produksi
-    const i = cari('ide', v), sudah = DB.kerjaan.filter(k => k.ideId === v).map(k => k.kpi), kpi = ['ide', 'plan', 'produksi'].find(j => !sudah.includes(j)) || 'produksi';
-    dlgKerja({ ideId: v, project: DB.kerjaan.find(k => k.ideId === v)?.project || '', judul: i.judul, brand: i.brand, status: kpi === 'ide' ? 'Selesai' : 'Proses', kpi, konsep: i.ringkasan || i.hasil.slice(0, 600), format: { film: 'Short movie', design: 'Design / poster', program: 'Event / program', jualan: 'Copy / naskah' }[i.jenis] || FORMAT[0], level: i.jenis === 'film' ? 'complex' : '', catatan: '' });
+    const i = cari('ide', v), sudah = DB.kerjaan.filter(k => k.ideId === v).map(k => k.kpi), kpi = idInduk(i) ? 'produksi' : ['ide', 'plan', 'produksi'].find(j => !sudah.includes(j)) || 'produksi';
+    const ft = formatAnak(i), cocok = idInduk(i) && FORMAT.find(x => /carousel/i.test(ft) ? /carousel/i.test(x) : /poster|design|desain|feed/i.test(ft) ? /design|poster/i.test(x) : /reels|story/i.test(ft) ? /reels/i.test(x) : /copy/i.test(x));
+    dlgKerja({ ideId: v, project: DB.kerjaan.find(k => k.ideId === v || (idInduk(i) && k.ideId === idInduk(i)))?.project || indukDari(i)?.judul || '', judul: i.judul, brand: i.brand, status: kpi === 'ide' ? 'Selesai' : 'Proses', kpi, konsep: i.ringkasan || i.hasil.slice(0, 600), format: cocok || { film: 'Short movie', design: 'Design / poster', program: 'Event / program', jualan: 'Copy / naskah' }[i.jenis] || FORMAT[0], level: i.jenis === 'film' ? 'complex' : '', catatan: '' });
+  },
+  'ke-pecah'(v) { pasangPecah(v); tutup(); S.tab = 'studio'; S.studio = 'pecah'; gambar(true); },
+  'baca-pecah'() {
+    const t = $('#hasil-pecah').value; if (!t.trim()) { $('#hasil-pecah').focus(); return kabar('Tempel dulu hasil dari Gemini.'); }
+    S.teksPecah = t; S.pecahan = bacaPecahan(t); gambar();
+    if (!S.pecahan.length) return kabar('Tidak ada konten yang terbaca. Pastikan ada baris "=== KONTEN 1 ===" dan "JUDUL:".');
+    $('[data-act=simpan-pecah]').scrollIntoView({ block: 'nearest' });
+  },
+  'simpan-pecah'() {
+    const l = (S.pecahan || []).filter(x => !x.buang), d = draf.pecah; if (!l.length) return kabar('Centang minimal satu konten.');
+    if (l.some(x => x.hasil.length > 45000)) return kabar('Ada konten yang terlalu panjang.');
+    let induk = cari('ide', d.ideId);
+    if (!induk) { const id = idBaru(); catat('ide', 'simpan', { id, jenis: 'konten', brand: d.brand, judul: (d.judul || '').trim() || (d.konsep || '').trim().split('\n')[0].slice(0, 80) || 'Ide tanpa judul', ringkasan: '', hasil: d.konsep || '', naskah: '', formulaId: '', ruang: S.ruang, status: 'Ide', dibuat: hariIni() }); induk = cari('ide', id); }
+    const cap = Date.now().toString(36);
+    l.forEach((x, n) => catat('ide', 'simpan', { id: `${induk.id}__${cap}${String(n + 1).padStart(2, '0')}`, jenis: x.jenis, brand: induk.brand, judul: x.judul.slice(0, 200), ringkasan: x.ringkasan, hasil: x.hasil, naskah: '', formulaId: induk.formulaId || '', ruang: ruangDari(induk), status: 'Ide', dibuat: hariIni() }));
+    S.pecahan = null; S.teksPecah = ''; draf.pecah = { ...drafAwal(S.ruang).pecah, brand: induk.brand }; simpanDraf(); S.bukaInduk = induk.id; S.studio = 'papan'; gambar(true); kabar(`${l.length} konten tersimpan di papan ide.`);
   },
   'ke-naskah'(v) { pasangIde(v); tutup(); S.studio = 'naskah'; gambar(true); },
   'pakai-formula'(v) { draf.ide.formulaId = v; simpanDraf(); tutup(); S.tab = 'studio'; S.studio = 'diskusi'; gambar(true); kabar('Pola sudah masuk ke prompt.'); },
@@ -1194,6 +1288,7 @@ const AKSI = {
 };
 // Baris "Dulu ada: ..." dari hasil Gemini langsung mengisi kerangka naskah
 const ambilKalimat = teks => Object.fromEntries(KALIMAT5.map(k => [k[0], (String(teks || '').match(new RegExp('^[\\s*#>\\-\\d.)]*' + k[1] + '[\\s*_]*:[\\s*_]*(.+)$', 'im')) || [])[1]]).filter(x => x[1] && x[1].trim() !== '...').map(([k, v]) => [k, v.replace(/[*_]+\s*$/, '').trim()]));
+function pasangPecah(id) { const i = cari('ide', id), { konsep, judul, ...sisa } = draf.pecah; if (i && draf.pecah.ideId === id) return; draf.pecah = i ? { ...sisa, ideId: id, brand: i.brand, konsep: i.hasil } : { ...sisa, ideId: '' }; S.pecahan = null; S.teksPecah = ''; simpanDraf(); }
 function pasangIde(id) {
   const i = cari('ide', id), d = draf.naskah;
   if (!i) { d.ideId = ''; simpanDraf(); return; }
@@ -1210,7 +1305,7 @@ document.addEventListener('input', e => {
     t.hidden = !m; t.required = m && 'wajib' in el.dataset; t.value = m ? '' : el.value;
     t.dispatchEvent(new Event('input', { bubbles: true })); if (m) t.focus(); return;
   }
-  if (el.dataset.d) { const [f, k] = el.dataset.d.split('.'); draf[f][k] = el.type === 'checkbox' ? el.checked : el.value; simpanDraf(); $('#p-' + f).value = teksPrompt(f); if (k === 'formulaId') { const t = el.closest('.duo').querySelector('textarea'); t.hidden = el.value !== MANUAL; if (!t.hidden) t.focus(); } }
+  if (el.dataset.d) { const [f, k] = el.dataset.d.split('.'); draf[f][k] = el.type === 'checkbox' ? el.checked : el.value; simpanDraf(); $('#p-' + f).value = teksPrompt(f); if (f === 'pecah') $('#total-pecah').textContent = totalPecah(draf.pecah) + ' konten'; if (k === 'formulaId') { const t = el.closest('.duo').querySelector('textarea'); t.hidden = el.value !== MANUAL; if (!t.hidden) t.focus(); } }
   if (el.closest('[data-daftar=kpiBaru]')) tampilBobot();
   if ('cara' in el.dataset) { const t = el.closest('.isian').querySelector('label:has([data-simpan^=isian_])'); t.hidden = el.value !== 'sendiri'; if (!t.hidden) t.querySelector('input').focus(); }
   if ('cari' in el.dataset) { S.cari = el.value; const p = el.selectionStart; gambar(); const n = $('[data-cari]'); n.focus(); n.setSelectionRange(p, p); }
@@ -1218,6 +1313,9 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   if (e.target.closest('form[data-form=kerja]')) saatKerja();
   if (e.target.dataset.actUbah === 'bulan') { S.bulanLap = e.target.value; gambar(); }
+  if (e.target.dataset.actUbah === 'ide-pecah') { pasangPecah(e.target.value); gambar(); }
+  if (e.target.dataset.pecahan) { const x = S.pecahan[Number(e.target.dataset.pecahan)]; x.buang = !e.target.checked; $('[data-act=simpan-pecah]').textContent = `Simpan ${S.pecahan.filter(y => !y.buang).length} konten`; }
+  if (e.target.id === 'hasil-pecah') S.teksPecah = e.target.value;
   if (e.target.dataset.actUbah === 'ide-naskah') { pasangIde(e.target.value); gambar(); }
 });
 document.addEventListener('submit', e => {
