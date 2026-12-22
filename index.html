@@ -287,7 +287,7 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 .baris-edit.luas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;align-items:end;padding:12px;border:1px solid var(--garis,#0002);border-radius:12px}
 .baris-edit.luas>.f:first-child{grid-column:1/-1}.baris-edit.luas input,.baris-edit.luas select{width:100%;min-width:0}.baris-edit.luas .tbl{justify-self:start}
 .grup-edit{display:grid;gap:10px}.baris-daftar:empty{display:none}
-.baris-edit.luas>.f:has(select){grid-column:1/-1}
+.baris-edit.luas>.f:has(select),.baris-edit.luas>.f:has(textarea){grid-column:1/-1}
 .baris-daftar:has(.baris-edit)+p.redup{display:none}
 
 /* kalender & note */
@@ -334,7 +334,7 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 /* ===== ISI PROMPT: ringkasan prinsip buku + perakit prompt untuk Gemini ===== */
 const BRAND_AWAL = {
   SADU: 'SADU Burger & Coffee, Pontianak (cabang Jl. Ampera dan Jl. Gajah Mada). Burger dengan roti gandum utuh, daging sapi dan ayam asli, saus racikan sendiri bergaya Nusantara, plus kopi susu: Manjain, Arenin, Lumerin, Karamelin. Posisi: mengubah anggapan "burger itu junkfood". Target: pelajar/mahasiswa dan keluarga. Batas: jangan membuat klaim kesehatan atau gizi tanpa data.',
-  'Azuraya Vape Store': 'Azuraya Vape Store, retail vape dengan toko di berbagai kota Kalimantan Barat. Batas: hanya untuk pengguna dewasa 21+, jangan menyasar atau menampilkan anak/remaja, jangan membuat klaim kesehatan atau "lebih aman", dan ingatkan aku mengecek aturan iklan rokok elektronik serta kebijakan platform sebelum tayang.',
+  'Azuraya Vape Store': 'Azuraya Vape Store, retail vape dengan toko di berbagai kota Kalimantan Barat. Batas: hanya untuk pengguna dewasa 21+, jangan menyasar atau menampilkan anak/remaja, jangan membuat klaim kesehatan atau "lebih aman", dan ingatkan aku mengecek aturan iklan rokok elektronik serta kebijakan platform sebelum tayang. PP 28/2024 melarang iklan rokok elektronik di media sosial, jadi untuk konten medsos dan drama: jangan menampilkan produk, orang memakai vape, harga, promo, atau ajakan beli. Ceritakan orang, tim, pelayanan, atau kehidupan sehari-hari.',
   'Azuraya Grup': 'PT Azuraya Grup Perkasa, berdiri sejak 2016 di Kalimantan Barat, menaungi Azuraya Vape Store dan SADU Burger & Coffee. Konten akun grup: cerita perusahaan, tim, dan budaya kerja.',
   Pribadi: 'Karya pribadi Raziq: sutradara, videografer, fotografer, desainer grafis, editor, dan colorist. Bebas dari kepentingan brand; yang diutamakan rasa, kejujuran, dan sudut pandang.',
   Freelance: 'Proyek klien di luar SADU dan Azuraya, misalnya jasa colorist, video, foto, atau desain. Keputusan akhir ada di klien, jadi tanyakan brief, referensi, dan batasannya.',
@@ -420,6 +420,16 @@ const KELOMPOK = { gabung: ['Gabungan dua buku', 'Prinsip yang ada di keduanya, 
 const BUKU = { cerita: 'buku "The Art of Story Telling" (Akademi Creator)', dua: 'gabungan buku "The Art of Story Telling" dan "Copy dari Hati"' };
 let PLAN10 = [['tujuan', 'Tujuan konten'], ['audiens', 'Target audiens'], ['pilar', 'Content pilar'], ['topik', 'Topik dan pesan utama'], ['hook', 'Hook atau opening'], ['alur', 'Alur cerita atau script'], ['visual', 'Referensi visual'], ['format', 'Format dan durasi'], ['cta', 'CTA'], ['platform', 'Platform publikasi']];
 const brief10 = () => `Tutup dengan PLAN & BRIEF berisi ${PLAN10.length} data, tidak boleh ada yang kosong: ` + PLAN10.map((x, i) => `${i + 1}) ${x[1]}`).join(', ') + '.';
+// Bagian brief campaign: [id, nama, arahan untuk Gemini]
+let CAMPAIGN = [
+  ['judul', 'Judul & Konsep Dasar Campaign', 'nama campaign yang mudah diingat, lalu 2-3 kalimat: ceritanya apa dan kenapa campaign ini perlu ada'],
+  ['objective', 'Objective / Tujuan Campaign', 'satu tujuan utama yang bisa diukur, maksimal dua tujuan pendukung, dan angka yang dipantau. Target angka hanya dari data yang kuberi, kalau belum ada tulis [ISI: ...]'],
+  ['audience', 'Target Audience', 'siapa mereka, sedang di situasi apa, apa yang mereka mau, dan apa yang membuat mereka ragu. Bedakan target utama dan pendukung'],
+  ['message', 'Key Message', 'satu kalimat yang harus diingat orang, lalu 2-3 pesan pendukung beserta bukti nyatanya'],
+  ['theme', 'Campaign Theme / Big Idea', 'satu gagasan besar yang mengikat semua konten, tagline, nada bicara, dan arah visualnya'],
+  ['kebutuhan', 'Kebutuhan Desain & Konten', 'daftar lengkap yang harus dibuat, satu baris satu kebutuhan: jumlah, jenis dan ukuran, dipakai di mana, isi pesannya, dan tenggatnya. Sesuaikan dengan tim, budget, dan kanal yang kupunya'],
+];
+const briefCampaign = () => CAMPAIGN.map((x, i) => `${i + 1}. ${x[1]}${x[2] ? ': ' + x[2] : ''}`).join('\n');
 const ringkasMateri = nama => MATERI.filter(m => nama.includes(m[0])).map(m => `${m[0].toUpperCase()} — ${m[1]}\n${m[2].map(x => '- ' + x).join('\n')}`).join('\n\n');
 
 const JUJUR = 'KEJUJURAN\nJangan mengarang kejadian, angka, testimoni, atau pengalaman. Kalau butuh fakta yang belum kuberi, tulis [ISI: ...] atau tanyakan. Kalau ideku lemah, bilang terus terang beserta alasannya.';
@@ -430,8 +440,24 @@ const susun = bagian => bagian.filter(b => b && b.trim()).join('\n\n');
 const blokBrand = (brand, ctx) => `BRAND: ${brand}\n${ctx[brand] || '[Konteksnya belum ada. Tanyakan singkat: ini tentang apa, untuk siapa, dan apa batasannya.]'}`;
 const blokFormula = f => f ? `POLA REFERENSI (ATM) — ${f.kode ? '#' + f.kode + ' ' : ''}${f.nama}\n${f.hasil}\n\nAmbil hanya POLA-nya (urutan, ritme, cara membuka rasa penasaran). Jangan menyalin kalimat, tokoh, visual khas, musik, atau judul aslinya. Sebutkan apa yang ditiru dan apa yang dimodifikasi.` : '';
 
+// 5 Kalimat dari The Art of Story Telling: [kunci, awalan, perannya di konten, petunjuk isi]
+const KALIMAT5 = [['dulu', 'Dulu ada', 'Empati', 'Tokoh dan dunianya'], ['setiap', 'Setiap hari', 'Empati', 'Keadaan normalnya'], ['suatu', 'Suatu hari', 'Hook', 'Gangguan yang mengubah semuanya'], ['gara', 'Gara-gara itu', 'Isi', 'Akibat berantai yang makin berat'], ['sampai', 'Sampai akhirnya', 'Aksi', 'Tokoh pulang dalam keadaan berubah']];
+const kalimatKu = d => KALIMAT5.map(k => baris(k[1], d[k[0]])).filter(Boolean).join('\n');
+// Semua prinsip storytelling; Ajakan dan Jujur di film diganti SESUAI_FILM dan FIKSI
+const CERITA_KONTEN = ['5 Kalimat', 'HEIA', '3 Penguat', 'Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Menahan & menjawab', 'Ajakan', 'Delivery', '1 cerita, banyak wajah', 'Jujur'];
+const CERITA_FILM = CERITA_KONTEN.filter(x => !['Ajakan', 'Jujur'].includes(x));
+const SESUAI_FILM = 'PENYESUAIAN UNTUK FILM\n- Kelima kalimat menjadi lima babak: dunia biasa, gangguan, ujian, titik balik, pulang berubah.\n- HEIA dibaca sebagai: gambar pembuka yang memancing pertanyaan, penonton mengenali tokohnya, rantai ujian, lalu gambar terakhir yang tertinggal di kepala.\n- Tidak ada CTA. Penutupnya adalah gambar atau tindakan, bukan ajakan.\n- Mirror berarti penonton melihat dirinya di tokoh, bukan disapa langsung.\n- Onion dipakai untuk mengatur kapan penonton tahu sesuatu, bukan untuk memancing.\n- Delivery menjadi arahan akting: nada, jeda, dan tindakan.\n- Abaikan poin yang khusus jualan, caption, atau platform.\n- Ukur cerita dengan lokasi, pemain, dan durasi yang kupunya.';
+const pakaiCampaign = d => (d.jenis === 'film' ? !!d.drama : d.campaign !== false) && CAMPAIGN.length > 0;
+const DRAMA = d => `DRAMA UNTUK BRAND
+${[baris('Bentuk', d.episode), baris('Peran brand di cerita', d.peran)].filter(Boolean).map(x => x + '\n').join('')}- Satu drama untuk satu brand. Cerita dulu, brand hidup di dalamnya, bukan iklan yang diberi dialog.
+- Konflik diambil dari hidup Target Audience. Key Message dibuktikan lewat pilihan dan tindakan tokoh, jangan diucapkan.
+- Brand atau produk muncul saat tokoh memang membutuhkannya, satu atau dua momen saja, dan bukan penyelamat ajaib.
+- Tes: kalau brand-nya dihapus, cerita harus terasa kehilangan sesuatu. Kalau terasa seperti iklan, tulis ulang.
+- Kalau berseri: tiap episode punya gangguan dan jawaban kecilnya sendiri, dibuka langsung di tengah kejadian, lalu ditutup dengan pertanyaan untuk episode berikutnya. Orang yang baru menonton satu episode tetap paham.
+- Di dalam film tetap tanpa ajakan. Ajakan hanya di caption.
+- Semua batas di konteks brand juga mengikat ceritanya. Kalau ideku melanggar, bilang dan beri gantinya.`;
 function promptIde(d, ctx, formula) {
-  const j = JENIS[d.jenis], film = d.jenis === 'film';
+  const j = JENIS[d.jenis], film = d.jenis === 'film', cerita = film || d.jenis === 'konten';
   const peran = {
     konten: 'Creative Strategist dan storyteller untuk konten media sosial',
     film: 'pengembang cerita (story developer) film pendek yang mendampingi sutradara',
@@ -439,7 +465,7 @@ function promptIde(d, ctx, formula) {
     design: 'Art Director yang berpikir dari cerita sebelum bentuk',
     jualan: 'copywriter yang menjual lewat cerita jujur',
   }[d.jenis];
-  const lensa = { konten: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Menahan & menjawab', 'Ajakan', '5 Kalimat', '1 cerita, banyak wajah'], film: ['5 Kalimat', '3 Penguat'], program: ['5 Kalimat', 'Empati & Mirror', 'Sisi pembeli', 'Ajakan', '1 cerita, banyak wajah'], design: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Bahasa gampang'], jualan: ['9 Block', 'Tangga pembeli', 'Sisi pembeli', 'Bikin penasaran', 'Radar jualan', 'Iklan vs organik', 'Jujur'] }[d.jenis];
+  const lensa = { konten: CERITA_KONTEN, film: CERITA_FILM, program: ['5 Kalimat', 'Empati & Mirror', 'Sisi pembeli', 'Ajakan', '1 cerita, banyak wajah'], design: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Bahasa gampang'], jualan: ['9 Block', 'Tangga pembeli', 'Sisi pembeli', 'Bikin penasaran', 'Radar jualan', 'Iklan vs organik', 'Jujur'] }[d.jenis];
   const opsi = {
     konten: 'Untuk tiap ide tulis: judul kerja, kalimat hook, kerangka 5 kalimat, emosi utama, format yang paling pas, dan alasan orang akan membagikannya. Satu ide harus aman, satu berani, satu tak terduga.',
     film: 'Untuk tiap ide tulis: judul kerja, logline satu kalimat, kerangka 5 kalimat, apa yang tokoh INGINKAN dan apa yang sebenarnya ia BUTUHKAN, gambar pembuka, gambar penutup, dan tantangan produksinya dengan sumber dayaku.',
@@ -453,9 +479,12 @@ function promptIde(d, ctx, formula) {
     'BAHAN DARIKU\n' + (j.ide.map(f => baris(f[1], d[f[0]])).filter(Boolean).join('\n') || '- Belum ada. Bantu aku menemukannya lewat pertanyaan.') + (d.catatan ? '\n' + baris('Catatan', d.catatan) : ''),
     blokFormula(formula),
     'PRINSIP CERITA\n' + ringkasMateri(lensa),
-    film ? 'PENYESUAIAN UNTUK FILM\n- Kelima kalimat menjadi lima babak: dunia biasa, gangguan, ujian, titik balik, pulang berubah.\n- Tidak ada CTA. Penutupnya adalah gambar atau tindakan yang tertinggal di kepala penonton.\n- Onion dipakai untuk mengatur kapan penonton tahu sesuatu, bukan untuk memancing.\n- Ukur cerita dengan lokasi, pemain, dan durasi yang kupunya.' : '',
+    film ? SESUAI_FILM : '',
+    film && d.drama ? DRAMA(d) : '',
+    cerita && kalimatKu(d) ? '5 KALIMAT DARIKU\n' + kalimatKu(d) + '\nLengkapi yang kosong dan perbaiki yang lemah, tapi beri tahu bagian mana yang kamu ubah.' : '',
     film ? FIKSI : JUJUR,
-    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n(konsep lengkap yang sudah kita sepakati)`,
+    pakaiCampaign(d) ? `BRIEF CAMPAIGN\nHasil akhir wajib memuat ${CAMPAIGN.length} bagian ini, supaya aku tidak perlu menulisnya manual:\n${briefCampaign()}\nIsi semuanya dari hasil diskusi kita. Kalau ada data yang belum kuberi, tanyakan sebelum KUNCI. Jangan diisi karangan.` : '',
+    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}`,
   ]);
 }
 
@@ -472,7 +501,7 @@ function promptNaskah(d, ctx, formula, ide) {
   }[d.jenis];
   const kerangka = film
     ? [['dulu', 'Dulu ada (tokoh dan dunianya)'], ['setiap', 'Setiap hari (keadaan normal)'], ['suatu', 'Suatu hari (gangguan)'], ['gara', 'Gara-gara itu (rantai ujian)'], ['sampai', 'Sampai akhirnya (pulang berubah)'], ['ingin', 'Tokoh ingin / sebenarnya butuh']]
-    : [['suatu', 'H - Hook ("Suatu hari...")'], ['dulu', 'E - Empati ("Dulu ada / setiap hari...")'], ['gara', 'I - Isi ("Gara-gara itu...")'], ['sampai', 'A - Aksi ("Sampai akhirnya...")']];
+    : KALIMAT5.map(k => [k[0], `${k[1]} (${k[2]})`]);
   const rincian = [['durasi', 'Durasi / panjang'], ['bentuk', 'Bentuk'], ['gaya', 'Gaya bahasa'], ['emosi', 'Emosi yang ditinggalkan'], ['detail', 'Detail nyata yang wajib masuk'], ['cta', 'Ajakan'], ['waktu', 'Tanggal dan tenggat'], ['tim', 'Tim dan pembagian tugas'], ['budget', 'Budget'], ['sukses', 'Ukuran sukses'], ['ukuran', 'Ukuran / format'], ['headline', 'Teks yang tampil'], ['alat', 'Dikerjakan dengan'], ['catatan2', 'Catatan']]
     .filter(r => FIELD2[d.jenis].some(f => f[0] === r[0])).map(r => baris(r[1], d[r[0]])).filter(Boolean).join('\n');
   const keluaran = {
@@ -486,14 +515,18 @@ function promptNaskah(d, ctx, formula, ide) {
     blokBrand(d.brand, ctx),
     'KONSEP TERPILIH\n' + (ide ? `${ide.judul}\n` : '') + (konsep || '[Belum diisi. Tanyakan konsepnya kepadaku sebelum menulis.]'),
     blokFormula(formula),
-    cerita ? (film ? 'KERANGKA LIMA BABAK\n' : 'KERANGKA HEIA + 5 KALIMAT\n') + (kerangka.map(k => baris(k[1], d[k[0]])).filter(Boolean).join('\n') || '- Susun dari konsep di atas, lalu tunjukkan kepadaku.') : '',
+    cerita ? (film ? 'KERANGKA LIMA BABAK\n' : 'KERANGKA HEIA + 5 KALIMAT\n') + (kerangka.map(k => baris(k[1], d[k[0]])).filter(Boolean).join('\n') || '- Susun dari konsep di atas, lalu tunjukkan kepadaku.') + (film ? '' : '\nUrutan di atas adalah urutan cerita. Di video, buka dengan "Suatu hari" sebagai hook, lalu mundur sebentar ke "Dulu ada" dan "Setiap hari" sebagai empati.') : '',
     cerita ? 'CARA MEMBUKA\n- ' + (d.pintu || PINTU[0]) + (film ? '\n- Buka dengan gambar yang memancing pertanyaan, masuk dari tengah kejadian. Bukan narasi perkenalan.' : '\n- Masuk dari tengah kejadian. Hook adalah janji, isinya wajib sampai ke sana.') : '',
     cerita && pakai.length ? 'TEKNIK YANG DIPAKAI\n' + pakai.map(k => `- ${TEKNIK[k][0]}: ${TEKNIK[k][1]}`).join('\n') : '',
     rincian ? 'RINCIAN\n' + rincian : '',
-    film ? '' : 'PRINSIP\n' + ringkasMateri({ konten: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Menahan & menjawab', 'Ajakan'], program: ['Empati & Mirror', 'Sisi pembeli', 'Ajakan'], design: ['Hook & Stopper', 'Isi yang terasa', 'Bahasa gampang'] }[d.jenis]),
+    'PRINSIP\n' + ringkasMateri({ konten: CERITA_KONTEN, film: CERITA_FILM, program: ['Empati & Mirror', 'Sisi pembeli', 'Ajakan'], design: ['Hook & Stopper', 'Isi yang terasa', 'Bahasa gampang'] }[d.jenis]),
+    film ? SESUAI_FILM : '',
+    film && d.drama ? DRAMA(d) : '',
     cerita ? BAHASA : '',
     film ? FIKSI : JUJUR,
     'HASIL YANG KUMAU\n' + keluaran,
+    film && d.drama ? 'TAMBAHAN UNTUK DRAMA BRAND\nSetelah skenario, beri: caption beserta ajakannya untuk tiap episode, ide teaser, dan daftar cek: di adegan mana Key Message terbukti, di mana brand muncul, dan batas brand mana yang harus kucek sebelum tayang.' : '',
+    ['program', 'design', 'film'].includes(d.jenis) && pakaiCampaign(d) ? `BRIEF CAMPAIGN\nLetakkan ${CAMPAIGN.length} bagian ini di paling atas hasil final. Kalau sudah ada di konsep, pakai isinya dan rapikan saja, jangan diganti arahnya. Kalau belum ada, susun dari konsep dan rincianku:\n${briefCampaign()}` : '',
     `Sebelum menulis, tanyakan maksimal 2 hal yang paling menentukan. Setelah draf jadi, kritik sendiri bagian terlemahnya dan tawarkan perbaikan. Saat aku mengetik KUNCI, tulis versi final saja tanpa pembuka, diawali baris "JUDUL: ...".`,
   ]);
 }
@@ -566,6 +599,7 @@ function promptOtak(ctx, formula) {
     formula.length ? 'POLA YANG SUDAH KUBEDAH\n' + formula.map(f => `#${f.kode} ${f.nama} (${f.kategori || 'umum'})\n${f.hasil.slice(0, 1200)}`).join('\n\n') : '',
     'UNTUK SHORT MOVIE\nPakai lima babak, tanpa CTA. Fiksi boleh, emosi harus jujur. Utamakan gambar dan tindakan daripada penjelasan.',
     brief10().replace('Tutup dengan', 'Untuk setiap konten brand yang sudah final, tutup dengan'),
+    `UNTUK PROGRAM ATAU CAMPAIGN\nHasil final wajib memuat ${CAMPAIGN.length} bagian ini:\n${briefCampaign()}`,
     BAHASA, JUJUR,
     'CARA KERJA\nTanya maksimal 3 hal dulu, beri 3 pilihan yang benar-benar berbeda, tunjukkan favoritmu beserta kelemahannya. Saat aku mengetik KUNCI, tulis hasil final dengan format JUDUL, RINGKASAN, HASIL.',
   ]);
@@ -961,24 +995,26 @@ function rekapPribadi() {
 function studioDiskusi() {
   const d = draf.ide;
   return `<div class="dua"><section class="panel"><h2>Bahan awal</h2>${pilih('jenis-ide', Object.keys(JENIS).map(k => [k, JENIS[k].nama]), d.jenis, 'Jenis ide')}
-    <div class="isian">${pilihBrand('ide')}${JENIS[d.jenis].ide.map(f => field('ide', f, d[f[0]])).join('')}${pilihFormula('ide', d.formulaId)}${field('ide', ['catatan', 'Catatan lain', 'Boleh kosong', 'area'], d.catatan)}</div>
+    <div class="isian">${pilihBrand('ide')}${JENIS[d.jenis].ide.map(f => field('ide', f, d[f[0]])).join('')}${['konten', 'film'].includes(d.jenis) ? `<details${kalimatKu(d) ? ' open' : ''}><summary>5 Kalimat, boleh kosong</summary><p class="redup kecil">Isi yang sudah terbayang saja. Sisanya dibantu Gemini.</p><div class="isian">${KALIMAT5.map(k => field('ide', [k[0], k[1], k[3], 'area'], d[k[0]])).join('')}</div></details>` : ''}${pilihFormula('ide', d.formulaId)}${field('ide', ['catatan', 'Catatan lain', 'Boleh kosong', 'area'], d.catatan)}</div>
+    ${d.jenis === 'film' ? `<div><label class="cek"><input type="checkbox" data-d="ide.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('ide', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('ide', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : `<div><label class="cek"><input type="checkbox" data-d="ide.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>`}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="ide">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-ide', teksPrompt('ide'), 'Isian boleh tidak lengkap, Gemini akan bertanya. Kalau idenya sudah pas, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasilnya</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-ide" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-ide">Simpan ke papan ide</button></div></div></section></div>`;
 }
 function studioNaskah() {
   const d = draf.naskah, film = d.jenis === 'film', cerita = ['konten', 'film'].includes(d.jenis);
-  const kerangka = film ? [['dulu', 'Dulu ada', 'Tokoh dan dunianya'], ['setiap', 'Setiap hari', 'Keadaan normalnya'], ['suatu', 'Suatu hari', 'Gangguan yang mengubah semuanya'], ['gara', 'Gara-gara itu', 'Akibat berantai yang makin berat'], ['sampai', 'Sampai akhirnya', 'Keadaan baru tokoh']]
-    : [['suatu', 'Hook: "Suatu hari..."', 'Momen yang bikin orang bertanya "terus gimana?"'], ['dulu', 'Empati: "Dulu ada, setiap hari..."', 'Situasi yang penonton kenal'], ['gara', 'Isi: "Gara-gara itu..."', 'Rangkaian kejadian atau nilai utamanya'], ['sampai', 'Aksi: "Sampai akhirnya..."', 'Perubahan dan penutupnya']];
+  const kerangka = KALIMAT5.map(k => [k[0], film ? k[1] : `${k[1]} (${k[2]})`, k[3]]);
   return `<div class="dua"><section class="panel"><h2>${esc(JENIS[d.jenis].tahap2)}</h2>${pilih('jenis-naskah', Object.keys(JENIS).map(k => [k, JENIS[k].nama]), d.jenis, 'Jenis naskah')}
     ${d.jenis === 'jualan' ? pilih('tugas', Object.entries(TUGAS), d.tugas || 'tulis', 'Tugas Gemini') : ''}
     <div class="isian"><label class="f">Ambil dari papan ide<select data-act-ubah="ide-naskah">${opsi(diRuang(DB.ide).map(i => [i.id, `${i.judul} (${JENIS[i.jenis]?.nama || ''})`]), d.ideId, diRuang(DB.ide).length ? 'Tulis konsep sendiri' : 'Papan ide masih kosong')}</select></label>
     ${pilihBrand('naskah')}
     ${field('naskah', d.jenis === 'jualan' && d.tugas && d.tugas !== 'tulis' ? ['konsep', 'Copy yang mau diperiksa', 'Tempel copy lengkapnya', 'area'] : ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}${pilihFormula('naskah', d.formulaId)}</div>
-    ${cerita ? `<details${film ? ' open' : ''}><summary>${film ? 'Kerangka lima babak' : 'Kerangka HEIA + 5 Kalimat'}</summary><div class="isian">${kerangka.map(f => field('naskah', [...f, 'area'], d[f[0]])).join('')}</div></details>
+    ${cerita ? `<details open><summary>${film ? 'Kerangka lima babak' : '5 Kalimat + HEIA'}</summary><div class="isian">${kerangka.map(f => field('naskah', [...f, 'area'], d[f[0]])).join('')}</div></details>
     ${pilihManual(film ? 'Cara membuka film' : 'Pintu masuk hook', 'data-d="naskah.pintu"', PINTU, d.pintu || PINTU[0])}
     <fieldset><legend>Teknik yang dipakai</legend><div class="isian grid2" style="gap:0 14px">${Object.keys(TEKNIK).map(k => `<label class="cek"><input type="checkbox" data-d="naskah.t_${k}"${d['t_' + k] !== false ? ' checked' : ''}>${esc(TEKNIK[k][0])}</label>`).join('')}</div></fieldset>` : ''}
     <div class="isian">${FIELD2[d.jenis].map(f => field('naskah', f, d[f[0]])).join('')}</div>
+    ${film ? `<div><label class="cek"><input type="checkbox" data-d="naskah.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('naskah', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('naskah', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : ''}
+    ${['program', 'design'].includes(d.jenis) ? `<div><label class="cek"><input type="checkbox" data-d="naskah.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>` : ''}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="naskah">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-naskah', teksPrompt('naskah'), 'Diskusikan sampai enak dibaca keras-keras. Kalau sudah final, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasil final</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-naskah" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-naskah">${d.ideId && cari('ide', d.ideId) ? 'Simpan ke ide ini' : 'Simpan sebagai ide baru'}</button></div></div></section></div>`;
@@ -992,8 +1028,10 @@ function studioBuku() {
   return `<section class="panel"><h2>Bekal untuk Gemini</h2><p class="redup" style="max-width:68ch">Berisi ringkasan kedua buku, konteks brand, dan semua pola di katalogmu. Tempel di awal chat, atau simpan sebagai instruksi Gem di Gemini supaya tidak perlu diulang.</p><div class="baris-aksi"><button class="tbl inti" data-act="salin-otak">Salin bekal</button><a class="tbl" href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini</a></div></section>
     ${Object.keys(KELOMPOK).map(g => `<section class="panel materi"><div><h2>${KELOMPOK[g][0]}</h2><p class="redup kecil">${KELOMPOK[g][1]}</p></div><div>${MATERI.filter(m => m[3] === g).map(([a, b, c]) => `<details><summary><span>${esc(a)} <span class="redup kecil">${esc(b)}</span></span></summary><ul style="margin-bottom:14px">${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div></section>`).join('')}`;
 }
+// Di ruang Pekerjaan film dianggap drama brand, di Pribadi dianggap karya sendiri
+const dramaAktif = d => d.drama ?? !pribadi();
 function teksPrompt(f) {
-  const d = draf[f];
+  const d = { ...draf[f], drama: dramaAktif(draf[f]) };
   if (f === 'ide') return promptIde(d, ctxBrand(), ambilPola(d)) + tambahanPrompt(d.jenis);
   if (f === 'naskah') return promptNaskah(d, ctxBrand(), ambilPola(d), cari('ide', d.ideId)) + tambahanPrompt(d.jenis);
   return promptBedah(d) + tambahanPrompt('bedah');
@@ -1154,10 +1192,12 @@ const AKSI = {
   async tarik() { await sinkronkan(true); gambar(); kabar(sinkron.s === 'ok' ? 'Data sudah terbaru.' : sinkron.sebab); },
   putus() { if (!confirm(antre.length ? `${antre.length} perubahan belum terkirim ke Sheet. Tetap putuskan?` : 'Putuskan dari Google Sheet? Data di Sheet tidak terhapus.')) return; kon = { url: '', pin: '' }; gudang.tulis('koneksi', kon); sinkron = { s: 'lokal' }; gambar(); },
 };
+// Baris "Dulu ada: ..." dari hasil Gemini langsung mengisi kerangka naskah
+const ambilKalimat = teks => Object.fromEntries(KALIMAT5.map(k => [k[0], (String(teks || '').match(new RegExp('^[\\s*#>\\-\\d.)]*' + k[1] + '[\\s*_]*:[\\s*_]*(.+)$', 'im')) || [])[1]]).filter(x => x[1] && x[1].trim() !== '...').map(([k, v]) => [k, v.replace(/[*_]+\s*$/, '').trim()]));
 function pasangIde(id) {
   const i = cari('ide', id), d = draf.naskah;
   if (!i) { d.ideId = ''; simpanDraf(); return; }
-  if (d.ideId !== id) draf.naskah = { ideId: id, jenis: JENIS[i.jenis] ? i.jenis : 'konten', brand: i.brand, konsep: i.hasil, formulaId: i.formulaId };
+  if (d.ideId !== id) draf.naskah = { ideId: id, jenis: JENIS[i.jenis] ? i.jenis : 'konten', brand: i.brand, konsep: i.hasil, formulaId: i.formulaId, ...ambilKalimat(i.hasil) };
   simpanDraf();
 }
 
@@ -1386,10 +1426,11 @@ const CARA = {
 };
 const cara = k => setelan(k, CARA[k][1][0][0]);
 const SUMBER = [['manual', 'Kuisi sendiri tiap bulan'], ['minus', '100 dikurangi jenis minus tambahan'], ['jumlah:produksi', 'Jumlah konten selesai'], ['jumlah:ide', 'Jumlah ide selesai'], ['jumlah:plan', 'Jumlah plan & brief selesai'], ['jumlah:evaluasi', 'Jumlah evaluasi selesai'], ['jumlah:attitude', 'Jumlah catatan kolaborasi selesai']];
-const AWAL = { level: LEVEL, brief: PLAN10, format: FORMAT, formatPribadi: FORMAT_PRIBADI, pintu: PINTU, materi: MATERI };
+const AWAL = { level: LEVEL, brief: PLAN10, campaign: CAMPAIGN, format: FORMAT, formatPribadi: FORMAT_PRIBADI, pintu: PINTU, materi: MATERI };
 const DAFTAR = {
   level: { judul: 'Level produksi dan point', kolom: [['nama', 'Level dan penjelasan'], ['poin', 'Point', 'number']], awal: () => Object.entries(AWAL.level).map(([id, [nama, poin]]) => ({ id, nama, poin })) },
   brief: { judul: 'Data yang wajib ada di plan & brief', kolom: [['nama', 'Nama data']], awal: () => AWAL.brief.map(([id, nama]) => ({ id, nama })) },
+  campaign: { luas: true, tambah: 'Tambah bagian', judul: 'Bagian brief campaign', ket: 'Bagian ini wajib ada di hasil akhir Gemini saat "Sertakan brief campaign" dicentang di Studio Ide.', kolom: [['nama', 'Nama bagian'], ['arahan', 'Arahan untuk Gemini', 'panjang']], awal: () => AWAL.campaign.map(([id, nama, arahan]) => ({ id, nama, arahan })) },
   kpiBaru: { bolehKosong: true, tambah: 'Tambah KPI', kolom: [['nama', 'Nama KPI'], ['bobot', 'Bobot %', 'number'], ['target', 'Target / bulan', 'number'], ['satuan', 'Satuan (boleh kosong)', 'teks'], ['sumber', 'Realisasi diambil dari', () => SUMBER]], awal: () => [] },
   minusBaru: { bolehKosong: true, tambah: 'Tambah jenis minus', judul: 'Jenis minus tambahan', ket: 'Setelah disimpan, kolomnya muncul di form Catat kerjaan. Minus dihitung setelah kerjaannya selesai.', kosong: 'Belum ada. Contoh: File mentah tidak dirapikan, minus 5, mengurangi Content Accuracy.', kolom: [['nama', 'Nama minus'], ['besar', 'Minus tiap kejadian', 'number'], ['kpi', 'Mengurangi KPI', () => [...daftarKpi().filter(k => ['tepat', 'isiBrief', 'approval', 'akurasi'].includes(k.id) || k.sumber === 'minus').map(k => [k.id, k.nama])]]], awal: () => [] },
   format: { judul: 'Pilihan format, ruang Pekerjaan', kolom: [['nama', 'Format']], awal: () => AWAL.format.filter(x => x !== 'Lainnya').map(nama => ({ id: nama, nama })) },
@@ -1403,7 +1444,7 @@ function bacaDaftar(k) {
 }
 function muatSetelan() {
   LEVEL = Object.fromEntries(bacaDaftar('level').map(x => [x.id, [x.nama, Number(x.poin) || 0]]));
-  PLAN10 = bacaDaftar('brief').map(x => [x.id, x.nama]);
+  PLAN10 = bacaDaftar('brief').map(x => [x.id, x.nama]); CAMPAIGN = bacaDaftar('campaign').map(x => [x.id, x.nama, x.arahan || '']);
   FORMAT = bacaDaftar('format').map(x => x.nama); FORMAT_PRIBADI = bacaDaftar('formatPribadi').map(x => x.nama); PINTU = bacaDaftar('pintu').map(x => x.nama);
   MATERI = AWAL.materi.map(([a, b, c, g]) => { const t = setelan('materi_' + a, ''); return [a, b, t ? t.split('\n').map(x => x.trim()).filter(Boolean) : c, g]; });
   Object.keys(MINUS_AWAL).forEach(k => MINUS[k] = angkaSet('minus_' + k, MINUS_AWAL[k]));
@@ -1439,7 +1480,7 @@ HAL.halaman = () => {
 /* ---- halaman edit ---- */
 const isiBaris = k => { const d = DAFTAR[k]; return `<div class="baris-daftar">${bacaDaftar(k).map(x => barisDaftar(k, x)).join('')}</div>${d.kosong && !bacaDaftar(k).length ? `<p class="redup kecil">${d.kosong}</p>` : ''}`; };
 const editorDaftar = k => { const d = DAFTAR[k]; return `<section class="panel" data-daftar="${k}"><div><h2>${d.judul}</h2>${d.ket ? `<p class="redup kecil">${d.ket}</p>` : ''}</div>${isiBaris(k)}<div class="baris-aksi"><button class="tbl" data-act="baris-tambah" data-v="${k}">${d.tambah || 'Tambah baris'}</button><button class="tbl inti" data-act="daftar-simpan" data-v="${k}">Simpan</button><button class="tbl hapus" data-act="awal" data-v="daftar_${k}">Kembali ke awal</button></div></section>`; };
-const barisDaftar = (k, x = {}) => { const luas = DAFTAR[k].bolehKosong; return `<div class="baris-edit${luas ? ' luas' : ''}" data-id="${esc(x.id)}">${DAFTAR[k].kolom.map(([n, l, t]) => { const i = typeof t === 'function' ? `<select data-kolom="${n}" aria-label="${esc(l)}">${opsi(t(), x[n])}</select>` : `<input data-kolom="${n}" type="${t === 'number' ? t : 'text'}"${t === 'number' ? ' min="0" step="any" inputmode="decimal" class="sempit"' : ''} value="${esc(x[n])}" placeholder="${luas ? '' : esc(l)}" aria-label="${esc(l)}">`; return luas ? `<label class="f">${l}${i}</label>` : i; }).join('')}<button type="button" class="tbl hapus" data-act="baris-hapus" aria-label="Hapus baris ${esc(x.nama)}">Hapus</button></div>`; };
+const barisDaftar = (k, x = {}) => { const luas = DAFTAR[k].bolehKosong || DAFTAR[k].luas; return `<div class="baris-edit${luas ? ' luas' : ''}" data-id="${esc(x.id)}">${DAFTAR[k].kolom.map(([n, l, t]) => { const i = typeof t === 'function' ? `<select data-kolom="${n}" aria-label="${esc(l)}">${opsi(t(), x[n])}</select>` : t === 'panjang' ? `<textarea data-kolom="${n}" maxlength="600" style="min-height:84px" aria-label="${esc(l)}">${esc(x[n])}</textarea>` : `<input data-kolom="${n}" type="${t === 'number' ? t : 'text'}"${t === 'number' ? ' min="0" step="any" inputmode="decimal" class="sempit"' : ''} value="${esc(x[n])}" placeholder="${luas ? '' : esc(l)}" aria-label="${esc(l)}">`; return luas ? `<label class="f">${l}${i}</label>` : i; }).join('')}<button type="button" class="tbl hapus" data-act="baris-hapus" aria-label="Hapus baris ${esc(x.nama)}">Hapus</button></div>`; };
 const kotakSet = (k, label, ph = '', bawaan = '', tinggi = 110) => `<label class="f">${esc(label)}<textarea data-simpan="${esc(k)}" data-bawaan="${esc(bawaan)}" style="min-height:${tinggi}px" placeholder="${esc(ph)}">${esc(setelan(k, bawaan))}</textarea></label>`;
 const MENU = ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'kalender', 'note', 'papan', 'buku', 'halaman', 'edit'];
 const EDIT = {
@@ -1454,7 +1495,7 @@ const EDIT = {
       <section class="panel"><h2>Tambah bisnis</h2><div class="isian grid2"><label class="f">Nama bisnis<input id="b-nama" maxlength="40" placeholder="Contoh: nama brand baru"></label><label class="f">Masuk ruang<select id="b-ruang">${opsi([['kerja', 'Pekerjaan (dihitung KPI)'], ['pribadi', 'Pribadi']], S.ruang)}</select></label></div>
         <label class="f">Konteks untuk Gemini<textarea id="b-ctx" style="min-height:170px" placeholder="Bisnis apa dan di mana:&#10;Produk utama:&#10;Pembeda dari yang lain:&#10;Target pembeli:&#10;Gaya bahasa:&#10;Yang tidak boleh diklaim:"></textarea><small>Tulis fakta yang benar saja, karena ini dipakai Gemini di setiap prompt.</small></label><div class="baris-aksi"><button class="tbl inti" data-act="tambah-bisnis">Tambah bisnis</button></div></section>`; },
   pilihan: () => editorDaftar('format') + editorDaftar('formatPribadi') + editorDaftar('pintu'),
-  prompt: () => { const m = MATERI.find(x => x[0] === S.materi) || MATERI[0], asli = AWAL.materi.find(x => x[0] === m[0]); return `<section class="panel" data-grup><h2>Instruksi tambahan</h2><p class="redup kecil">Ditempel di akhir prompt. Kosongkan kalau tidak perlu.</p><div class="isian">${kotakSet('instruksi_semua', 'Untuk semua prompt', 'Contoh: selalu pakai "kamu", jangan pakai emoji')}${Object.entries(JENIS).map(([k, j]) => kotakSet('instruksi_' + k, j.nama, k === 'film' ? 'Contoh: maksimal 2 tokoh, dialog Melayu Pontianak' : '', '', 80)).join('')}${kotakSet('instruksi_bedah', 'Bedah Viral', '', '', 80)}</div><div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan instruksi</button></div></section>
+  prompt: () => { const m = MATERI.find(x => x[0] === S.materi) || MATERI[0], asli = AWAL.materi.find(x => x[0] === m[0]); return `${editorDaftar('campaign')}<section class="panel" data-grup><h2>Instruksi tambahan</h2><p class="redup kecil">Ditempel di akhir prompt. Kosongkan kalau tidak perlu.</p><div class="isian">${kotakSet('instruksi_semua', 'Untuk semua prompt', 'Contoh: selalu pakai "kamu", jangan pakai emoji')}${Object.entries(JENIS).map(([k, j]) => kotakSet('instruksi_' + k, j.nama, k === 'film' ? 'Contoh: maksimal 2 tokoh, dialog Melayu Pontianak' : '', '', 80)).join('')}${kotakSet('instruksi_bedah', 'Bedah Viral', '', '', 80)}</div><div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan instruksi</button></div></section>
     <section class="panel" data-grup><h2>Prinsip dari buku</h2><p class="redup kecil">Yang kamu ubah di sini ikut berubah di prompt dan di Isi buku.</p><label class="f">Pilih bagian<select data-act-ubah="materi">${opsi(MATERI.map(x => [x[0], x[0]]), m[0])}</select></label>${kotakSet('materi_' + m[0], 'Satu baris untuk satu poin', '', asli[2].join('\n'), 240)}<div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan prinsip</button><button class="tbl hapus" data-act="awal" data-v="materi_${esc(m[0])}">Kembali ke awal</button></div></section>`; },
   tampilan: () => `<section class="panel" data-grup><h2>Nama dan warna</h2><div class="isian grid2"><label class="f">Nama website<input data-simpan="nama_web" data-bawaan="Ruang Kerja Raziq" maxlength="40" value="${esc(setelan('nama_web', 'Ruang Kerja Raziq'))}"></label>${[['kerja', 'Warna ruang Pekerjaan', '#cf2027'], ['pribadi', 'Warna ruang Pribadi', '#2d2a2a']].map(([r, l, w]) => `<label class="f">${l}<input type="color" data-simpan="warna_${r}" data-bawaan="${w}" value="${esc(setelan('warna_' + r, w))}"></label>`).join('')}</div><h3>Nama menu</h3><div class="isian grid2">${MENU.map(k => `<label class="f">${esc(NAMA_AWAL[k])}<input data-simpan="menu_${k}" data-bawaan="" maxlength="18" value="${esc(setelan('menu_' + k, ''))}" placeholder="${esc(NAMA_AWAL[k])}"></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan tampilan</button><button class="tbl hapus" data-act="awal" data-v="warna_kerja,warna_pribadi">Warna awal</button></div></section>
     <section class="panel"><h2>Latar desktop</h2>${pilih('latar', [['foto', 'Foto'], ['maskot', 'Maskot klaper']], latar.mode, 'Jenis latar')}${latar.mode === 'foto' ? `<label class="f">Ganti foto<input type="file" id="foto-latar" accept="image/jpeg,image/png,image/webp"><small>Paling pas foto mendatar dengan objek di tengah. Hanya tersimpan di browser ini.</small></label>${latar.foto ? '<div class="baris-aksi"><button class="tbl" data-act="latar-awal">Kembali ke foto awal</button></div>' : ''}` : ''}<div class="baris-aksi"><button class="tbl" data-act="rapikan">Rapikan ikon desktop</button></div></section>`,
