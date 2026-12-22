@@ -239,7 +239,7 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
   .app:hover span,.app:focus-visible span{opacity:1;translate:-50% 0}
 }
 @media(max-width:859px){
-  .merek,#jam,.sekat,.a-halaman,.a-edit,.a-catat,.a-gemini,.l-penuh{display:none!important}
+  .merek,#jam,.sekat,.a-kalender,.a-note,.a-halaman,.a-edit,.a-catat,.a-gemini,.l-penuh{display:none!important}
   .bar{padding:0 8px 0 10px;gap:2px}.ruang button{padding:0 12px}
   #meja{overflow-y:auto;padding:22px 14px 120px}
   #maskot{position:static;translate:none;display:block;width:min(76vw,320px);margin:0 auto 14px}
@@ -282,6 +282,27 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 .grup-edit{display:grid;gap:10px}.baris-daftar:empty{display:none}
 .baris-edit.luas>.f:has(select){grid-column:1/-1}
 .baris-daftar:has(.baris-edit)+p.redup{display:none}
+
+/* kalender & note */
+:root{--j-deadline:#c77700;--j-lewat:#c62828;--j-selesai:#2e8b57;--j-mulai:#7a7770;--j-note:#2f6fb5}
+.j-deadline{--j:var(--j-deadline)}.j-lewat{--j:var(--j-lewat)}.j-selesai{--j:var(--j-selesai)}.j-mulai{--j:var(--j-mulai)}.j-note{--j:var(--j-note)}
+.kalender{display:grid;gap:6px;min-width:0}.nama-hari,.kotak-hari{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.nama-hari span{text-align:center;font-size:13px;font-weight:650;color:var(--redup)}
+.hari{border:1px solid var(--garis);background:var(--jendela);border-radius:10px;min-height:52px;padding:5px;display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:left;cursor:pointer;color:var(--teks);min-width:0}
+.hari b{font-size:15px;font-weight:650;line-height:24px;align-self:center;min-width:24px;height:24px;padding:0 3px;text-align:center;border-radius:12px}.hari.luar{opacity:.5}.hari.kini b{background:var(--lampu);color:var(--lampu-teks)}
+.hari[aria-pressed=true]{border-color:var(--teks);box-shadow:inset 0 0 0 1px var(--teks)}
+.isi-hari{display:none}.titik{display:flex;gap:3px;justify-content:center;min-height:7px}.titik i,.legenda i{width:7px;height:7px;border-radius:50%;background:var(--j);flex:none}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--redup)}.legenda span{display:inline-flex;align-items:center;gap:6px}
+.w-kuning{--wn:#f5c542}.w-hijau{--wn:#4caf7d}.w-biru{--wn:#4b97e6}.w-merah{--wn:#e0524d}
+.butir.note{border-left:4px solid var(--wn,var(--garis2))}.butir.note[aria-current]{outline:2px solid var(--teks)}.butir.note p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kertas{border-top:5px solid var(--wn,var(--garis2))}#note-isi{min-height:46vh;line-height:1.6;resize:vertical}
+.dua-note,.dua-kal{display:grid;gap:20px;align-items:start;min-width:0}
+@media(max-width:859px){.ada-note .sisi-note,.note-kosong{display:none}}
+@media(min-width:860px){
+  .dua-note{grid-template-columns:minmax(240px,320px) minmax(0,1fr)}.sisi-note .daftar{max-height:60vh;overflow-y:auto;padding:3px}
+  .dua-kal{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr)}
+  .hari{min-height:96px}.hari b{align-self:flex-start}.titik{display:none}.isi-hari{display:grid;gap:3px;min-width:0}
+  .isi-hari i{font-style:normal;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac{padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--j) 15%,transparent);border-left:3px solid var(--j)}.lagi{color:var(--redup)}
+}
 :root{--foto:url(latar.jpg)}</style>
 </head>
 <body>
@@ -299,7 +320,7 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 <rect x="64" y="246" width="312" height="92" rx="14" fill="#1b1b1b"/><path d="M168 258v68M272 258v68" stroke="#ffffff38" stroke-width="2"/>
 <g text-anchor="middle" fill="#fff"><g class="kecil-papan"><text id="pl0" x="116" y="271"/><text id="pl1" x="220" y="271"/><text id="pl2" x="324" y="271"/></g><g class="besar-papan"><text id="pn0" x="116" y="321"/><text id="pn1" x="220" y="321"/><text id="pn2" x="324" y="321"/></g></g></svg></button><div id="ikon"></div></div>
 <section id="jendela" aria-labelledby="judul-win"><div id="palang"><span class="lampu3"><button type="button" class="l-tutup" data-act="tutup-win" aria-label="Tutup jendela"></button><button type="button" class="l-penuh" data-act="penuh" aria-label="Perbesar atau kecilkan jendela"></button></span><b id="judul-win"></b></div><main id="isi"></main></section>
-<nav class="utama" aria-label="Menu utama"><button type="button" class="app a-kpi" data-act="tab" data-v="kpi"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 12h15M3 18h6"/><path d="M16 6h5M13 18h8" opacity=".45"/></svg></i><span>KPI</span></button><button type="button" class="app a-kerja" data-act="tab" data-v="kerja"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 2.5v3M15 2.5v3M8.5 13.5l2.5 2.5 4.5-5"/></svg></i><span>Kerjaan</span></button><button type="button" class="app a-studio" data-act="tab" data-v="studio"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7h5.4c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3z"/></svg></i><span>Studio Ide</span></button><button type="button" class="app a-bedah" data-act="tab" data-v="bedah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21M9.5 8.5v5l4-2.5z"/></svg></i><span>Bedah Viral</span></button><button type="button" class="app a-laporan" data-act="tab" data-v="laporan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9.5 17v-3M12.5 17v-6M15.5 17v-2"/></svg></i><span>Laporan</span></button><span class="sekat"></span><button type="button" class="app a-halaman" data-act="tab" data-v="halaman"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></i><span>Halamanku</span></button><button type="button" class="app a-edit" data-act="tab" data-v="edit"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></i><span>Edit website</span></button><span class="sekat"></span><button type="button" class="app a-catat" data-act="ikon" data-v="catat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Catat baru</span></button><a class="app a-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i><span>Buka Gemini</span></a></nav>
+<nav class="utama" aria-label="Menu utama"><button type="button" class="app a-kpi" data-act="tab" data-v="kpi"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 12h15M3 18h6"/><path d="M16 6h5M13 18h8" opacity=".45"/></svg></i><span>KPI</span></button><button type="button" class="app a-kerja" data-act="tab" data-v="kerja"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 2.5v3M15 2.5v3M8.5 13.5l2.5 2.5 4.5-5"/></svg></i><span>Kerjaan</span></button><button type="button" class="app a-studio" data-act="tab" data-v="studio"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7h5.4c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3z"/></svg></i><span>Studio Ide</span></button><button type="button" class="app a-bedah" data-act="tab" data-v="bedah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21M9.5 8.5v5l4-2.5z"/></svg></i><span>Bedah Viral</span></button><button type="button" class="app a-laporan" data-act="tab" data-v="laporan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9.5 17v-3M12.5 17v-6M15.5 17v-2"/></svg></i><span>Laporan</span></button><span class="sekat"></span><button type="button" class="app a-kalender" data-act="tab" data-v="kalender"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></i><span>Kalender</span></button><button type="button" class="app a-note" data-act="tab" data-v="note"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v10l-6 6H5z"/><path d="M19 14h-6v6M8.5 8.5h7M8.5 12h4"/></svg></i><span>Note</span></button><button type="button" class="app a-halaman" data-act="tab" data-v="halaman"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></i><span>Halamanku</span></button><button type="button" class="app a-edit" data-act="tab" data-v="edit"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></i><span>Edit website</span></button><span class="sekat"></span><button type="button" class="app a-catat" data-act="ikon" data-v="catat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Catat baru</span></button><a class="app a-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i><span>Buka Gemini</span></a></nav>
 <dialog id="dlg"></dialog>
 <div class="pesan" id="pesan" role="status" popover="manual" hidden></div>
 <script>
@@ -1037,14 +1058,15 @@ async function salin(teks, el, pesan = 'Prompt tersalin. Tempel di Gemini.') {
 }
 let tKosong, halamanLalu = '';
 function gambar(atas) {
+  if (S.tab) simpanNote();
   document.body.dataset.ruang = S.ruang; muatSetelan();
   document.querySelectorAll('.ruang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.ruang));
-  ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'halaman', 'edit'].forEach(k => $(`nav.utama [data-v=${k}] span`).textContent = namaIkon(k));
+  ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'kalender', 'note', 'halaman', 'edit'].forEach(k => $(`nav.utama [data-v=${k}] span`).textContent = namaIkon(k));
   gambarDesktop();
   document.querySelectorAll('nav.utama [data-act=tab]').forEach(b => b.dataset.v === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   const isi = $('#isi'); document.body.classList.toggle('ada-jendela', !!S.tab);
   if (!S.tab) { clearTimeout(tKosong); tKosong = setTimeout(() => { if (!S.tab) isi.innerHTML = ''; }, 450); return tampilSinkron(); }
-  const halaman = [S.tab, S.ruang, S.studio, S.bedah, S.edit, S.hal, S.halEdit, S.periode, S.geser].join(), pindah = halaman !== halamanLalu; halamanLalu = halaman;
+  const halaman = [S.tab, S.ruang, S.studio, S.bedah, S.edit, S.hal, S.halEdit, S.periode, S.geser, S.kalBulan, S.note].join(), pindah = halaman !== halamanLalu; halamanLalu = halaman;
   isi.classList.remove('gerak'); isi.innerHTML = HAL[S.tab](); $('#judul-win').textContent = namaIkon(S.tab);
   tampilBobot(); if (pindah) { void isi.offsetWidth; isi.classList.add('gerak'); }
   isi.querySelectorAll('.pilih').forEach(p => { const x = p.querySelector('[aria-pressed=true]'); if (x) p.scrollLeft = x.offsetLeft - p.offsetLeft - 40; });
@@ -1057,7 +1079,7 @@ function ambilHasil(id) { const v = $('#' + id).value.trim(); if (!v) { kabar('T
 const AKSI = {
   tab(v) { S.tab = v; S.cari = ''; gambar(true); },
   tugas(v) { draf.naskah.tugas = v; simpanDraf(); gambar(); },
-  ruang(v) { S.ruang = v; draf = semuaDraf[v]; S.cari = ''; S.bulanLap = ''; gudang.tulis('ruang', v); if (S.tab === 'atur') S.tab = 'kpi'; gambar(true); },
+  ruang(v) { simpanNote(); S.note = ''; S.noteDari = ''; S.kalDraf = ''; S.ruang = v; draf = semuaDraf[v]; S.cari = ''; S.bulanLap = ''; gudang.tulis('ruang', v); if (S.tab === 'atur') S.tab = 'kpi'; gambar(true); },
   periode(v) { S.periode = v; S.geser = 0; gambar(); },
   geser(v) { S.geser = Math.min(0, S.geser + Number(v)); gambar(); },
   kerja(v) { S.kerja = v; gambar(); }, studio(v) { S.studio = v; gambar(); }, bedah(v) { S.bedah = v; gambar(); },
@@ -1180,8 +1202,8 @@ document.addEventListener('submit', e => {
 addEventListener('online', () => sinkronkan());
 let latar = { mode: 'foto', foto: '', ...gudang.baca('latar', {}) };
 /* ===== DESKTOP: ikon, jendela, dock, maskot ===== */
-const WARNA = { kpi: '#ffbe2e', kerja: '#ff7452', studio: '#3dbb85', bedah: '#9583f7', laporan: '#4ea4f5', papan: '#3dbb85', buku: '#e9d8b4' };
-const warnaFolder = k => latar.mode === 'foto' ? (['kerja', 'studio'].includes(k) ? '#8f8880' : '#efe3cc') : WARNA[k];
+const WARNA = { kpi: '#ffbe2e', kerja: '#ff7452', studio: '#3dbb85', bedah: '#9583f7', laporan: '#4ea4f5', papan: '#3dbb85', buku: '#e9d8b4', kalender: '#ff7452', note: '#ffbe2e' };
+const warnaFolder = k => latar.mode === 'foto' ? (['kerja', 'studio', 'note'].includes(k) ? '#8f8880' : '#efe3cc') : WARNA[k];
 const kertas = {
   kpi: '<rect x="20" y="8" width="56" height="50" rx="4" fill="#fff"/><path d="M29 48V34M40 48V22M51 48V29M62 48V17" stroke="#ffbe2e" stroke-width="6"/>',
   kerja: '<rect x="17" y="10" width="42" height="48" rx="3" fill="#fff" transform="rotate(-5 38 34)"/><rect x="38" y="7" width="42" height="50" rx="3" fill="#fff"/><path d="m45 18 3 3 5-6M45 30l3 3 5-6M58 18h14M58 30h14" stroke="#ff7452" stroke-width="2.6" fill="none"/>',
@@ -1189,6 +1211,8 @@ const kertas = {
   bedah: '<rect x="16" y="9" width="30" height="48" rx="4" fill="#1c1c1c"/><path d="m27 21 11 7-11 7z" fill="#fff"/><rect x="50" y="6" width="30" height="48" rx="4" fill="#ff7452"/><circle cx="65" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3"/><path d="m71 30 6 6" stroke="#fff" stroke-width="3"/>',
   laporan: '<rect x="24" y="5" width="48" height="54" rx="3" fill="#fff"/><path d="M32 16h20M32 24h32M32 31h26" stroke="#222" stroke-width="2.4"/><circle cx="60" cy="16" r="5" fill="#4ea4f5"/>',
 };
+kertas.kalender = `<rect x="22" y="6" width="52" height="52" rx="5" fill="#fff"/><path d="M22 11a5 5 0 0 1 5-5h42a5 5 0 0 1 5 5v3H22z" fill="#1c1c1c"/><text x="48" y="27.5" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1c1c">${new Date().getDate()}</text>`;
+kertas.note = '<rect x="20" y="9" width="44" height="50" rx="3" fill="#ffe9a8" transform="rotate(-5 42 34)"/><rect x="34" y="6" width="44" height="52" rx="3" fill="#fff"/><path d="M42 16h26M42 23h22M42 30h12" stroke="#222" stroke-width="2.4"/>';
 const folder = k => `<svg viewBox="0 0 96 84" aria-hidden="true"><path d="M6 20a7 7 0 0 1 7-7h20l8 8h42a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7z" fill="color-mix(in srgb,${warnaFolder(k)} 78%,#000)"/><g class="isi-folder">${kertas[k]}</g><path class="depan" d="M4 36a6 6 0 0 1 6-6h76a6 6 0 0 1 6 6l-3 38a7 7 0 0 1-7 6H14a7 7 0 0 1-7-6z" fill="url(#f-${k})"/><defs><linearGradient id="f-${k}" x2="0" y2="1"><stop stop-color="color-mix(in srgb,${warnaFolder(k)} 78%,#fff)"/><stop offset=".12" stop-color="${warnaFolder(k)}"/><stop offset="1" stop-color="color-mix(in srgb,${warnaFolder(k)} 86%,#000)"/></linearGradient></defs></svg>`;
 const benda = {
   halaman: '<svg viewBox="0 0 96 84" aria-hidden="true"><path d="M22 8h40l16 16v52H22z" fill="#fff"/><path d="M62 8v16h16z" fill="#cfcac0"/><path d="M32 34h34M32 44h34M32 54h22" stroke="#222" stroke-width="3"/><path d="M58 70l4-12 18-18 8 8-18 18z" fill="#4ea4f5" stroke="#1c1c1c" stroke-width="2.4" stroke-linejoin="round"/></svg>',
@@ -1200,10 +1224,11 @@ const benda = {
 // posisi awal dalam persen area desktop
 const IKON = [
   ['kpi', 4, 5], ['kerja', 4, 33], ['laporan', 4, 61], ['studio', 15, 16], ['bedah', 15, 46],
+  ['kalender', 26, 5], ['note', 26, 33],
   ['papan', 78, 10], ['halaman', 90, 5], ['buku', 90, 30], ['catat', 78, 38], ['edit', 90, 55],
 ];
-const NAMA_AWAL = { kpi: 'KPI', kerja: 'Kerjaan', studio: 'Studio Ide', bedah: 'Bedah Viral', laporan: 'Laporan', papan: 'Papan ide', buku: 'Isi buku', halaman: 'Halamanku', edit: 'Edit website' };
-const namaIkon = k => (!pribadi() || !['kpi', 'kerja', 'laporan'].includes(k)) && setelan('menu_' + k, '') || ({ halaman: 'Halamanku', edit: 'Edit website', kpi: pribadi() ? 'Ringkasan' : 'KPI', kerja: pribadi() ? 'Proyek' : 'Kerjaan', laporan: pribadi() ? 'Rekap' : 'Laporan', studio: 'Studio Ide', bedah: 'Bedah Viral', papan: 'Papan ide', buku: 'Isi buku', catat: pribadi() ? 'Catat proyek' : 'Catat kerjaan', atur: 'Atur' }[k]);
+const NAMA_AWAL = { kpi: 'KPI', kerja: 'Kerjaan', studio: 'Studio Ide', bedah: 'Bedah Viral', laporan: 'Laporan', kalender: 'Kalender', note: 'Note', papan: 'Papan ide', buku: 'Isi buku', halaman: 'Halamanku', edit: 'Edit website' };
+const namaIkon = k => (!pribadi() || !['kpi', 'kerja', 'laporan'].includes(k)) && setelan('menu_' + k, '') || ({ kalender: 'Kalender', note: 'Note', halaman: 'Halamanku', edit: 'Edit website', kpi: pribadi() ? 'Ringkasan' : 'KPI', kerja: pribadi() ? 'Proyek' : 'Kerjaan', laporan: pribadi() ? 'Rekap' : 'Laporan', studio: 'Studio Ide', bedah: 'Bedah Viral', papan: 'Papan ide', buku: 'Isi buku', catat: pribadi() ? 'Catat proyek' : 'Catat kerjaan', atur: 'Atur' }[k]);
 let letak = gudang.baca('letak', {});
 const lebarLayar = matchMedia('(min-width:860px)');
 
@@ -1222,7 +1247,7 @@ function gambarDesktop() {
 const win = $('#jendela');
 let geserWin = [0, 0];
 function aturWin() { win.style.translate = lebarLayar.matches && !win.classList.contains('penuh') ? `${geserWin[0]}px ${geserWin[1]}px` : ''; }
-function tutupWin() { if (!S.tab) return; S.tab = ''; halamanLalu = ''; win.classList.remove('buka'); gambar(); }
+function tutupWin() { if (!S.tab) return; simpanNote(); S.tab = ''; halamanLalu = ''; win.classList.remove('buka'); gambar(); }
 function mintaTutup() { if (history.state && history.state.jendela) history.back(); else tutupWin(); }
 addEventListener('popstate', tutupWin);
 function dariMana(el) {
@@ -1319,7 +1344,7 @@ setInterval(jam, 15000);
 
 Object.assign(AKSI, {
   tab(v, el) {
-    const baru = !S.tab; S.tab = v; S.cari = ''; gambar(true);
+    const baru = !S.tab; simpanNote(); if (v === 'note') S.noteDari = ''; S.tab = v; S.cari = ''; gambar(true);
     if (baru) { dariMana(el); requestAnimationFrame(() => win.classList.add('buka')); try { history.pushState({ jendela: 1 }, ''); } catch { } }
   },
   ikon(v, el) {
@@ -1403,7 +1428,7 @@ const isiBaris = k => { const d = DAFTAR[k]; return `<div class="baris-daftar">$
 const editorDaftar = k => { const d = DAFTAR[k]; return `<section class="panel" data-daftar="${k}"><div><h2>${d.judul}</h2>${d.ket ? `<p class="redup kecil">${d.ket}</p>` : ''}</div>${isiBaris(k)}<div class="baris-aksi"><button class="tbl" data-act="baris-tambah" data-v="${k}">${d.tambah || 'Tambah baris'}</button><button class="tbl inti" data-act="daftar-simpan" data-v="${k}">Simpan</button><button class="tbl hapus" data-act="awal" data-v="daftar_${k}">Kembali ke awal</button></div></section>`; };
 const barisDaftar = (k, x = {}) => { const luas = DAFTAR[k].bolehKosong; return `<div class="baris-edit${luas ? ' luas' : ''}" data-id="${esc(x.id)}">${DAFTAR[k].kolom.map(([n, l, t]) => { const i = typeof t === 'function' ? `<select data-kolom="${n}" aria-label="${esc(l)}">${opsi(t(), x[n])}</select>` : `<input data-kolom="${n}" type="${t === 'number' ? t : 'text'}"${t === 'number' ? ' min="0" step="any" inputmode="decimal" class="sempit"' : ''} value="${esc(x[n])}" placeholder="${luas ? '' : esc(l)}" aria-label="${esc(l)}">`; return luas ? `<label class="f">${l}${i}</label>` : i; }).join('')}<button type="button" class="tbl hapus" data-act="baris-hapus" aria-label="Hapus baris ${esc(x.nama)}">Hapus</button></div>`; };
 const kotakSet = (k, label, ph = '', bawaan = '', tinggi = 110) => `<label class="f">${esc(label)}<textarea data-simpan="${esc(k)}" data-bawaan="${esc(bawaan)}" style="min-height:${tinggi}px" placeholder="${esc(ph)}">${esc(setelan(k, bawaan))}</textarea></label>`;
-const MENU = ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'papan', 'buku', 'halaman', 'edit'];
+const MENU = ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'kalender', 'note', 'papan', 'buku', 'halaman', 'edit'];
 const EDIT = {
   kpi: () => `<p class="redup" style="max-width:68ch">Perubahan aturan ikut menghitung ulang skor bulan-bulan sebelumnya. Nilai bawaan berasal dari sheet KPI divisimu.</p>
     <section class="panel" data-daftar="kpiBaru"><div><h2>Daftar KPI</h2><p class="redup kecil">Nama, bobot, dan target bisa diganti. Bobot 0 berarti KPI itu tidak dipakai. Total bobot harus 100%.</p></div>
@@ -1483,6 +1508,99 @@ document.addEventListener('change', async e => {
     baris.forEach(([t, r]) => catat(t, 'simpan', r)); sesudahEdit(`${baris.length} data dipulihkan.`);
   }
 });
+
+/* ===== NOTE & KALENDER ===== */
+// Satu note = satu baris di tabel Pengaturan. Note yang diberi tanggal ikut tampil di kalender.
+const WARNA_NOTE = { polos: 'Polos', kuning: 'Kuning', hijau: 'Hijau', biru: 'Biru', merah: 'Merah' };
+const bacaNote = r => { try { const n = JSON.parse(r.nilai); return n && typeof n.isi === 'string' ? { ...n, id: r.id, diubah: r.diubah } : null; } catch { return null; } };
+const semuaNote = () => DB.atur.filter(r => r.id.startsWith('note_')).map(bacaNote).filter(n => n && n.ruang === S.ruang).sort((a, b) => (b.semat ? 1 : 0) - (a.semat ? 1 : 0) || (b.diubah || '').localeCompare(a.diubah || ''));
+const ambilNote = id => { const r = cari('atur', id); return r ? bacaNote(r) : null; };
+const judulNote = n => (n.isi.split('\n').find(x => x.trim()) || 'Note kosong').trim().slice(0, 80);
+const sisaNote = n => n.isi.split('\n').filter(x => x.trim()).slice(1).join(' ').slice(0, 140);
+const tulisNote = n => { const { id, diubah, ...isi } = n; setAtur(id, JSON.stringify(isi)); };
+const noteAktif = () => S.note ? ambilNote(S.note) || (S.noteBaru && S.noteBaru.id === S.note ? S.noteBaru : null) : null;
+const noteKosong = tanggal => ({ id: 'note_' + idBaru(), isi: '', ruang: S.ruang, tanggal: tanggal || '', warna: 'polos', semat: false });
+let tNote, noteTunda = null;
+function simpanNote() {
+  clearTimeout(tNote); if (!noteTunda) return;
+  const { id, isi } = noteTunda; noteTunda = null;
+  const n = ambilNote(id) || (S.noteBaru && S.noteBaru.id === id ? S.noteBaru : null); if (!n || n.isi === isi) return;
+  if (!isi.trim() && !cari('atur', id)) return;
+  tulisNote({ ...n, isi });
+  const s = $('#note-status'); if (s) s.textContent = 'Tersimpan';
+  const l = $('#daftar-note'); if (l) l.innerHTML = daftarNote();
+}
+const saring = l => { const q = S.cari.trim().toLowerCase(); return q ? l.filter(n => n.isi.toLowerCase().includes(q)) : l; };
+const barisNote = n => `<button class="butir note w-${esc(n.warna)}" data-act="note-buka" data-v="${esc(n.id)}"${n.id === S.note ? ' aria-current="true"' : ''}><h3>${esc(judulNote(n))}</h3>${n.semat ? '<span class="st">Disematkan</span>' : '<span></span>'}<p>${esc([n.tanggal && tgl(n.tanggal), sisaNote(n)].filter(Boolean).join(' · '))}</p></button>`;
+const daftarNote = () => { const l = saring(semuaNote()); return l.length ? l.map(barisNote).join('') : `<p class="kosong">${S.cari.trim() ? 'Tidak ada note yang cocok.' : 'Belum ada note. Tulis apa saja yang lewat di kepala, rapikan nanti.'}</p>`; };
+HAL.note = () => {
+  const n = noteAktif();
+  const editor = n ? `<section class="panel kertas w-${esc(n.warna)}"><div class="baris-aksi"><button class="tbl" data-act="note-tutup">${S.noteDari === 'kalender' ? 'Kembali ke kalender' : 'Semua note'}</button><span class="redup kecil" id="note-status" role="status">${cari('atur', n.id) ? 'Tersimpan' : 'Tersimpan otomatis saat kamu menulis'}</span></div>
+      <textarea id="note-isi" data-note="${esc(n.id)}" maxlength="40000" aria-label="Isi note" placeholder="Tulis kasar dulu. Baris pertama jadi judulnya.">${esc(n.isi)}</textarea>
+      <div class="isian grid2"><label class="f">Tanggal di kalender<input type="date" data-note-ubah="tanggal" value="${esc(n.tanggal)}"><small>Boleh kosong</small></label><label class="f">Warna<select data-note-ubah="warna">${opsi(Object.entries(WARNA_NOTE), n.warna)}</select></label></div>
+      <div class="baris-aksi"><button class="tbl" data-act="note-semat">${n.semat ? 'Lepas sematan' : 'Sematkan'}</button><button class="tbl" data-act="note-kerja">Jadikan ${pribadi() ? 'proyek' : 'kerjaan'}</button><button class="tbl" data-act="note-ide">Bawa ke Studio Ide</button><button class="tbl" data-act="note-salin">Salin</button><button class="tbl" data-act="note-pindah">Pindah ke ${pribadi() ? 'Pekerjaan' : 'Pribadi'}</button><button class="tbl hapus" data-act="note-hapus">Hapus</button></div></section>`
+    : '<section class="panel note-kosong"><p class="kosong">Pilih note di samping, atau tulis yang baru.</p></section>';
+  return `<div class="judul"><div><h1>${esc(namaIkon('note'))}</h1><p class="redup">Tulisan kasar untuk ruang ${pribadi() ? 'Pribadi' : 'Pekerjaan'}.</p></div><button class="tbl inti" data-act="note-baru">Note baru</button></div>
+    <div class="dua-note${n ? ' ada-note' : ''}"><section class="panel sisi-note"><input type="search" data-cari placeholder="Cari note" value="${esc(S.cari)}" aria-label="Cari note"><div class="daftar" id="daftar-note">${daftarNote()}</div></section>${editor}</div>`;
+};
+
+const NAMA_HARI = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+const geserHari = (t, n) => { const d = new Date(t + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); };
+// Kerjaan selesai tampil di tanggal selesainya; yang belum selesai di tanggal mulai dan deadline.
+function acara() {
+  const m = new Map(), isi = (t, x) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(t || '')) return; if (!m.has(t)) m.set(t, []); m.get(t).push(x); };
+  diRuang(DB.kerjaan).forEach(k => {
+    if (k.status === 'Selesai') return isi(tglSelesai(k), { jenis: 'selesai', teks: k.judul, k });
+    if (k.deadline) isi(k.deadline, { jenis: telat(k) ? 'lewat' : 'deadline', teks: k.judul, k });
+    if (k.tanggal !== k.deadline) isi(k.tanggal, { jenis: 'mulai', teks: k.judul, k });
+  });
+  semuaNote().forEach(n => isi(n.tanggal, { jenis: 'note', teks: judulNote(n), n }));
+  const urut = ['lewat', 'deadline', 'note', 'mulai', 'selesai']; m.forEach(l => l.sort((a, b) => urut.indexOf(a.jenis) - urut.indexOf(b.jenis)));
+  return m;
+}
+const NAMA_ACARA = { lewat: 'Lewat deadline', deadline: 'Deadline', note: 'Note', mulai: 'Mulai', selesai: 'Selesai' };
+HAL.kalender = () => {
+  const hari = S.kalHari || (S.kalHari = hariIni()), bulan = S.kalBulan || (S.kalBulan = hari.slice(0, 7)), m = acara();
+  const awal = new Date(bulan + '-01T00:00'), mulai = geserHari(bulan + '-01', -((awal.getDay() + 6) % 7)), akhir = iso(new Date(awal.getFullYear(), awal.getMonth() + 1, 0));
+  const jumlah = Math.ceil(((awal.getDay() + 6) % 7 + Number(akhir.slice(8))) / 7) * 7;
+  const kotak = Array.from({ length: jumlah }, (_, i) => geserHari(mulai, i)).map(t => {
+    const l = m.get(t) || [], hitungan = Object.entries(NAMA_ACARA).map(([j, n]) => [l.filter(x => x.jenis === j).length, n]).filter(x => x[0]).map(([n, j]) => `${n} ${j.toLowerCase()}`).join(', ');
+    return `<button type="button" class="hari${t.slice(0, 7) === bulan ? '' : ' luar'}${t === hariIni() ? ' kini' : ''}" data-act="kal-hari" data-v="${t}" aria-pressed="${t === hari}" aria-label="${esc(tgl(t))}${hitungan ? ', ' + hitungan : ''}"><b>${Number(t.slice(8))}</b><span class="isi-hari">${l.slice(0, 3).map(x => `<i class="ac j-${x.jenis}">${esc(x.teks)}</i>`).join('')}${l.length > 3 ? `<i class="lagi">+${l.length - 3} lagi</i>` : ''}</span><span class="titik">${l.slice(0, 4).map(x => `<i class="j-${x.jenis}"></i>`).join('')}</span></button>`;
+  }).join('');
+  const dalam = [...m].filter(([t]) => t.slice(0, 7) === bulan).flatMap(x => x[1]), n = j => dalam.filter(x => x.jenis === j).length;
+  const l = m.get(hari) || [], jalan = diRuang(DB.kerjaan).filter(k => k.status !== 'Selesai' && k.tanggal < hari && k.deadline > hari);
+  const nama = new Date(hari + 'T00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const grup = Object.entries(NAMA_ACARA).filter(([j]) => j !== 'note').map(([j, t]) => [t, l.filter(x => x.jenis === j).map(x => x.k)]).concat([['Sedang berjalan', jalan]]).filter(x => x[1].length), note = l.filter(x => x.jenis === 'note');
+  return `<div class="judul"><div><h1>${esc(namaBulan(bulan))}</h1><p class="redup">${n('deadline') + n('lewat')} deadline${n('lewat') ? ` (${n('lewat')} lewat)` : ''} · ${n('selesai')} selesai · ${n('note')} note</p></div><div class="baris-aksi"><button class="tbl" data-act="kal-geser" data-v="-1" aria-label="Bulan sebelumnya">‹</button><button class="tbl" data-act="kal-geser" data-v="0">Hari ini</button><button class="tbl" data-act="kal-geser" data-v="1" aria-label="Bulan berikutnya">›</button></div></div>
+    <div class="dua-kal"><section class="panel"><div class="kalender"><div class="nama-hari" aria-hidden="true">${NAMA_HARI.map(x => `<span>${x}</span>`).join('')}</div><div class="kotak-hari">${kotak}</div></div>
+      <p class="legenda">${Object.entries(NAMA_ACARA).map(([j, t]) => `<span><i class="j-${j}"></i>${t}</span>`).join('')}</p></section>
+    <section class="panel" id="hari-ini"><h2>${esc(nama)}</h2>
+      ${grup.map(([t, k]) => `<div class="isian" style="gap:8px"><h3>${t}</h3><div class="daftar">${k.map(barisKerja).join('')}</div></div>`).join('')}
+      ${note.length ? `<div class="isian" style="gap:8px"><h3>Note</h3><div class="daftar">${note.map(x => barisNote(x.n)).join('')}</div></div>` : ''}
+      ${grup.length || note.length ? '' : '<p class="redup">Belum ada apa-apa di tanggal ini.</p>'}
+      <label class="f">Tambah note<textarea id="kal-note" maxlength="40000" placeholder="Contoh: jam 3 sore syuting di Gajah Mada">${esc(S.kalDraf)}</textarea></label>
+      <div class="baris-aksi"><button class="tbl inti" data-act="kal-simpan">Simpan note</button><button class="tbl" data-act="kal-kerja">Catat ${pribadi() ? 'proyek' : 'kerjaan'}</button></div></section></div>`;
+};
+function ubahNote(ganti) { simpanNote(); const n = noteAktif(); if (!n) return; if (S.noteBaru && S.noteBaru.id === n.id) S.noteBaru = { ...S.noteBaru, ...ganti }; if (cari('atur', n.id)) tulisNote({ ...n, ...ganti }); }
+const isiNote = () => { simpanNote(); const n = noteAktif(); if (!n || !n.isi.trim()) { kabar('Note ini masih kosong.'); return null; } return n; };
+Object.assign(AKSI, {
+  'note-baru'() { simpanNote(); S.noteBaru = noteKosong(); S.note = S.noteBaru.id; S.noteDari = ''; S.cari = ''; gambar(true); $('#note-isi').focus(); },
+  'note-buka'(v) { simpanNote(); S.noteDari = S.tab === 'kalender' ? 'kalender' : ''; S.note = v; S.tab = 'note'; if (S.noteDari) S.cari = ''; gambar(true); },
+  'note-tutup'() { simpanNote(); S.note = ''; if (S.noteDari === 'kalender') S.tab = 'kalender'; S.noteDari = ''; gambar(true); },
+  'note-semat'() { const n = isiNote(); if (n) { ubahNote({ semat: !n.semat }); gambar(); } },
+  'note-salin'() { const n = isiNote(); if (n) salin(n.isi, null, 'Note tersalin.'); },
+  'note-kerja'() { const n = isiNote(); if (n) dlgKerja({ judul: judulNote(n), catatan: n.isi, deadline: n.tanggal, tanggal: n.tanggal && n.tanggal < hariIni() ? n.tanggal : hariIni(), status: 'Rencana' }); },
+  'note-ide'() { const n = isiNote(); if (!n) return; draf.ide.topik = n.isi; simpanDraf(); S.studio = 'diskusi'; AKSI.tab('studio'); kabar('Note masuk ke Studio Ide. Lengkapi, lalu salin promptnya.'); },
+  'note-pindah'() { const n = isiNote(); if (!n) return; ubahNote({ ruang: pribadi() ? 'kerja' : 'pribadi' }); S.note = ''; gambar(true); kabar(`Note dipindah ke ruang ${pribadi() ? 'Pekerjaan' : 'Pribadi'}.`); },
+  'note-hapus'() { const n = noteAktif(); if (!n) return; if (cari('atur', n.id) && !confirm('Hapus note ini? Ini juga terhapus dari Google Sheet.')) return; noteTunda = null; clearTimeout(tNote); setAtur(n.id, null); S.note = ''; if (S.noteDari === 'kalender') S.tab = 'kalender'; S.noteDari = ''; gambar(true); kabar('Note dihapus.'); },
+  'kal-geser'(v) { if (v === '0') { S.kalHari = hariIni(); S.kalBulan = S.kalHari.slice(0, 7); } else { const [y, b] = S.kalBulan.split('-').map(Number), d = iso(new Date(y, b - 1 + Number(v), 1)); S.kalBulan = d.slice(0, 7); S.kalHari = S.kalBulan === hariIni().slice(0, 7) ? hariIni() : d; } gambar(); },
+  'kal-hari'(v) { S.kalHari = v; S.kalBulan = v.slice(0, 7); const y = $('#isi').scrollTop; gambar(); $('#isi').scrollTop = y; $(`.hari[data-v="${v}"]`)?.focus({ preventScroll: true }); if (!lebarLayar.matches) $('#hari-ini').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
+  'kal-simpan'() { const t = $('#kal-note'), isi = t.value.trim(); if (!isi) { t.focus(); return kabar('Tulis dulu isi notenya.'); } tulisNote({ ...noteKosong(S.kalHari), isi }); S.kalDraf = ''; const y = $('#isi').scrollTop; gambar(); $('#isi').scrollTop = y; kabar('Note tersimpan di kalender.'); },
+  'kal-kerja'() { dlgKerja({ deadline: S.kalHari, tanggal: S.kalHari < hariIni() ? S.kalHari : hariIni(), status: 'Rencana' }); },
+});
+document.addEventListener('input', e => { if (e.target.id === 'kal-note') S.kalDraf = e.target.value; if (e.target.id !== 'note-isi') return; noteTunda = { id: e.target.dataset.note, isi: e.target.value }; const s = $('#note-status'); if (s) s.textContent = 'Menyimpan'; clearTimeout(tNote); tNote = setTimeout(simpanNote, 600); });
+document.addEventListener('change', e => { const k = e.target.dataset.noteUbah; if (!k) return; ubahNote({ [k]: e.target.value }); gambar(); });
+addEventListener('pagehide', simpanNote); document.addEventListener('visibilitychange', () => { if (document.hidden) simpanNote(); });
 
 gambar();
 if (kon.url) sinkronkan(true);
