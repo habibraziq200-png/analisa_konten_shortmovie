@@ -577,9 +577,11 @@ const angkaSet = (k, kalau) => { const n = Number(setelan(k, kalau)); return Num
 const ruangDari = k => k.ruang || (BRAND_RUANG.pribadi.includes(k.brand) ? 'pribadi' : 'kerja');
 const diRuang = l => l.filter(k => ruangDari(k) === S.ruang);
 const pribadi = () => S.ruang === 'pribadi';
-const daftarBrand = () => [...new Set([...BRAND_RUANG[S.ruang], ...diRuang([...DB.kerjaan, ...DB.ide]).map(k => k.brand).filter(Boolean)])];
+const daftarBrand = () => [...new Set([...BRAND_RUANG[S.ruang], ...bisnisTambahan().filter(b => b.ruang === S.ruang).map(b => b.nama), ...diRuang([...DB.kerjaan, ...DB.ide]).map(k => k.brand).filter(Boolean)])];
 const ambilPola = d => d.formulaId === MANUAL ? ((d.polaManual || '').trim() ? { kode: '', nama: 'Pola yang kutulis sendiri', hasil: d.polaManual } : null) : cari('formula', d.formulaId);
-const ctxBrand = () => Object.fromEntries(BRAND.map(b => [b, setelan('brand_' + b, BRAND_AWAL[b])]));
+// Bisnis tambahan disimpan di tabel atur: bisnis_<nama> = ruang, brand_<nama> = konteks
+const bisnisTambahan = () => DB.atur.filter(r => r.id.startsWith('bisnis_')).map(r => ({ nama: r.id.slice(7), ruang: r.nilai === 'pribadi' ? 'pribadi' : 'kerja' }));
+const ctxBrand = () => Object.fromEntries([...BRAND, ...bisnisTambahan().map(b => b.nama)].map(b => [b, setelan('brand_' + b, BRAND_AWAL[b] || '')]));
 
 /* ===== SIMPAN & SINKRON ===== */
 function catat(tabel, aksi, data) {
@@ -852,7 +854,9 @@ const HAL = {
       <section class="panel"><h2>Bobot dan target bulanan</h2><p class="redup kecil">Sesuai kolom Target Bulanan di file DATABASE MARKETING. Untuk tampilan mingguan, target point dibagi empat.</p>
         <div class="gulung"><table><thead><tr><th>KPI</th><th>Bobot %</th><th>Target / bulan</th></tr></thead><tbody>${daftarKpi().map(k => `<tr><td style="min-width:130px">${esc(k.nama)}</td><td><input type="number" min="0" max="100" data-set="bobot_${k.id}" value="${angkaSet('bobot_' + k.id, k.bobot)}" aria-label="Bobot ${esc(k.nama)}" style="width:84px"></td><td>${k.target ? `<input type="number" min="1" data-set="sasaran_${k.id}" value="${angkaSet('sasaran_' + k.id, k.target)}" aria-label="Target ${esc(k.nama)}" style="width:84px"><div class="redup kecil">${esc(k.satuan)}</div>` : `<span class="redup kecil">${esc(k.tetap)}</span>`}</td></tr>`).join('')}</tbody></table></div>
         <div class="baris-aksi"><button class="tbl inti" data-act="simpan-target">Simpan target</button></div></section>
-      <section class="panel"><h2>Konteks brand untuk prompt</h2><p class="redup kecil">Teks ini ikut di setiap prompt. Perbarui kalau ada menu, promo, atau arah baru.</p><div class="isian">${BRAND.map(b => `<label class="f">${esc(b)}<textarea data-set="brand_${esc(b)}">${esc(ctx[b])}</textarea></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-brand">Simpan konteks</button></div></section>`;
+      <section class="panel"><h2>Konteks brand untuk prompt</h2><p class="redup kecil">Teks ini ikut di setiap prompt. Perbarui kalau ada menu, promo, atau arah baru.</p><div class="isian">${BRAND.map(b => `<label class="f">${esc(b)}<textarea data-set="brand_${esc(b)}">${esc(ctx[b])}</textarea></label>`).join('')}${bisnisTambahan().map(b => `<div class="isian" style="gap:4px"><label class="f">${esc(b.nama)} <small>Tambahan, ruang ${b.ruang === 'kerja' ? 'Pekerjaan' : 'Pribadi'}</small><textarea data-set="brand_${esc(b.nama)}">${esc(ctx[b.nama])}</textarea></label><div><button class="tbl hapus" data-act="hapus-bisnis" data-v="${esc(b.nama)}">Hapus ${esc(b.nama)}</button></div></div>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-brand">Simpan konteks</button></div></section>
+      <section class="panel"><h2>Tambah bisnis</h2><div class="isian grid2"><label class="f">Nama bisnis<input id="b-nama" maxlength="40" placeholder="Contoh: nama brand baru"></label><label class="f">Masuk ruang<select id="b-ruang">${opsi([['kerja', 'Pekerjaan (dihitung KPI)'], ['pribadi', 'Pribadi']], S.ruang)}</select></label></div>
+        <label class="f">Konteks untuk Gemini<textarea id="b-ctx" style="min-height:170px" placeholder="Bisnis apa dan di mana:&#10;Produk utama:&#10;Pembeda dari yang lain:&#10;Target pembeli:&#10;Gaya bahasa:&#10;Yang tidak boleh diklaim:"></textarea><small>Tulis fakta yang benar saja, karena ini dipakai Gemini di setiap prompt.</small></label><div class="baris-aksi"><button class="tbl inti" data-act="tambah-bisnis">Tambah bisnis</button></div></section>`;
   },
 };
 
@@ -1002,7 +1006,7 @@ const AKSI = {
   'jenis-bedah'(v) { draf.bedah.jenis = v; simpanDraf(); gambar(); },
   kosongkan(v) { if (!confirm('Kosongkan semua isian di form ini?')) return; draf[v] = { jenis: draf[v].jenis, brand: draf[v].brand }; simpanDraf(); gambar(); },
   salin(v) { const el = $('#' + v); salin(el.value, el); },
-  'salin-otak'() { salin(promptOtak(Object.fromEntries(Object.entries(ctxBrand()).filter(([b]) => BRAND_RUANG[S.ruang].includes(b))), DB.formula)); },
+  'salin-otak'() { salin(promptOtak(Object.fromEntries(Object.entries(ctxBrand()).filter(([b]) => daftarBrand().includes(b))), DB.formula)); },
   tutup, cetak() { window.print(); },
   'buka-kerja'(v) { dlgKerja(cari('kerjaan', v) || {}); }, 'buka-ide'(v) { dlgIde(cari('ide', v)); }, 'buka-formula'(v) { dlgFormula(cari('formula', v)); },
   'ide-kerja'(v) {
@@ -1025,6 +1029,19 @@ const AKSI = {
   },
   'simpan-target'() { const el = [...document.querySelectorAll('input[data-set], select[data-set]')]; if (el.some(e => !e.reportValidity() || e.value === '')) return kabar('Isi semua angka dulu.'); const tb = el.filter(e => e.dataset.set.startsWith('bobot')).reduce((a, e) => a + Number(e.value), 0); if (tb !== 100) return kabar(`Total bobot sekarang ${nf(tb)}%. Harus pas 100%.`); el.forEach(e => { if (e.value !== setelan(e.dataset.set)) catat('atur', 'simpan', { id: e.dataset.set, nilai: e.value }); }); semuaBulan().forEach(perbaruiLaporan); kabar('Target tersimpan.'); },
   'simpan-brand'() { document.querySelectorAll('textarea[data-set]').forEach(e => { if (e.value !== setelan(e.dataset.set, BRAND_AWAL[e.dataset.set.slice(6)])) catat('atur', 'simpan', { id: e.dataset.set, nilai: e.value }); }); kabar('Konteks tersimpan.'); },
+  'tambah-bisnis'() {
+    const nama = $('#b-nama').value.trim().replace(/\s+/g, ' '), isi = $('#b-ctx').value.trim(), ruang = $('#b-ruang').value;
+    if (!nama) { $('#b-nama').focus(); return kabar('Isi nama bisnisnya dulu.'); }
+    if (!isi) { $('#b-ctx').focus(); return kabar('Isi konteksnya dulu, supaya Gemini paham bisnisnya.'); }
+    if (Object.keys(ctxBrand()).some(b => b.toLowerCase() === nama.toLowerCase())) return kabar('Bisnis itu sudah ada di daftar.');
+    AKSI['simpan-brand']();
+    catat('atur', 'simpan', { id: 'bisnis_' + nama, nilai: ruang }); catat('atur', 'simpan', { id: 'brand_' + nama, nilai: isi });
+    gambar(); kabar(`${nama} ditambahkan.`);
+  },
+  'hapus-bisnis'(v) {
+    if (!confirm(`Hapus ${v} dari daftar bisnis? Kerjaan dan ide yang sudah dicatat tetap ada.`)) return;
+    AKSI['simpan-brand'](); catat('atur', 'hapus', { id: 'bisnis_' + v }); catat('atur', 'hapus', { id: 'brand_' + v }); gambar(); kabar(`${v} dihapus dari daftar.`);
+  },
   async hubung(_, el) {
     const k = { url: $('#k-url').value.trim(), pin: $('#k-pin').value };
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(k.url)) return kabar('URL harus dari script.google.com dan berakhiran /exec.');
