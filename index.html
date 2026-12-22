@@ -14,7 +14,7 @@
   --tungkai:#1b1b1b; color-scheme:light; --gelombang:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 100' preserveAspectRatio='none'%3E%3Crect x='0' y='40' width='2' height='20'/%3E%3Crect x='4' y='10' width='2' height='80'/%3E%3Crect x='8' y='36' width='2' height='28'/%3E%3Crect x='12' y='37' width='2' height='26'/%3E%3Crect x='16' y='30' width='2' height='40'/%3E%3Crect x='20' y='13' width='2' height='74'/%3E%3Crect x='24' y='15' width='2' height='70'/%3E%3Crect x='28' y='23' width='2' height='54'/%3E%3Crect x='32' y='30' width='2' height='40'/%3E%3Crect x='36' y='37' width='2' height='26'/%3E%3Crect x='40' y='15' width='2' height='70'/%3E%3Crect x='44' y='35' width='2' height='30'/%3E%3Crect x='48' y='6' width='2' height='88'/%3E%3Crect x='52' y='37' width='2' height='26'/%3E%3Crect x='56' y='35' width='2' height='30'/%3E%3Crect x='60' y='35' width='2' height='30'/%3E%3Crect x='64' y='14' width='2' height='72'/%3E%3Crect x='68' y='19' width='2' height='62'/%3E%3C/svg%3E");
   --meja:#e3e3de; --kisi:#c9c9c2; --panel:#fff; --jendela:#f7f7f4; --naik:#efefea; --teks:#141414; --redup:#5b5d5a; --garis:#deded7; --garis2:#8a8c87;
   --lampu:#ffbe2e; --lampu-teks:#1d1500; --aksen:#855700; --inti:#161616; --inti-teks:#fff; --bahaya:#b3261e; --aman:#1c6a3c;
-  --k1:#4b97e6; --k2:#f5ae1f; --k3:#3fb079;
+  --k1:#4b97e6; --k2:#f5ae1f; --k3:#3fb079; --k4:#9583f7;
   --timbul:0 1px 2px rgb(20 20 15/.08),0 10px 24px -14px rgb(20 20 15/.28);
   --melayang:0 0 0 1px rgb(0 0 0/.08),0 30px 70px -18px rgb(20 20 15/.45),0 10px 24px -10px rgb(20 20 15/.25);
   --kaca:rgb(255 255 255/.72);
@@ -93,7 +93,7 @@ body[data-latar=foto] #angka{display:flex;position:absolute;right:3%;bottom:116p
 body[data-latar=foto] #angka:hover{rotate:0deg;transform:translateY(-3px)}
 #angka span{padding:0 18px;display:grid;justify-items:center;border-left:1px solid #ffffff2e}#angka span:first-child{border:0}
 #angka small{font-size:13px;font-weight:600;color:#d8cdb8;text-transform:capitalize}#angka b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
-body[data-latar=foto]{background:#5f0d10;--lampu:#cf2027;--lampu-teks:#fff;--aksen:#a3161c;--k1:#dc3339;--k2:#dcae72;--k3:#8f9a9c}
+body[data-latar=foto]{background:#5f0d10;--lampu:#cf2027;--lampu-teks:#fff;--aksen:#a3161c;--k1:#dc3339;--k2:#dcae72;--k3:#8f9a9c;--k4:#7d6a5c}
 body[data-latar=foto][data-ruang=pribadi]{background:#2a2a2a;--lampu:#2d2a2a;--lampu-teks:#fff;--aksen:#3a3535}
 :root[data-tema=gelap] body[data-latar=foto]{--aksen:#ff9a94}
 :root[data-tema=gelap] body[data-latar=foto][data-ruang=pribadi]{--lampu:#f1e6d0;--lampu-teks:#1a1714;--aksen:#f1e6d0}
@@ -274,6 +274,14 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
   .klip,.klip i,.klip span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   tr,.kpi{break-inside:avoid}
 }
+
+.sebab{display:block;margin-top:3px}.sebab .minus{font-weight:700}
+
+.baris-edit.luas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;align-items:end;padding:12px;border:1px solid var(--garis,#0002);border-radius:12px}
+.baris-edit.luas>.f:first-child{grid-column:1/-1}.baris-edit.luas input,.baris-edit.luas select{width:100%;min-width:0}.baris-edit.luas .tbl{justify-self:start}
+.grup-edit{display:grid;gap:10px}.baris-daftar:empty{display:none}
+.baris-edit.luas>.f:has(select){grid-column:1/-1}
+.baris-daftar:has(.baris-edit)+p.redup{display:none}
 :root{--foto:url(latar.jpg)}</style>
 </head>
 <body>
@@ -356,22 +364,29 @@ let MATERI = [
   ['Hook & Stopper', 'Bikin orang berhenti', ['Beda: ada yang tidak biasa. Bolong: ada pertanyaan yang belum terjawab. Nyangkut: berhubungan dengan hidup penonton.', 'Masuk dari tengah kejadian, konteks menyusul.', 'Pintu masuk: hasil duluan, pertanyaan/gap, tabrak ekspektasi, masalah yang nusuk, pembuka jujur, produk sedang dipakai.', 'Pangkas kata, lalu ganti situasi umum dengan situasi khas orang yang dituju.', 'Hook adalah janji. Jawabannya wajib ada di karya yang sama.'], 'gabung'],
   ['Empati & Mirror', 'Bikin orang merasa "ini gue"', ['Masuk ke obrolan yang sudah jalan di kepala orang, bukan membuka obrolan soal diri kita.', 'Sebut situasinya setepat mungkin: jam, tempat, benda, kebiasaan. Situasi lebih penting daripada umur dan kota.', 'Ambil kalimatnya dari omongan asli: komentar, DM, chat, review.', 'Mirror membuat orang merasa dimengerti, belum membuat percaya. Untuk itu butuh bukti.'], 'gabung'],
   ['Isi yang terasa', 'Detail konkret mengalahkan klaim umum', ['Ganti kata abstrak dengan kejadian yang bisa difoto.', 'Satu detail kuat per bagian cukup.', 'Naikkan fitur jadi manfaat, lalu jadi makna di hidup orangnya. Terus tanya "terus kenapa?".', 'Berhenti di makna yang memang bisa diberikan.'], 'gabung'],
-  ['Menahan & menjawab', 'Onion bertemu Otak Pembaca', ['Setelah tiap bagian, tebak apa yang sekarang dipikirkan orang.', 'Bagian berikutnya menjawab pikiran itu, lalu membuka pertanyaan baru yang lebih dekat ke inti.', 'Di konten cerita, jawaban utama disimpan untuk akhir. Di halaman jualan, keraguan dijawab saat muncul.', 'Tes: kalau berhenti di tengah, apa orang tetap dapat sesuatu?'], 'gabung'],
+  ['Menahan & menjawab', 'Onion bertemu Otak Pembaca', ['Setelah tiap bagian, tebak apa yang sekarang dipikirkan orang.', 'Bagian berikutnya menjawab pikiran itu, lalu membuka pertanyaan baru yang lebih dekat ke inti.', 'Di konten cerita, jawaban utama disimpan untuk akhir. Di halaman jualan, keraguan dijawab saat muncul.', 'Tes: kalau berhenti di tengah, apa orang tetap dapat sesuatu?', 'Tiga cara menahan: jelaskan dulu kenapa jawabannya penting, beri sebagian lalu buka pertanyaan kecil, atau simpan satu info kunci seperti nama tempat dan harga.', '"Tunggu sampai akhir" tanpa isi di tengahnya bikin orang merasa dikerjai.'], 'gabung'],
   ['Ajakan', 'Aksi yang jelas dan beralasan', ['Sebut langkahnya dan apa yang terjadi setelahnya.', 'Beri alasan: mendapat sesuatu atau menghindari sesuatu.', 'Sediakan pilihan kecil untuk yang belum siap. Makin dipaksa, orang makin kabur.', 'Urgensi hanya kalau batasnya sungguhan.'], 'gabung'],
-  ['Jujur', 'Boleh dipadatkan, jangan dikarang', ['Boleh memilih detail, meringkas waktu, dan memilih angle.', 'Jangan mengarang kejadian, angka, testimoni, stok, atau batas waktu. Satu kebohongan membuat semua yang jujur ikut dicurigai.', 'Akui kekurangan, lalu jelaskan kenapa itu tidak masalah untuk pembeli yang tepat.', 'Satu cerita sukses jangan ditulis seolah hasil semua orang.', 'Kesehatan, keuangan, dan hukum butuh akurasi penuh.'], 'gabung'],
+  ['Jujur', 'Boleh dipadatkan, jangan dikarang', ['Boleh memilih detail, meringkas waktu, dan memilih angle.', 'Jangan memakai cerita orang lain seolah pengalaman sendiri.', 'Tes: kalau orang di dalam cerita ikut menonton, apa mereka bilang "iya, memang begitu"?', 'Jangan mengarang kejadian, angka, testimoni, stok, atau batas waktu. Satu kebohongan membuat semua yang jujur ikut dicurigai.', 'Akui kekurangan, lalu jelaskan kenapa itu tidak masalah untuk pembeli yang tepat.', 'Satu cerita sukses jangan ditulis seolah hasil semua orang.', 'Kesehatan, keuangan, dan hukum butuh akurasi penuh.'], 'gabung'],
   // Hanya di The Art of Story Telling
-  ['HEIA', 'Wadah konten pendek, urutannya tetap', ['Hook: buka pertanyaan di detik-detik pertama.', 'Empati: sebut situasi penonton sebelum memberi solusi.', 'Isi: sampaikan nilainya lewat detail.', 'Aksi: ajak melakukan sesuatu beserta alasannya.'], 'cerita'],
+  ['HEIA', 'Wadah konten pendek, urutannya tetap', ['Hook: buka pertanyaan di detik-detik pertama.', 'Empati: sebut situasi penonton sebelum memberi solusi.', 'Isi: sampaikan nilainya lewat detail.', 'Aksi: ajak melakukan sesuatu beserta alasannya.', 'Dipakai sebagai alat cek, bukan cetakan kaku. Kalau konten terasa datar, cari bagian mana yang hilang.'], 'cerita'],
   ['5 Kalimat', 'Kerangka cerita sebelum menulis naskah', ['Dulu ada: tokoh dan dunianya.', 'Setiap hari: keadaan normalnya.', 'Suatu hari: gangguan. Ini nyawa cerita dan bahan hook.', 'Gara-gara itu: akibat yang berantai dan makin berat.', 'Sampai akhirnya: tokoh pulang dalam keadaan berubah.'], 'cerita'],
   ['3 Penguat', 'Mengubah kerangka jadi cerita hidup', ['Rantai: satu akibat memicu akibat berikutnya.', 'Detail: perbesar satu momen yang paling berarti.', 'Tempo: cepat di penghubung, lambat di puncak. Pilih emosi yang ditinggalkan: sadar, tegang, haru, atau menang.'], 'cerita'],
-  ['Delivery', 'Cara membawakan naskah', ['Intonasi disesuaikan dengan rasa cerita.', 'Tempo seperti bercerita seru ke teman, lalu melambat di bagian penting.', 'Energi terasa sejak 3 detik pertama, tanpa berteriak.', 'Jeda sebelum kalimat kunci.', 'Tunjukkan emosi lewat tindakan, bukan sebutannya.'], 'cerita'],
-  ['1 cerita, banyak wajah', 'Supaya tidak kehabisan ide', ['Ganti format: video, carousel, caption, utas.', 'Ganti angle: pelajaran, inspirasi, relatable, di balik layar.', '4 format × 4 angle = 16 konten dari satu kejadian. Sebar beberapa minggu.'], 'cerita'],
+  ['Delivery', 'Cara membawakan naskah', ['Intonasi disesuaikan dengan rasa cerita.', 'Mode mencekam: suara turun, pelan, ada jeda. Mode ringan: lebih cepat, nada naik, sambil senyum. Hindari datar.', 'Rekam satu kalimat dengan beberapa mode, lalu pilih yang paling ingin kamu tonton sendiri.', 'Tempo seperti bercerita seru ke teman, lalu melambat di bagian penting.', 'Energi terasa sejak 3 detik pertama, tanpa berteriak.', 'Jeda sebelum kalimat kunci.', 'Tunjukkan emosi lewat tindakan, bukan sebutannya.'], 'cerita'],
+  ['1 cerita, banyak wajah', 'Supaya tidak kehabisan ide', ['Ganti format: video, carousel, caption, utas.', 'Ganti angle: pelajaran, inspirasi, relatable, di balik layar.', '4 format × 4 angle = 16 konten dari satu kejadian. Sebar beberapa minggu.', 'Tulis ulang untuk tiap format. Jangan menempel isi yang sama ke semua platform.'], 'cerita'],
   // Hanya di Copy dari Hati
   ['9 Block', 'Tiap block menjawab satu suara pembeli', ['Stopper: ini apaan, penting buatku?', 'Mirror: orang seperti aku bisa? ini buatku?', 'Root Cause: kenapa masalahku tidak beres-beres? Tunjukkan akarnya tanpa menyalahkan.', 'How It Works: caranya bagaimana, berapa lama, pakai apa?', 'Why This: kenapa ini, bukan yang gratis atau yang lain?', 'Proof: benar tidak, buktinya mana?', 'Deal: dapat apa saja, sepadan dengan harganya?', 'Safe Deal: kalau tidak cocok atau bermasalah bagaimana?', "What's Next: sekarang aku harus apa?"], 'copy'],
-  ['Aturan susun', 'Supaya block tidak jadi template baru', ['Urutan mengikuti suara pembeli, bukan hafalan.', 'Block boleh diulang, boleh tidak dipakai.', 'Tulis "Otak pembaca: ..." di bawah tiap block. Isinya menentukan block berikutnya.', 'Tes hapus: kalau sebuah block dibuang dan tidak ada pertanyaan yang jadi menggantung, buang saja.', 'Panjang mengikuti jumlah keraguan. Produk murah yang sudah dikenal cukup beberapa block.'], 'copy'],
-  ['Tangga pembeli', 'Menentukan dari mana mulai bicara', ['1. Belum sadar: buka dengan fakta yang berlawanan dugaan.', '2. Merasa butuh: buka dengan masalah atau pertanyaan yang relate.', '3. Ingin hasilnya: buka dengan hasil atau cara baru.', '4. Kenal produk tapi ragu: buka dengan jujur atau bukti.', '5. Siap beli: langsung nama produk dan tawarannya.', 'Cek tangganya dari komentar dan chat asli, jangan dari perasaan.'], 'copy'],
+  ['Bikin penasaran', 'Bentuk dan jebakan Stopper, Mirror', ['Stopper punya 8 bentuk: hasil spesifik, cara baru, masalah yang nusuk, pertanyaan relate, sosok yang dikenal pembeli, fakta kebalikan dugaan, pembuka jujur, produk sedang dipakai.', 'Mirror punya 5 bentuk: situasi sehari-hari, cerita sendiri yang nyata, musuh bersama, kalimat asli pembeli, pengakuan jujur.', 'Tes Mirror: kalau kalimatnya bisa dipakai untuk produk lain, berarti masih terlalu umum.', 'Mirror tidak wajib. Paling perlu saat pembeli merasa "orang seperti aku bisa tidak", atau harganya bikin mikir dua kali.'], 'copy'],
+  ['Bikin percaya', 'Root Cause, How It Works, Why This, Proof', ['Root Cause: tanya "kenapa itu terjadi?" berulang dari keluhan asli sampai ketemu sebab yang bisa dibereskan produk. Lepaskan rasa bersalah pembeli.', 'How It Works: ceritakan langkah yang akan ia jalani, dari bayar sampai hasil pertama. Demo lebih kuat daripada penjelasan.', 'Why This: saingan di kepala pembeli seringnya yang gratis, AI, atau tidak berbuat apa-apa. Jangan menyerang pesaing atau mengaku satu-satunya, dan dekatkan dengan bukti.', 'Satu keraguan butuh satu bukti yang berbeda. Kalau keraguannya berlapis, Proof boleh berkali-kali.'], 'copy'],
+  ['Tangga bukti', 'Makin naik, makin susah dibantah', ['Level 1: klaim atau satu foto. Mudah dibilang editan.', 'Level 2: sebelum dan sesudah.', 'Level 3: prosesnya terlihat, ada tanggal dan tahapan.', 'Level 4: detail yang bisa dicek sendiri oleh pembeli.', 'Tanya tiap bukti: "kalau aku tidak percaya, aku bantah dari mana?" Lalu naikkan satu level.', 'Paling kuat: orang yang mirip pembeli, bicara sendiri, detailnya spesifik, dan sempat ragu.'], 'copy'],
+  ['Bikin beli', 'Deal, Safe Deal, What\'s Next', ['Deal: tulis isi paket sampai bisa dibayangkan, lalu pembanding harga yang jujur dan dekat dengan hidupnya. Diskon harus punya alasan nyata.', 'Nilai naik kalau hasilnya besar dan meyakinkan, turun kalau lama dan merepotkan.', 'Safe Deal: takut rugi dijawab dengan detail yang bisa dicek, bukan kata "dijamin". Contohnya COD, tukar ukuran, batas layanan, dan cara menghubungi.', 'Keraguan bisa didukung (orangnya tepat tapi kurang pede) atau disaring (memang tidak cocok).', "What's Next: sebut apa yang terjadi setelah klik atau chat. Boleh muncul lebih dari sekali, saat pembeli memang siap."], 'copy'],
+  ['Beli sekarang, tanpa bohong', 'Kalau tidak ada batas waktu sungguhan', ['Tunjukkan ongkos menunda yang memang terjadi di hidupnya.', 'Beri hasil pertama yang cepat terasa.', 'Pakai momen miliknya: gajian, akhir bulan, Ramadan, tahun ajaran baru.', 'Buat keputusannya ringan dan bisa dibatalkan.', 'Pendekkan langkah beli.', 'Sediakan langkah kecil bagi yang belum siap.', 'Timer, stok, dan harga coret palsu dilarang.'], 'copy'],
+  ['Radar jualan', 'Kenapa orang mendadak curiga', ['Kalimat seperti "100% terbukti", "dijamin", "terbaik", dan "apakah Anda merasa" sudah dikenali sebagai trik.', 'Makin keras meyakinkan, makin mencurigakan.', 'Pesan dua sisi: sebut satu kekurangan nyata, lalu langsung jelaskan kenapa tidak masalah.', 'Beri kendali: ajak ia mengecek sendiri sebelum percaya.'], 'copy'],
+  ['Iklan vs organik', 'Block sama, tugasnya beda', ['Caption iklan: 2-4 block dengan suara paling kencang. Tugasnya membawa orang yang tepat.', 'Script iklan: 3-5 block. Stopper atau Mirror di 3 detik pertama, ditutup langkah yang jelas.', 'Organik: 1-2 block isi, ajakannya kecil seperti simpan, komentar, atau kirim ke teman. Tawaran hampir tidak muncul.', 'Caption organik menambah cerita di balik gambar, bukan mengulang isi videonya.', 'Pertanyaan yang sering masuk lewat DM dan WA dipindahkan jawabannya ke caption.'], 'copy'],
+  ['Aturan susun', 'Supaya block tidak jadi template baru', ['Urutan mengikuti suara pembeli, bukan hafalan.', 'Block boleh diulang, boleh tidak dipakai.', 'Tulis "Otak pembaca: ..." di bawah tiap block. Isinya menentukan block berikutnya.', 'Tes hapus: kalau sebuah block dibuang dan tidak ada pertanyaan yang jadi menggantung, buang saja.', 'Panjang mengikuti jumlah keraguan. Produk murah yang sudah dikenal cukup beberapa block.', 'Tes terakhir: setelah seminggu memakai produknya, apakah pembeli akan mengangguk membaca halaman ini lagi?'], 'copy'],
+  ['Tangga pembeli', 'Menentukan dari mana mulai bicara', ['1. Belum sadar: fakta yang berlawanan dugaan. Paling panjang, sering perlu dipanaskan lewat konten dulu.', '2. Merasa butuh: Mirror, lalu Root Cause.', '3. Ingin hasilnya: Stopper yang menyebut hasil, lalu How It Works.', '4. Kenal produk tapi ragu: Proof atau Why This.', '5. Siap beli: langsung Deal dan langkah belinya. Pendek saja.', 'Follower lama belum tentu di tangga atas. Cek dari komentar: tanya harga biasanya 5, "bedanya apa" 4, "caranya gimana" 3, curhat masalah 2.'], 'copy'],
   ['Sisi pembeli', 'Orang membeli urusan yang beres', ['Tanya "buat apa?" terus sampai ketemu hidup pembelinya.', 'Urusan punya sisi praktis, sosial, dan emosional.', 'Cek tiap kalimat: soal kita atau soal dia? Info tentang kita harus menempel ke satu hal tentang dia.'], 'copy'],
   ['Bahasa gampang', 'Yang jelas buat kita belum tentu jelas buat pembeli', ['Istilah langsung dijelaskan atau diganti analogi.', 'Baca keras-keras. Kalau lidah keserimpet, pembaca juga.', 'Minta orang awam membaca, lalu tandai setiap "maksudnya apa?".'], 'copy'],
-  ['Baca angka', 'Mencari bagian yang bocor', ['Cek dari bawah: yang beli dari yang datang, lalu yang klik dari yang melihat, terakhir hook.', 'Banyak klik sedikit beli: janji iklan mungkin tidak terbukti di halaman, atau Mirror menarik orang yang salah.', 'Beda satu dua pembeli belum bisa jadi kesimpulan.', 'Tes adil: hanya satu block yang beda, jalan bersamaan, target jumlah ditentukan di awal.'], 'copy'],
+  ['Baca angka', 'Mencari bagian yang bocor', ['Urutan cek: yang beli dari yang membuka halaman, lalu yang klik dari yang melihat, terakhir hook.', 'Banyak klik sedikit beli: Mirror menarik orang yang salah, atau janji iklan tidak langsung terbukti di halaman.', 'Sedikit klik di produk murah: cek Stopper dan bukti yang terlihat sejak awal.', 'Klik wajar tapi tidak lanjut: cek Why This dan Deal. Sudah mau bayar tapi berhenti: cek kupon, link, dan metode bayar.', 'ROAS balik modal = harga jual ÷ untung kotor per produk. Di bawah angka itu berarti rugi.', 'Jangan menilai iklan sebelum biayanya minimal dua kali biaya per pembeli yang biasa.', 'Beda satu dua pembeli belum bisa jadi kesimpulan. Tes adil: satu block yang beda, jalan bersamaan, target jumlah ditentukan di awal.', 'Gambaran: membuktikan naik dari 2% ke 4% yang beli butuh sekitar 1.100 pengunjung per versi. Dari 2% ke 2,5% butuh sekitar 14 ribu.', 'Likes bukan tanda jualan. Lihat simpan, bagikan, dan komentar yang menanyakan harga.'], 'copy'],
 ];
 const KELOMPOK = { gabung: ['Gabungan dua buku', 'Prinsip yang ada di keduanya, dijadikan satu.'], cerita: ['The Art of Story Telling', 'Khusus untuk menyusun dan membawakan cerita.'], copy: ['Copy dari Hati', 'Khusus untuk copy yang menjual.'] };
 const BUKU = { cerita: 'buku "The Art of Story Telling" (Akademi Creator)', dua: 'gabungan buku "The Art of Story Telling" dan "Copy dari Hati"' };
@@ -396,7 +411,7 @@ function promptIde(d, ctx, formula) {
     design: 'Art Director yang berpikir dari cerita sebelum bentuk',
     jualan: 'copywriter yang menjual lewat cerita jujur',
   }[d.jenis];
-  const lensa = { konten: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Menahan & menjawab', 'Ajakan', '5 Kalimat', '1 cerita, banyak wajah'], film: ['5 Kalimat', '3 Penguat'], program: ['5 Kalimat', 'Empati & Mirror', 'Sisi pembeli', 'Ajakan', '1 cerita, banyak wajah'], design: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Bahasa gampang'], jualan: ['9 Block', 'Tangga pembeli', 'Sisi pembeli', 'Hook & Stopper', 'Empati & Mirror', 'Jujur'] }[d.jenis];
+  const lensa = { konten: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Menahan & menjawab', 'Ajakan', '5 Kalimat', '1 cerita, banyak wajah'], film: ['5 Kalimat', '3 Penguat'], program: ['5 Kalimat', 'Empati & Mirror', 'Sisi pembeli', 'Ajakan', '1 cerita, banyak wajah'], design: ['Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Bahasa gampang'], jualan: ['9 Block', 'Tangga pembeli', 'Sisi pembeli', 'Bikin penasaran', 'Radar jualan', 'Iklan vs organik', 'Jujur'] }[d.jenis];
   const opsi = {
     konten: 'Untuk tiap ide tulis: judul kerja, kalimat hook, kerangka 5 kalimat, emosi utama, format yang paling pas, dan alasan orang akan membagikannya. Satu ide harus aman, satu berani, satu tak terduga.',
     film: 'Untuk tiap ide tulis: judul kerja, logline satu kalimat, kerangka 5 kalimat, apa yang tokoh INGINKAN dan apa yang sebenarnya ia BUTUHKAN, gambar pembuka, gambar penutup, dan tantangan produksinya dengan sumber dayaku.',
@@ -455,27 +470,31 @@ function promptNaskah(d, ctx, formula, ide) {
   ]);
 }
 
-const TUGAS = { tulis: 'Tulis copy baru', bedah: 'Bedah copy yang ada', simulasi: 'Simulasi pembeli' };
+const TUGAS = { tulis: 'Tulis copy baru', bedah: 'Bedah copy yang ada', simulasi: 'Simulasi pembeli', diagnosa: 'Cari yang bocor', latihan: 'Latihan tebak pembeli' };
 function promptCopy(d, ctx, formula, ide) {
   const tugas = d.tugas || 'tulis', konsep = (d.konsep || '').trim() || (ide && ide.hasil) || '';
-  const pembeli = [baris('Posisi pembeli', d.tangga), baris('Bentuk', d.bentuk), baris('Isi tawaran', d.tawaran), baris('Bukti yang ada', d.detail), baris('Langkah beli', d.cta), baris('Gaya bahasa', d.gaya)].filter(Boolean).join('\n');
+  const pembeli = [baris('Posisi pembeli', d.tangga), baris('Bentuk', d.bentuk), baris('Isi tawaran', d.tawaran), baris('Bukti yang ada', d.detail), baris('Langkah beli', d.cta), baris('Gaya bahasa', d.gaya), tugas === 'diagnosa' ? baris('Angka yang ada', d.angka) : ''].filter(Boolean).join('\n');
   const suara = 'OMONGAN ASLI PEMBELI\n' + ((d.suara || '').trim() || '[Belum ada. Minta 5-15 komentar, DM, chat, atau review asli kepadaku. Kalau aku tidak punya, lanjutkan tapi tandai semua tebakan dengan BELUM DICEK.]');
   const kerja = {
     tulis: `Bertindaklah sebagai copywriter yang menebak isi kepala pembeli, lalu menjawabnya block demi block. Pakai prinsip ${BUKU.dua}.`,
     bedah: `Bertindaklah sebagai pembeli sekaligus editor copy. Bedah copy di bawah memakai prinsip ${BUKU.dua}.`,
+    latihan: `Jadilah pelatih copy. Kita latihan membaca isi kepala pembeli memakai prinsip ${BUKU.dua}.`,
+    diagnosa: `Bertindaklah sebagai analis copy. Cari kenapa jualan ini sepi memakai prinsip ${BUKU.dua}. Jangan langsung menyalahkan copy-nya.`,
     simulasi: 'Jadilah calon pembeli produk ini, bukan copywriter. Kamu punya uang terbatas, waktu sedikit, dan pernah kecewa belanja online.',
   }[tugas];
   const langkah = {
-    tulis: `LANGKAH\n1. Daftar suara pembeli sesuai urutan munculnya, lengkap dengan sumbernya (omongan asli atau BELUM DICEK). Berhenti, minta aku mengoreksi.\n2. Pilih block untuk tiap suara. Tulis tiap block dengan format:\n   [Nama block] kalimat copy\n   Otak pembaca: pikiran yang muncul setelah membacanya\n3. Lakukan tes hapus dan buang block yang cuma hiasan.\n4. Beri 3 pilihan Stopper, lalu versi bersih tanpa label sesuai bentuk yang kuminta.\n\nPANJANG\n- Caption iklan: 2-4 block dengan suara paling kencang, tugasnya membawa orang yang tepat.\n- Script iklan: Stopper di 3 detik pertama, ditutup langkah yang jelas.\n- Caption organik: satu atau dua block, ajakan kecil, hampir tanpa tawaran.\n- Landing atau sales page: sepanjang keraguan pembelinya.\n- WhatsApp: jawab dulu yang ditanya, satu langkah berikutnya, tanpa pidato.` + (/iklan|organik/i.test(d.bentuk || '') ? '\n\n' + brief10() : ''),
+    tulis: `LANGKAH\n1. Daftar suara pembeli sesuai urutan munculnya, lengkap dengan sumbernya (omongan asli atau BELUM DICEK). Berhenti, minta aku mengoreksi.\n2. Pilih block untuk tiap suara. Tulis tiap block dengan format:\n   [Nama block] kalimat copy\n   Otak pembaca: pikiran yang muncul setelah membacanya\n3. Lakukan tes hapus dan buang block yang cuma hiasan.\n4. Beri 3 pilihan Stopper, lalu versi bersih tanpa label sesuai bentuk yang kuminta.\n\nUntuk landing atau sales page, panjangnya mengikuti jumlah keraguan. Untuk WhatsApp, jawab dulu yang ditanya, beri satu langkah berikutnya, tanpa pidato.` + (/iklan|organik/i.test(d.bentuk || '') ? '\n\n' + brief10() : ''),
     bedah: 'LANGKAH\n1. Di bawah tiap kalimat tulis "Otak pembaca: ...", pakai bahasa sehari-hari.\n2. Tandai kalimat yang bicara soal penjual tapi tidak menempel ke hidup pembeli, klaim tanpa bukti, dan istilah yang tidak dijelaskan.\n3. Daftar suara pembeli yang belum terjawab beserta block yang kurang.\n4. Lakukan tes hapus.\n5. Tulis versi perbaikan. Ubah hanya yang perlu, lalu jelaskan alasannya.',
+    latihan: 'LANGKAH\n1. Beri satu soal, lalu tunggu jawabanku. Jangan membocorkan jawabannya.\n2. Soal 1-3: kamu tulis satu klaim jualan untuk produk ini, aku menebak tiga keraguan yang muncul berurutan. Nilai tiap tebakan 1-5 dan sebut lapis yang kulewatkan.\n3. Soal 4-8: kamu tulis satu komentar calon pembeli dengan bahasa sehari-hari, aku menebak block mana yang menjawabnya. Kalau bisa masuk dua block, sebut keduanya.\n4. Kalau jawabanku salah, katakan salah dan jelaskan singkat.\n5. Di akhir beri skor, kelemahanku, dan tiga pertanyaan untuk kutanyakan ke pembeli asli. Ingatkan bahwa tebakanmu juga belum tentu benar.',
+    diagnosa: 'LANGKAH\n1. Cek dulu datanya: cukup banyak atau masih kebetulan, sejenis atau tidak, dan pencatatannya masuk akal atau tidak. Kalau kurang, katakan dan sebut angka yang harus kucari.\n2. Hitung hanya dari angka yang kuberi, tunjukkan cara hitungnya, lalu cek dari bawah: beli, klik, baru hook.\n3. Cocokkan pertanyaan pembeli dengan copy. Pertanyaan yang jawabannya tidak ada adalah block yang bolong.\n4. Beri maksimal 3 dugaan, urut dari yang paling mungkin, lengkap dengan alasan dan cara membuktikannya.\n5. Tulis satu perbaikan untuk dites: hanya satu block yang berubah, sisanya sama.',
     simulasi: 'LANGKAH\n1. Baca copy kalimat demi kalimat. Setelah tiap kalimat, tulis satu pikiran jujurmu, pendek, seperti bicara ke diri sendiri. Kalau bosan atau tidak paham, bilang.\n2. Jangan memberi saran selama membaca.\n3. Di akhir, keluar dari peran: di mana kamu hampir berhenti, apa yang membuatmu ragu, jadi beli atau tidak.\n4. Ingatkan aku mengecek hasilnya ke pembeli asli, karena ini cuma tebakan.',
   }[tugas];
   return susun([
     kerja, blokBrand(d.brand, ctx),
-    (tugas === 'tulis' ? 'KONSEP TERPILIH\n' : 'COPY YANG DIBACA\n') + (konsep || '[Belum diisi. Minta kepadaku dulu.]'),
+    tugas === 'latihan' ? (konsep ? 'PRODUK ATAU COPY\n' + konsep : '') : (tugas === 'tulis' ? 'KONSEP TERPILIH\n' : 'COPY YANG DIBACA\n') + (konsep || '[Belum diisi. Minta kepadaku dulu.]'),
     pembeli ? 'PEMBELI DAN TAWARAN\n' + pembeli : '', suara,
     tugas === 'tulis' ? blokFormula(formula) : '',
-    tugas === 'simulasi' ? '' : 'PRINSIP\n' + ringkasMateri(['9 Block', 'Aturan susun', 'Tangga pembeli', 'Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Bahasa gampang', 'Ajakan', 'Jujur']),
+    tugas === 'simulasi' ? '' : 'PRINSIP\n' + ringkasMateri(tugas === 'latihan' ? ['9 Block', 'Tangga pembeli'] : tugas === 'diagnosa' ? ['9 Block', 'Baca angka', 'Tangga pembeli', 'Radar jualan', 'Jujur'] : ['9 Block', 'Bikin penasaran', 'Bikin percaya', 'Tangga bukti', 'Bikin beli', 'Beli sekarang, tanpa bohong', 'Radar jualan', 'Iklan vs organik', 'Aturan susun', 'Tangga pembeli', 'Isi yang terasa', 'Bahasa gampang', 'Jujur']),
     langkah, tugas === 'simulasi' ? '' : BAHASA, tugas === 'simulasi' ? '' : JUJUR,
     'Saat aku mengetik KUNCI, tulis hasil final saja tanpa pembuka, diawali baris "JUDUL: ...".',
   ]);
@@ -486,7 +505,7 @@ const FIELD2 = {
   film: [['ingin', 'Tokoh ingin / sebenarnya butuh', 'Contoh: ingin bioskopnya ramai, butuh melepas masa lalu'], ['durasi', 'Durasi', 'Contoh: 5 menit'], ['bentuk', 'Bentuk', '', ['Dialog', 'Minim dialog', 'VO / narasi', 'Tanpa dialog']], ['gaya', 'Bahasa dan logat tokoh', 'Contoh: Melayu Pontianak'], ['emosi', 'Emosi di gambar terakhir', 'Contoh: lega tapi sepi'], ['detail', 'Benda, suara, atau momen yang wajib ada', 'Bahan untuk momen yang diperlambat', 'area']],
   program: [['waktu', 'Tanggal dan tenggat', 'Contoh: 3-16 Februari'], ['tim', 'Tim dan pembagian tugas', 'Contoh: aku video, 1 admin, 2 kru toko'], ['budget', 'Budget', 'Contoh: Rp1.000.000'], ['sukses', 'Ukuran sukses', 'Contoh: 100 transaksi tambahan'], ['catatan2', 'Catatan', '', 'area']],
   design: [['ukuran', 'Ukuran / format', 'Contoh: 1080×1350, carousel 5 slide'], ['headline', 'Teks yang tampil', 'Headline, harga, alamat', 'area'], ['gaya', 'Gaya visual', 'Contoh: foto editorial, cahaya jendela'], ['alat', 'Dikerjakan dengan', 'Contoh: Photoshop dan Gemini'], ['catatan2', 'Catatan', '', 'area']],
-  jualan: [['bentuk', 'Bentuk', '', ['Landing page', 'Sales page panjang', 'Caption iklan', 'Script video iklan', 'Caption organik', 'Balasan WhatsApp', 'Teks banner']], ['tangga', 'Posisi pembeli', '', TANGGA_IDE], ['suara', 'Omongan asli pembeli', 'Tempel komentar, DM, chat WA, atau review apa adanya', 'area'], ['detail', 'Bukti nyata yang wajib masuk', 'Bahan, proses, testimoni asli', 'area'], ['tawaran', 'Isi tawaran, harga, dan jaminan', 'Hanya yang benar-benar berlaku', 'area'], ['cta', 'Langkah beli', 'Contoh: chat WA, pilih menu, bayar QRIS, ambil di toko'], ['gaya', 'Gaya bahasa', 'Contoh: akrab']],
+  jualan: [['bentuk', 'Bentuk', '', ['Landing page', 'Sales page panjang', 'Caption iklan', 'Script video iklan', 'Caption organik', 'Balasan WhatsApp', 'Teks banner']], ['tangga', 'Posisi pembeli', '', TANGGA_IDE], ['suara', 'Omongan asli pembeli', 'Tempel komentar, DM, chat WA, atau review apa adanya', 'area'], ['detail', 'Bukti nyata yang wajib masuk', 'Bahan, proses, testimoni asli', 'area'], ['tawaran', 'Isi tawaran, harga, dan jaminan', 'Hanya yang benar-benar berlaku', 'area'], ['cta', 'Langkah beli', 'Contoh: chat WA, pilih menu, bayar QRIS, ambil di toko'], ['angka', 'Angka yang ada (untuk Cari yang bocor)', 'Biaya iklan, tayang, klik, halaman dibuka, pembeli, harga jual, modal', 'area'], ['gaya', 'Gaya bahasa', 'Contoh: akrab']],
 };
 
 const JENIS_BEDAH = {
@@ -503,7 +522,7 @@ function promptBedah(d) {
     `Bertindaklah sebagai Creative Strategist yang ahli membedah karya. Bedah ${j[0].toLowerCase()} yang kuberikan supaya aku bisa belajar dengan metode ATM: Amati, Tiru, Modifikasi. Pakai prinsip ${d.jenis === 'film' ? BUKU.cerita : BUKU.dua}.`,
     'REFERENSI\n' + ([baris('Link', d.link), baris('Akun / pembuat', d.akun), baris('Angka yang terlihat', d.angka), baris('Yang menurutku menarik', d.menarik)].filter(Boolean).join('\n') || '- Lihat file yang kuunggah.') + (d.transkrip ? `\n\nTRANSKRIP / DESKRIPSI\n${d.transkrip}` : ''),
     'ATURAN\n- Bedah hanya yang benar-benar kamu lihat, dengar, atau baca dari bahanku. Jangan menebak isi dari link.\n- Kalau file tidak terbuka atau bahannya kurang, berhenti dan minta kepadaku.\n- Bedakan FAKTA (terlihat di karya) dan DUGAAN (kenapa bisa viral).',
-    'PRINSIP\n' + ringkasMateri(d.jenis === 'film' ? ['5 Kalimat', '3 Penguat'] : d.jenis === 'jualan' ? ['9 Block', 'Tangga pembeli', 'Hook & Stopper', 'Jujur'] : ['HEIA', '5 Kalimat', 'Hook & Stopper', 'Empati & Mirror', 'Menahan & menjawab']),
+    'PRINSIP\n' + ringkasMateri(d.jenis === 'film' ? ['5 Kalimat', '3 Penguat'] : d.jenis === 'jualan' ? ['9 Block', 'Tangga pembeli', 'Tangga bukti', 'Radar jualan', 'Iklan vs organik', 'Jujur'] : ['HEIA', '5 Kalimat', 'Hook & Stopper', 'Empati & Mirror', 'Menahan & menjawab']),
     'AMATI\n' + j[2] + '\n- Emosi utama dan alasan orang menonton ulang, menyimpan, atau membagikan',
     'TIRU\nRingkas jadi pola kosong yang bisa dipakai untuk topik lain, langkah demi langkah. Pisahkan yang boleh ditiru (struktur, ritme, teknik) dari yang tidak boleh disalin (kalimat, tokoh, visual khas, musik).',
     'MODIFIKASI\n' + (d.brand ? `Beri 3 arah modifikasi untuk ${d.brand}. ` : 'Beri 3 arah modifikasi. ') + 'Tiap arah mengubah minimal dua hal: topik, sudut pandang, format, tokoh, atau emosi.',
@@ -537,7 +556,13 @@ const SKEMA = {
     { nama: 'Content Strategy & Planning', w: 2, sub: [{ id: 'ideKonten', nama: 'Content Idea Development', bobot: 10, tetap: '1 ide / project' }, { id: 'isiBrief', nama: 'Content Plan & Brief Completion', bobot: 10, target: 80, satuan: 'point per brand' }, { id: 'timeline', nama: 'Content Timeline Achievement', bobot: 10, target: 100, satuan: 'point per brand' }] },
     { nama: 'Content Quality & Accuracy', w: 3, sub: [{ id: 'approval', nama: 'First Approval Rate', bobot: 10, target: 80, satuan: '%' }, { id: 'akurasi', nama: 'Content Accuracy', bobot: 20, target: 98, satuan: '%' }] }] },
 };
-const daftarKpi = () => SKEMA.dok.grup.flatMap(g => g.sub.map(x => ({ ...x, w: g.w, grup: g.nama })));
+const kpiBaru = () => bacaDaftar('kpiBaru').map(x => ({ id: x.id, nama: x.nama, bobot: Number(x.bobot) || 0, target: Number(x.target) || 100, satuan: x.satuan || '', sumber: x.sumber, perBulan: x.sumber.startsWith('jumlah'), w: 4, grup: setelan('namagrup_4', 'KPI tambahan'), baru: true }));
+const daftarKpi = () => [...SKEMA.dok.grup.flatMap(g => g.sub.map(x => ({ ...x, nama: setelan('namakpi_' + x.id, x.nama), asli: x.nama, w: g.w, grup: setelan('namagrup_' + g.w, g.nama) }))), ...kpiBaru()];
+const minusBaru = () => bacaDaftar('minusBaru').map(x => ({ ...x, besar: Number(x.besar) || 0 }));
+// jumlah kejadian minus buatan sendiri disimpan per kerjaan di tabel Pengaturan
+const isiLain = id => { try { return JSON.parse(setelan('lain_' + id, '{}')) || {}; } catch { return {}; } };
+const lainDari = (k, kpi) => { const x = isiLain(k.id); return minusBaru().filter(m => m.kpi === kpi && jml(x[m.id])).map(m => ({ nama: m.nama, kali: jml(x[m.id]), n: jml(x[m.id]) * m.besar })); };
+const jumlahLain = (k, kpi) => lainDari(k, kpi).reduce((a, x) => a + x.n, 0);
 const KOLOM_REAL = { poin: 'realTask', tepat: 'realDeadline', ideKonten: 'realIde', isiBrief: 'realPlanBrief', timeline: 'realTimeline', approval: 'realApproval', akurasi: 'realAkurasi' };
 const KOLOM_SKOR = { poin: 'skorTask', tepat: 'skorDeadline', ideKonten: 'skorIde', isiBrief: 'skorPlanBrief', timeline: 'skorTimeline', approval: 'skorApproval', akurasi: 'skorAkurasi' };
 const CATATAN = { produksi: 'Konten / produksi', ide: 'Ide konten', plan: 'Plan & brief', evaluasi: 'Evaluasi data & usulan', attitude: 'Kolaborasi, inisiatif, belajar', pribadi: 'Karya pribadi' };
@@ -668,6 +693,7 @@ function rentang(periode, geser) {
   return { dari: iso(a), sampai: iso(z), nama: `${tgl(iso(a))} - ${tgl(iso(z))}`, bagi: 4 };
 }
 const rentangBulan = b => { const [y, m] = b.split('-').map(Number); return { dari: b + '-01', sampai: iso(new Date(y, m, 0)), bulan: b, nama: namaBulan(b), bagi: 1 }; };
+const ikutTelat = k => telat(k) && cara('cara_telat') !== 'tidak' && (cara('cara_telat') !== 'sendiri' || selisihHari(k.deadline, hariIni()) > angkaSet('isian_cara_telat', 3));
 const telat = k => k.status !== 'Selesai' && k.deadline && k.deadline < hariIni();
 const tglSelesai = k => k.selesai || k.tanggal;
 
@@ -693,27 +719,32 @@ function nilaiKerja(k) {
   return n;
 }
 const tambah = (l, f) => l.reduce((a, k) => a + f(k), 0);
-const kolomNilai = k => { const n = nilaiKerja(k), s = k.status === 'Selesai', v = (ada, x) => s && ada ? String(x) : ''; return { poin: v(k.kpi === 'produksi', n.poin), minusDeadline: v(['produksi', 'plan'].includes(k.kpi) && k.deadline, n.minusDeadline), minusBrief: v(k.kpi === 'plan', n.minusBrief), minusRevisi: v(k.kpi === 'produksi', n.minusRevisi), minusInfo: v(k.kpi === 'produksi', n.minusInfo) }; };
+const kolomNilai = k => { const n = nilaiKerja(k), s = k.status === 'Selesai', v = (ada, x) => s && ada ? String(x) : ''; return { poin: v(k.kpi === 'produksi', n.poin), minusDeadline: v(['produksi', 'plan'].includes(k.kpi) && k.deadline, n.minusDeadline) || (ikutTelat(k) && ['produksi', 'plan'].includes(k.kpi) ? String(n.minusDeadline) : ''), minusBrief: v(k.kpi === 'plan', n.minusBrief), minusRevisi: v(k.kpi === 'produksi', n.minusRevisi), minusInfo: v(k.kpi === 'produksi', n.minusInfo) }; };
 
 const projectDari = k => (k.project || '').trim() || k.brand;
 const kelompok = (l, f) => { const m = new Map(); l.forEach(k => m.set(f(k), [...(m.get(f(k)) || []), k])); return [...m]; };
 
 // capaian = realisasi dibanding Target Bulanan di sheet, maksimal 100
-function hitung(r) {
+function hitung(r, paksa) {
   const dalam = t => t && t >= r.dari && t <= r.sampai;
   const semua = DB.kerjaan.filter(dihitung);
   const beres = semua.filter(k => k.status === 'Selesai' && dalam(tglSelesai(k)));
   const jenis = j => beres.filter(k => k.kpi === j);
-  const lewat = j => cara('cara_telat') === 'tidak' ? [] : semua.filter(k => k.kpi === j && telat(k) && dalam(k.deadline));
+  const lewat = j => semua.filter(k => k.kpi === j && ikutTelat(k) && dalam(k.deadline));
   const karya = jenis('produksi'), plan = jenis('plan');
-  const bagiMinus = cara('cara_potong') === 'rata' ? karya.length || 1 : 1, rataan = bagiMinus > 1 ? ' (rata-rata per konten)' : '';
+  const batas = cara('cara_potong') === 'sendiri' ? angkaSet('isian_cara_potong', 30) : Infinity, pot = n => Math.min(batas, n), atasSkor = cara('cara_capaian') === 'sendiri' ? angkaSet('isian_cara_capaian', 120) : 100;
+  const diserahkan = [...karya, ...plan], tambahan = id => tambah(diserahkan, k => pot(jumlahLain(k, id)));
+  // minus kelengkapan plan; yang belum disetujui bisa diberi nilai sebagian
+  const minusPlan = k => { const m = pot(nilaiKerja(k).minusBrief + jumlahLain(k, 'isiBrief')); return cara('cara_plan') === 'sendiri' && k.disetujui !== 'ya' ? 100 - Math.max(0, 100 - m) * Math.min(100, angkaSet('isian_cara_plan', 50)) / 100 : m; };
+  const planDinilai = k => k.disetujui === 'ya' || cara('cara_plan') !== 'setuju';
+  const dirata = cara('cara_potong') === 'rata', bagiMinus = dirata ? karya.length || 1 : 1, rataan = bagiMinus > 1 ? ' (rata-rata per konten)' : '';
   const hasil = daftarKpi().map(d => {
     const bobot = angkaSet('bobot_' + d.id, d.bobot);
     const target = d.target ? Math.max(1, angkaSet('sasaran_' + d.id, d.target) / (d.perBulan ? r.bagi : 1)) : 0;
     let real = 0, skor = 0, ada = false, ket = '';
-    const capai = v => Math.min(100, Math.max(0, v) / (d.id !== 'poin' && cara('cara_capaian') === 'mentah' ? 100 : target) * 100);
-    const perBrand = (l, kurang) => {
-      const g = kelompok(l, k => k.brand).map(([b, x]) => [b, (x.length * 100 - tambah(x, kurang)) / x.length]);
+    const capai = v => Math.min(atasSkor, Math.max(0, v) / (!d.perBulan && d.sumber !== 'manual' && (paksa || cara('cara_capaian')) === 'mentah' ? 100 : target) * 100);
+    const perBrand = (l, kurang, satuSatu) => {
+      const g = kelompok(l, k => k.brand).map(([b, x]) => [b, Math.max(0, 100 - tambah(x, kurang) / (satuSatu || dirata ? x.length : 1))]);
       ada = g.length > 0; real = rata(g.map(x => x[1])); skor = rata(g.map(x => capai(x[1])));
       return g.map(([b, n]) => `${b} ${nf(n)}`).join(', ');
     };
@@ -721,41 +752,66 @@ function hitung(r) {
       const tanpa = karya.filter(k => !LEVEL[k.level]).length;
       real = tambah(karya, k => nilaiKerja(k).poin); ada = true; skor = capai(real); ket = `${nf(real)} dari target ${nf(target)} point` + (tanpa ? ` · ${tanpa} konten belum dipilih levelnya` : '');
     } else if (d.id === 'tepat') {
-      const l = [...karya.filter(k => k.deadline), ...lewat('produksi')], m = tambah(l, k => nilaiKerja(k).minusDeadline);
-      ada = l.length > 0; real = ada ? (l.length * 100 - m) / l.length : 0; skor = ada ? capai(real) : 0;
-      ket = ada ? `Rata-rata ${nf(real)} point, target ${nf(target)} · minus ${m} (telat ${tambah(l, k => nilaiKerja(k).hari)} hari)` : 'Belum ada konten dengan deadline';
+      const l = [...karya.filter(k => k.deadline), ...lewat('produksi')], m = tambah(l, k => pot(nilaiKerja(k).minusDeadline)) + tambahan('tepat');
+      ada = l.length > 0 || m > 0; real = ada ? Math.max(0, 100 - m / (dirata ? l.length || 1 : 1)) : 0; skor = ada ? capai(real) : 0;
+      ket = ada ? `${nf(real)} point, target ${nf(target)} · minus ${nf(m)} (telat ${tambah(l, k => nilaiKerja(k).hari)} hari)${dirata ? ' (rata-rata per konten)' : ''}` : 'Belum ada konten dengan deadline';
     } else if (d.id === 'ideKonten') {
       const l = jenis('ide'), g = kelompok([...karya, ...plan, ...l, ...lewat('produksi'), ...lewat('plan')], projectDari), belum = g.filter(([, x]) => !x.some(k => k.kpi === 'ide' && k.standar === 'ya' && k.konsep)).map(x => x[0]);
       ada = g.length > 0; real = g.length - belum.length; skor = ada ? real / g.length * 100 : 0;
       ket = ada ? `${real} dari ${g.length} project punya minimal 1 ide sesuai standar` + (belum.length ? ` · belum: ${belum.join(', ')}` : '') : 'Belum ada project di periode ini';
     } else if (d.id === 'isiBrief') {
-      const l = plan.filter(k => k.disetujui === 'ya' || cara('cara_plan') === 'semua'), tunggu = plan.length - l.length, per = perBrand(l, k => nilaiKerja(k).minusBrief);
-      ket = (ada ? `${per} · target ${nf(target)} point per brand` : 'Belum ada plan yang disetujui') + (tunggu ? ` · ${tunggu} menunggu persetujuan` : '');
+      const l = plan.filter(planDinilai), tunggu = plan.length - l.length, per = perBrand(l, minusPlan);
+      ket = (ada ? `${per} · target ${nf(target)} point per brand` : (cara('cara_plan') !== 'setuju' ? 'Belum ada plan yang diserahkan' : 'Belum ada plan yang disetujui')) + (tunggu ? ` · ${tunggu} menunggu persetujuan` : '');
     } else if (d.id === 'timeline') {
-      const per = perBrand([...plan.filter(k => k.deadline), ...lewat('plan')], k => nilaiKerja(k).minusDeadline);
+      const per = perBrand([...plan.filter(k => k.deadline), ...lewat('plan')], k => nilaiKerja(k).minusDeadline, true);
       ket = ada ? `${per} · target ${nf(target)} point per brand` : 'Belum ada plan dengan deadline';
     } else if (d.id === 'approval') {
       const my = tambah(karya, k => jml(k.revisiMayor)), mn = tambah(karya, k => jml(k.revisiMinor));
-      ada = karya.length > 0; real = ada ? Math.max(0, 100 - tambah(karya, k => nilaiKerja(k).minusRevisi) / bagiMinus) : 0; skor = capai(real);
-      ket = ada ? `${nf(real)}%, target ${nf(target)}% · minus ${nf(MINUS.mayor * my / bagiMinus)}% (${my} mayor) dan ${nf(MINUS.minor * mn / bagiMinus)}% (${mn} minor)${rataan}` : 'Belum ada konten selesai';
+      const m = (tambah(karya, k => pot(nilaiKerja(k).minusRevisi)) + tambahan('approval')) / bagiMinus;
+      ada = karya.length > 0 || m > 0; real = ada ? Math.max(0, 100 - m) : 0; skor = ada ? capai(real) : 0;
+      ket = ada ? `${nf(real)}%, target ${nf(target)}% · minus ${nf(m)}% (${my} revisi mayor, ${mn} minor)${rataan}` : 'Belum ada konten selesai';
     } else if (d.id === 'akurasi') {
-      const m = tambah(karya, k => nilaiKerja(k).minusInfo) / bagiMinus;
-      ada = karya.length > 0; real = ada ? Math.max(0, 100 - m) : 0; skor = capai(real);
+      const m = (tambah(karya, k => pot(nilaiKerja(k).minusInfo)) + tambahan('akurasi')) / bagiMinus;
+      ada = karya.length > 0 || m > 0; real = ada ? Math.max(0, 100 - m) : 0; skor = ada ? capai(real) : 0;
       ket = ada ? `${nf(real)}%, target ${nf(target)}% · minus ${nf(m)}% (${tambah(karya, k => jml(k.salahInfo))} informasi salah)${rataan}` : 'Belum ada konten selesai';
+    } else if (d.sumber === 'manual') {
+      const v = setelan(`realisasi_${d.id}_${r.bulan || r.dari.slice(0, 7)}`, '');
+      ada = v !== ''; real = Number(v) || 0; skor = capai(real);
+      ket = ada ? `${nf(real)} dari target ${nf(target)} ${d.satuan}`.trim() : 'Realisasi bulan ini belum diisi. Isi di halaman Laporan';
+    } else if (d.sumber === 'minus') {
+      const m = tambahan(d.id) / (dirata ? diserahkan.length || 1 : 1);
+      ada = diserahkan.length > 0; real = ada ? Math.max(0, 100 - m) : 0; skor = capai(real);
+      ket = ada ? `${nf(real)}, target ${nf(target)} · minus ${nf(m)}` : 'Belum ada kerjaan selesai';
+    } else if (d.sumber) {
+      real = jenis(d.sumber.split(':')[1]).length; ada = true; skor = capai(real); ket = `${real} selesai dari target ${nf(target)} ${d.satuan}`.trim();
     }
     const atasan = r.bulan && cari('penilaian', `${r.bulan}_${d.id}`);
     if (atasan && atasan.nilai !== '') { skor = Number(atasan.nilai); ket = 'Nilai dari atasan · hitungan sendiri: ' + ket; }
     return { ...d, bobot, target, real, skor, ket };
   });
   const tb = hasil.reduce((a, k) => a + k.bobot, 0) || 1;
-  return { kpi: hasil, total: hasil.reduce((a, k) => a + k.skor * k.bobot, 0) / tb, tb, beres, konten: [...karya, ...lewat('produksi')], plan: [...plan, ...lewat('plan')] };
+  // Tiap minus dicatat bersama kerjaan dan sebabnya
+  const kena = [], tulis = (k, kpi, n, satuan, sebab) => n && kena.push({ k, kpi, n, satuan, sebab });
+  [...karya, ...lewat('produksi')].forEach(k => {
+    const n = nilaiKerja(k), beresnya = k.status === 'Selesai', my = jml(k.revisiMayor), mn = jml(k.revisiMinor);
+    tulis(k, 'Deadline', pot(n.minusDeadline), '', `telat ${n.hari} hari${beresnya ? '' : ', belum selesai'}`);
+    if (beresnya) { tulis(k, 'First Approval', pot(n.minusRevisi), '%', [my && `${my} revisi mayor`, mn && `${mn} revisi minor`].filter(Boolean).join(', ')); tulis(k, 'Accuracy', pot(n.minusInfo), '%', `${jml(k.salahInfo)} informasi salah`); }
+  });
+  [...plan, ...lewat('plan')].forEach(k => {
+    const n = nilaiKerja(k), isi = isiPlan(k);
+    const kosong = PLAN10.filter(x => !isi.includes(x[0])).map(x => x[1]).join(', '), lain = lainDari(k, 'isiBrief').map(x => `${x.nama} ${x.kali}x`).join(', ');
+    if (k.status === 'Selesai' && planDinilai(k)) tulis(k, 'Plan & Brief', minusPlan(k), '', [kosong && 'belum ada: ' + kosong, lain, cara('cara_plan') === 'sendiri' && k.disetujui !== 'ya' && 'belum disetujui'].filter(Boolean).join(' · '));
+    tulis(k, 'Timeline', n.minusDeadline, '', `diserahkan telat ${n.hari} hari${k.status === 'Selesai' ? '' : ', belum selesai'}`);
+  });
+  hasil.filter(d => d.id !== 'isiBrief').forEach(d => diserahkan.forEach(k => { const l = lainDari(k, d.id); if (l.length) tulis(k, d.nama, pot(tambah(l, x => x.n)), d.satuan === '%' ? '%' : '', l.map(x => `${x.nama} ${x.kali}x`).join(', ')); }));
+  return { kena, kpi: hasil, total: hasil.reduce((a, k) => a + k.skor * k.bobot, 0) / tb, tb, beres, konten: [...karya, ...lewat('produksi')], plan: [...plan, ...lewat('plan')] };
 }
 
 function perbaruiLaporan(bulan) {
   if (!/^\d{4}-\d{2}$/.test(bulan || '')) return;
   const r = rentangBulan(bulan), dok = hitung(r);
   const data = { id: bulan, total: dok.total.toFixed(1), jumlahSelesai: dok.beres.length };
-  dok.kpi.forEach(k => { data[KOLOM_SKOR[k.id]] = k.skor.toFixed(1); data[KOLOM_REAL[k.id]] = k.real.toFixed(1); });
+  dok.kpi.filter(k => KOLOM_SKOR[k.id]).forEach(k => { data[KOLOM_SKOR[k.id]] = k.skor.toFixed(1); data[KOLOM_REAL[k.id]] = k.real.toFixed(1); });
   const lama = cari('laporan', bulan);
   if (lama && Object.keys(data).every(k => lama[k] === String(data[k]))) return;
   catat('laporan', 'simpan', { catatan: '', ...lama, ...data });
@@ -781,16 +837,19 @@ function field(form, [k, label, ph, tipe], v = '') {
 const pilih = (aksi, arr, aktif, label) => `<div class="pilih" role="group" aria-label="${esc(label)}">${arr.map(([k, n]) => `<button type="button" data-act="${aksi}" data-v="${k}" aria-pressed="${k === aktif}">${esc(n)}</button>`).join('')}</div>`;
 const pilihFormula = (form, v) => `<div class="duo"><label class="f">Pola dari Bedah Viral<select data-d="${form}.formulaId">${opsi([...DB.formula.map(f => [f.id, `#${f.kode} ${f.nama}`]), [MANUAL, 'Isi manual...']], v, DB.formula.length ? 'Tanpa pola' : 'Tanpa pola (katalog masih kosong)')}</select></label><textarea data-d="${form}.polaManual" aria-label="Pola, isi manual" placeholder="Contoh: buka dengan penolakan, tahan alasannya, tutup dengan tindakan kecil"${v === MANUAL ? '' : ' hidden'}>${esc(draf[form].polaManual)}</textarea></div>`;
 const pilihBrand = form => pilihManual(pribadi() ? 'Proyek' : 'Untuk brand', `data-d="${form}.brand"`, daftarBrand(), draf[form].brand);
-const track = h => `<div class="track" role="img" aria-label="Skor tiap indikator, lebar klip menunjukkan bobot">${h.kpi.map(k => `<div class="klip" style="--w:var(--k${k.w});flex-grow:${k.bobot}"><i style="width:${Math.min(100, k.skor)}%"></i><span class="angka">${Math.round(k.skor)}</span></div>`).join('')}</div>`;
-const rincian = h => SKEMA.dok.grup.map(g => { const l = h.kpi.filter(k => g.sub.some(x => x.id === k.id)); return `${g.nama ? `<div class="grup"><h3>${esc(g.nama)}</h3><span class="redup angka">${nf(l.reduce((a, k) => a + k.skor * k.bobot / h.tb, 0))} / ${nf(l.reduce((a, k) => a + k.bobot, 0))}</span></div>` : ''}${l.map(k => `<div class="kpi" style="--w:var(--k${k.w})"><h3>${esc(k.nama)} <span class="redup kecil">${nf(k.bobot)}%</span></h3><strong class="angka">${nf(k.skor)}</strong><p>${esc(k.ket)}</p></div>`).join('')}`; }).join('');
+const track = h => `<div class="track" role="img" aria-label="Skor tiap indikator, lebar klip menunjukkan bobot">${terpakai(h).map(k => `<div class="klip" style="--w:var(--k${k.w});flex-grow:${k.bobot}"><i style="width:${Math.min(100, k.skor)}%"></i><span class="angka">${Math.round(k.skor)}</span></div>`).join('')}</div>`;
+const terpakai = h => h.kpi.filter(k => k.bobot > 0);
+const rincian = h => kelompok(terpakai(h), k => k.w).map(([, l]) => `<div class="grup"><h3>${esc(l[0].grup)}</h3><span class="redup angka">${nf(tambah(l, k => k.skor * k.bobot / h.tb))} / ${nf(tambah(l, k => k.bobot))}</span></div>${l.map(k => `<div class="kpi" style="--w:var(--k${k.w})"><h3>${esc(k.nama)} <span class="redup kecil">${nf(k.bobot)}%</span></h3><strong class="angka">${nf(k.skor)}</strong><p>${esc(k.ket)}</p></div>`).join('')}`).join('');
 const barisIde = i => `<button class="butir" data-act="buka-ide" data-v="${esc(i.id)}"><h3>${esc(i.judul)}</h3><span class="st">${esc(JENIS[i.jenis]?.nama)}</span><p>${esc([i.brand, i.ringkasan].filter(Boolean).join(' · '))}</p></button>`;
 const barisKerja = k => `<button class="butir" data-act="buka-kerja" data-v="${esc(k.id)}"><h3>${esc(k.judul)}</h3><span class="st ${telat(k) ? 'telat' : k.status === 'Selesai' ? 'ok' : k.status === 'Proses' ? 'jalan' : ''}">${telat(k) ? 'Lewat deadline' : esc(k.status)}</span><p>${[CATATAN[k.kpi], k.kpi === 'produksi' && LEVEL[k.level] ? LEVEL[k.level][1] + ' point' : k.kpi === 'pribadi' ? k.format : '', k.project, k.brand, k.status === 'Selesai' ? 'selesai ' + tgl(tglSelesai(k)) : k.deadline ? 'deadline ' + tgl(k.deadline) : ''].filter(Boolean).map(esc).join(' · ')}</p></button>`;
 const kotakPrompt = (id, teks, petunjuk) => `<div class="langkah"><h2>Bawa ke Gemini</h2><p class="redup kecil">${petunjuk}</p><textarea class="prompt" id="${id}" readonly aria-label="Prompt untuk Gemini">${esc(teks)}</textarea><div class="baris-aksi"><button class="tbl inti" data-act="salin" data-v="${id}">Salin prompt</button><a class="tbl" href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini</a></div></div>`;
 
 const minus = (n, s = '') => n ? `<span class="minus">-${n}${s}</span>` : `0${s}`;
-const tabelNilai = h => `<section class="panel"><div><h2>Point dan minus per konten</h2><p class="redup kecil">Tiap konten mulai dari 100, lalu dikurangi sesuai sheet KPI.</p></div>
+const daftarMinus = h => { const g = kelompok(h.kena, x => x.k.id); return `<section class="panel"><div><h2>Kerjaan yang kena minus (${g.length})</h2><p class="redup kecil">${g.length ? 'Ketuk untuk membuka kerjaannya.' : 'Tidak ada minus di periode ini.'}</p></div>${g.length ? `<div class="daftar">${g.map(([id, x]) => `<button class="butir kena" data-act="buka-kerja" data-v="${esc(id)}"><h3>${esc(x[0].k.judul)}</h3><span class="st">${esc(x[0].k.brand)}</span><p>${x.map(m => `<span class="sebab">${minus(nf(m.n), m.satuan)} ${esc(m.kpi)}: ${esc(m.sebab)}</span>`).join('')}</p></button>`).join('')}</div>` : ''}</section>`; };
+const tabelNilai = h => `${daftarMinus(h)}<section class="panel"><div><h2>Point dan minus per konten</h2><p class="redup kecil">${cara('cara_potong') === 'rata' ? 'Minus dirata-rata per konten.' : 'Nilai mulai dari 100 tiap bulan, lalu dikurangi jumlah minus semua konten.'}</p></div>
   ${h.konten.length ? `<div class="gulung"><table><thead><tr><th>Konten</th><th class="n">Point</th><th class="n">Telat</th><th class="n">Revisi</th><th class="n">Info</th></tr></thead><tbody>${h.konten.map(k => { const n = nilaiKerja(k); return `<tr><td style="min-width:120px">${esc(k.judul)}<div class="redup kecil">${k.status === 'Selesai' ? esc((LEVEL[k.level] || ['Belum pilih level'])[0].split(':')[0]) : 'Belum selesai'}${n.hari ? `, telat ${n.hari} hari` : ''}</div></td><td class="n">${n.poin ? '+' + n.poin : 0}</td><td class="n">${k.deadline ? minus(n.minusDeadline) : '-'}</td><td class="n">${minus(n.minusRevisi, '%')}</td><td class="n">${minus(n.minusInfo, '%')}</td></tr>`; }).join('')}</tbody><tfoot><tr><td>Jumlah</td><td class="n">${tambah(h.konten, k => nilaiKerja(k).poin)}</td><td class="n">${minus(tambah(h.konten, k => nilaiKerja(k).minusDeadline))}</td><td class="n">${minus(tambah(h.konten, k => nilaiKerja(k).minusRevisi), '%')}</td><td class="n">${minus(tambah(h.konten, k => nilaiKerja(k).minusInfo), '%')}</td></tr></tfoot></table></div>` : '<p class="kosong">Belum ada konten di periode ini.</p>'}
-  ${h.plan.length ? `<div class="gulung"><table><thead><tr><th>Plan & brief</th><th class="n">Data kurang</th><th class="n">Timeline</th></tr></thead><tbody>${h.plan.map(k => { const n = nilaiKerja(k); return `<tr><td style="min-width:120px">${esc(k.judul)}<div class="redup kecil">${k.status !== 'Selesai' ? 'Belum diserahkan' : k.disetujui === 'ya' ? 'Disetujui' : 'Menunggu persetujuan'}</div></td><td class="n">${k.status === 'Selesai' && (k.disetujui === 'ya' || cara('cara_plan') === 'semua') ? minus(n.minusBrief) : '-'}</td><td class="n">${k.deadline ? 100 - n.minusDeadline : '-'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}</section>`;
+  ${h.plan.length ? `<div class="gulung"><table><thead><tr><th>Plan & brief</th><th class="n">Data kurang</th><th class="n">Timeline</th></tr></thead><tbody>${h.plan.map(k => { const n = nilaiKerja(k); return `<tr><td style="min-width:120px">${esc(k.judul)}<div class="redup kecil">${k.status !== 'Selesai' ? 'Belum diserahkan' : k.disetujui === 'ya' ? 'Disetujui' : 'Belum disetujui'}</div></td><td class="n">${k.status === 'Selesai' && (k.disetujui === 'ya' || cara('cara_plan') !== 'setuju') ? minus(n.minusBrief) : '-'}</td><td class="n">${k.deadline ? 100 - n.minusDeadline : '-'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}</section>`;
+const panelRealisasi = (h, b) => { const l = terpakai(h).filter(k => k.sumber === 'manual'); return l.length ? `<section class="panel tanpa-cetak"><div><h2>Isi realisasi KPI tambahan</h2><p class="redup kecil">KPI ini tidak dihitung otomatis. Isi angkanya untuk ${esc(namaBulan(b))}.</p></div><div class="isian grid2">${l.map(k => `<label class="f">${esc(k.nama)}<input type="number" min="0" step="any" inputmode="decimal" data-real="${esc(k.id)}" value="${esc(setelan(`realisasi_${k.id}_${b}`, ''))}"><small>Target ${nf(k.target)} ${esc(k.satuan)}</small></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-real" data-v="${b}">Simpan realisasi</button></div></section>` : ''; };
 const tabelBeres = (judul, l, kosong, ket) => `<section class="panel"><div><h2>${judul} (${l.length})</h2>${ket ? `<p class="redup kecil">${ket}</p>` : ''}</div>${l.length ? `<div class="gulung"><table><thead><tr><th>Selesai</th><th>Kerjaan</th><th>Brand</th><th>Bukti</th></tr></thead><tbody>${[...l].sort((x, y) => tglSelesai(x).localeCompare(tglSelesai(y))).map(k => `<tr><td>${tgl(tglSelesai(k))}</td><td>${esc(k.judul)}<div class="redup kecil">${esc([CATATAN[k.kpi], k.kpi === 'produksi' && LEVEL[k.level] ? LEVEL[k.level][1] + ' point' : '', k.project].filter(Boolean).join(' · '))}${k.kpi === 'pribadi' && k.format ? ' · ' + esc(k.format) : ''}</div></td><td>${esc(k.brand)}</td><td>${linkAman(k.link) ? `<a href="${esc(k.link)}" target="_blank" rel="noopener">Buka</a>` : '-'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="kosong">${kosong}</p>`}</section>`;
 
 /* ===== HALAMAN ===== */
@@ -840,12 +899,12 @@ const HAL = {
     const bln = semuaBulan(), b = S.bulanLap || bln[0], h = hitung(rentangBulan(b)), lap = cari('laporan', b) || {};
     return `<div class="judul"><div><h1>Laporan ${esc(namaBulan(b))}</h1><p class="cetak">Habib Raziq · Content Strategist &amp; Video Producer</p></div><div class="baris-aksi tanpa-cetak"><select data-act-ubah="bulan" aria-label="Pilih bulan" style="width:auto">${opsi(bln.map(x => [x, namaBulan(x)]), b)}</select><button class="tbl inti" data-act="cetak">Cetak / PDF</button></div></div>
       <section class="panel"><div class="total"><b class="angka">${nf(h.total)}</b><span class="redup">skor akhir dari 100</span></div>${track(h)}
-        <div class="gulung"><table><thead><tr><th>KPI</th><th class="n">Bobot</th><th class="n">Capaian</th><th class="n">Nilai</th></tr></thead><tbody>${h.kpi.map(k => `<tr><td>${k.grup ? `<div class="redup kecil">${esc(k.grup)}</div>` : ''}${esc(k.nama)}<div class="redup kecil">${esc(k.ket)}</div></td><td class="n">${nf(k.bobot)}%</td><td class="n">${nf(k.skor)}</td><td class="n">${nf(k.skor * k.bobot / h.tb)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${nf(h.tb)}%</td><td></td><td class="n">${nf(h.total)}</td></tr></tfoot></table></div></section>
-      ${tabelNilai(h)}
+        <div class="gulung"><table><thead><tr><th>KPI</th><th class="n">Bobot</th><th class="n">Capaian</th><th class="n">Nilai</th></tr></thead><tbody>${terpakai(h).map(k => `<tr><td>${k.grup ? `<div class="redup kecil">${esc(k.grup)}</div>` : ''}${esc(k.nama)}<div class="redup kecil">${esc(k.ket)}</div></td><td class="n">${nf(k.bobot)}%</td><td class="n">${nf(k.skor)}</td><td class="n">${nf(k.skor * k.bobot / h.tb)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${nf(h.tb)}%</td><td></td><td class="n">${nf(h.total)}</td></tr></tfoot></table></div></section>
+      ${panelRealisasi(h, b)}${tabelNilai(h)}
       ${tabelBeres('Kerjaan selesai', h.beres.filter(k => !PENDUKUNG.includes(k.kpi)), 'Belum ada kerjaan selesai di bulan ini.')}
       ${tabelBeres('Evaluasi, kolaborasi, dan pengembangan diri', h.beres.filter(k => PENDUKUNG.includes(k.kpi)), 'Belum ada catatan. Tulis evaluasi performa, usulan, kolaborasi, atau hal baru yang kamu pelajari.', 'Bukti pendukung, tidak dihitung ke skor.')}
       <section class="panel"><h2>Evaluasi dan usulan</h2><div class="cetak" style="white-space:pre-wrap">${esc(lap.catatan)}</div><textarea class="tanpa-cetak" id="catatan-lap" style="min-height:160px" aria-label="Evaluasi dan usulan" placeholder="Apa yang berhasil, apa yang tidak, dan usulanmu untuk bulan depan">${esc(lap.catatan)}</textarea><div class="baris-aksi tanpa-cetak"><button class="tbl inti" data-act="simpan-catatan" data-v="${b}">Simpan evaluasi</button><button class="tbl" data-act="prompt-laporan" data-v="${b}">Salin prompt evaluasi</button></div></section>
-      <section class="panel tanpa-cetak"><details><summary>Masukkan nilai dari atasan</summary><p class="redup kecil" style="margin-bottom:12px">Kosongkan kalau mau memakai hitungan otomatis.</p><div class="isian grid2">${h.kpi.map(k => `<label class="f">${esc(k.nama)}<input type="number" min="0" max="100" inputmode="decimal" data-nilai="${k.id}" value="${esc(cari('penilaian', `${b}_${k.id}`)?.nilai)}" placeholder="0-100"></label>`).join('')}</div><div class="baris-aksi" style="margin-top:14px"><button class="tbl" data-act="simpan-nilai" data-v="${b}">Simpan nilai</button></div></details></section>`;
+      <section class="panel tanpa-cetak"><details><summary>Masukkan nilai dari atasan</summary><p class="redup kecil" style="margin-bottom:12px">Kosongkan kalau mau memakai hitungan otomatis.</p><div class="isian grid2">${terpakai(h).map(k => `<label class="f">${esc(k.nama)}<input type="number" min="0" max="100" inputmode="decimal" data-nilai="${k.id}" value="${esc(cari('penilaian', `${b}_${k.id}`)?.nilai)}" placeholder="0-100"></label>`).join('')}</div><div class="baris-aksi" style="margin-top:14px"><button class="tbl" data-act="simpan-nilai" data-v="${b}">Simpan nilai</button></div></details></section>`;
   },
 
   atur() {
@@ -932,17 +991,21 @@ function dlgKerja(k) {
     <label class="f" data-saat="selesai">Tanggal selesai / diserahkan<input type="date" name="selesai" value="${esc(k.selesai)}"></label>
     <div data-saat="format">${pilihManual('Format', 'name="format"', pr ? FORMAT_PRIBADI : FORMAT, k.format || (pr ? FORMAT_PRIBADI : FORMAT)[0])}</div></div>
     <div class="isian grid2" data-saat="produksi">${angka('revisiMayor', 'Revisi mayor', 'Konsep berubah atau tidak sesuai brief')}${angka('revisiMinor', 'Revisi minor', 'Ukuran, jarak, detail visual')}${angka('salahInfo', 'Informasi salah', 'Harga, tanggal, nama, logo, alamat, promo')}</div>
+    ${pr ? '' : isianLain(k)}
     <p class="redup kecil" data-saat="pendukung">Tidak menambah skor. Muncul di laporan sebagai bukti untuk atasan.</p>
     ${pr ? '' : '<p class="pratinjau" id="pratinjau"></p>'}
     <label class="f">Link bukti<input type="url" name="link" value="${esc(k.link)}" placeholder="https://..."></label><label class="f">Catatan<textarea name="catatan">${esc(k.catatan)}</textarea></label>
     <div class="baris-aksi"><button class="tbl inti">Simpan</button><button type="button" class="tbl" data-act="tutup">Batal</button>${baru ? '' : `<button type="button" class="tbl hapus" data-act="hapus" data-t="kerjaan" data-v="${esc(k.id)}">Hapus</button>`}</div></form>`);
   saatKerja();
 }
+const lainBerlaku = (m, j) => j === 'plan' ? true : j === 'produksi' && m.kpi !== 'isiBrief';
+const isianLain = k => { const l = minusBaru(), x = k.id ? isiLain(k.id) : {}; return l.length ? `<div class="isian grid2">${l.map(m => `<label class="f" data-kpi-minus="${esc(m.kpi)}">${esc(m.nama)}<input type="number" data-lain="${esc(m.id)}" min="0" step="1" inputmode="numeric" value="${jml(x[m.id])}"><small>-${nf(m.besar)} tiap kejadian</small></label>`).join('')}</div>` : ''; };
 function saatKerja() {
   const f = $('form[data-form=kerja]'); if (!f) return;
   const j = f.kpi.value, s = f.status.value === 'Selesai';
   f.querySelectorAll('[data-saat]').forEach(e => e.hidden = e.dataset.saat === 'selesai' ? !s : e.dataset.saat === 'pendukung' ? !PENDUKUNG.includes(j) : e.dataset.saat === 'format' ? !['produksi', 'pribadi'].includes(j) : e.dataset.saat !== j);
   f.level.required = j === 'produksi';
+  f.querySelectorAll('[data-kpi-minus]').forEach(e => e.hidden = !lainBerlaku({ kpi: e.dataset.kpiMinus }, j));
   if (s && !f.selesai.value) f.selesai.value = hariIni();
   const lihat = $('#pratinjau');
   if (lihat) {
@@ -983,7 +1046,7 @@ function gambar(atas) {
   if (!S.tab) { clearTimeout(tKosong); tKosong = setTimeout(() => { if (!S.tab) isi.innerHTML = ''; }, 450); return tampilSinkron(); }
   const halaman = [S.tab, S.ruang, S.studio, S.bedah, S.edit, S.hal, S.halEdit, S.periode, S.geser].join(), pindah = halaman !== halamanLalu; halamanLalu = halaman;
   isi.classList.remove('gerak'); isi.innerHTML = HAL[S.tab](); $('#judul-win').textContent = namaIkon(S.tab);
-  if (pindah) { void isi.offsetWidth; isi.classList.add('gerak'); }
+  tampilBobot(); if (pindah) { void isi.offsetWidth; isi.classList.add('gerak'); }
   isi.querySelectorAll('.pilih').forEach(p => { const x = p.querySelector('[aria-pressed=true]'); if (x) p.scrollLeft = x.offsetLeft - p.offsetLeft - 40; });
   tampilSinkron(); if (atas) isi.scrollTop = 0;
 }
@@ -1017,14 +1080,26 @@ const AKSI = {
   'simpan-ide'() { const h = ambilHasil('hasil-ide'); if (!h) return; const d = draf.ide; catat('ide', 'simpan', { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || (d.topik || 'Ide tanpa judul').slice(0, 80), ringkasan: h.ringkasan, hasil: h.isi, naskah: '', formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Ide', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Ide tersimpan.'); },
   'simpan-naskah'() { const h = ambilHasil('hasil-naskah'); if (!h) return; const d = draf.naskah, i = cari('ide', d.ideId); catat('ide', 'simpan', i ? { ...i, naskah: h.isi, status: i.status === 'Ide' ? 'Naskah' : i.status } : { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || 'Naskah tanpa judul', ringkasan: h.ringkasan, hasil: d.konsep || '', naskah: h.isi, formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Naskah', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Naskah tersimpan.'); },
   'simpan-bedah'() { const h = ambilHasil('hasil-bedah'); if (!h) return; const d = draf.bedah, kode = String(Math.max(0, ...DB.formula.map(f => Number(f.kode) || 0)) + 1).padStart(3, '0'); catat('formula', 'simpan', { id: idBaru(), kode, nama: h.judul || 'Pola tanpa nama', kategori: h.kategori, jenis: d.jenis, akun: d.akun, link: d.link, hasil: h.isi, dibuat: hariIni() }); draf.bedah = { jenis: d.jenis, brand: d.brand }; simpanDraf(); S.bedah = 'katalog'; gambar(true); kabar(`Tersimpan sebagai pola #${kode}.`); },
-  hapus(v, el) { if (!confirm('Hapus permanen? Ini juga terhapus dari Google Sheet.')) return; const t = el.dataset.t, lama = cari(t, v); catat(t, 'hapus', { id: v }); if (t === 'kerjaan') new Set(bulanKerja(lama)).forEach(perbaruiLaporan); tutup(); gambar(); kabar('Sudah dihapus.'); },
+  hapus(v, el) { if (!confirm('Hapus permanen? Ini juga terhapus dari Google Sheet.')) return; const t = el.dataset.t, lama = cari(t, v); catat(t, 'hapus', { id: v }); if (t === 'kerjaan') setAtur('lain_' + v, null); if (t === 'kerjaan') new Set(bulanKerja(lama)).forEach(perbaruiLaporan); tutup(); gambar(); kabar('Sudah dihapus.'); },
   'simpan-catatan'(b) { perbaruiLaporan(b); catat('laporan', 'simpan', { id: b, catatan: $('#catatan-lap').value }); gambar(); kabar('Evaluasi tersimpan.'); },
   'simpan-nilai'(b) { const el = [...document.querySelectorAll('[data-nilai]')]; if (el.some(e => !e.reportValidity())) return; el.forEach(e => { const id = `${b}_${e.dataset.nilai}`, l = cari('penilaian', id); if (e.value !== (l?.nilai || '')) catat('penilaian', 'simpan', { id, bulan: b, kpi: e.dataset.nilai, nilai: e.value }); }); perbaruiLaporan(b); gambar(); kabar('Nilai tersimpan.'); },
   'prompt-laporan'(b) {
     const h = hitung(rentangBulan(b));
-    salin(`Bantu aku menulis evaluasi KPI bulan ${namaBulan(b)} untuk atasan. Posisiku Content Strategist & Video Producer. Pakai HANYA data di bawah, jangan menambah angka. Bahasanya lugas dan jujur, termasuk soal yang belum tercapai.\n\nSKOR (total ${nf(h.total)} dari 100)\n${h.kpi.map(k => `- ${k.nama} (bobot ${nf(k.bobot)}%): ${nf(k.skor)}. ${k.ket}`).join('\n')}\n\nKERJAAN SELESAI\n${h.beres.map(k => `- ${tgl(tglSelesai(k))}: ${k.judul} (${CATATAN[k.kpi]}, ${k.brand})${k.catatan ? '. Catatan: ' + k.catatan : ''}`).join('\n') || '- Belum ada'}\n\nTanyakan dulu maksimal 3 hal, misalnya penyebab target yang meleset. Lalu tulis: capaian utama, yang belum tercapai beserta sebabnya, pelajaran, dan 3 usulan bulan depan yang bisa diukur. Maksimal 250 kata.`);
+    salin(`Bantu aku menulis evaluasi KPI bulan ${namaBulan(b)} untuk atasan. Posisiku Content Strategist & Video Producer. Pakai HANYA data di bawah, jangan menambah angka. Bahasanya lugas dan jujur, termasuk soal yang belum tercapai.\n\nSKOR (total ${nf(h.total)} dari 100)\n${terpakai(h).map(k => `- ${k.nama} (bobot ${nf(k.bobot)}%): ${nf(k.skor)}. ${k.ket}`).join('\n')}\n\nKERJAAN SELESAI\n${h.beres.map(k => `- ${tgl(tglSelesai(k))}: ${k.judul} (${CATATAN[k.kpi]}, ${k.brand})${k.catatan ? '. Catatan: ' + k.catatan : ''}`).join('\n') || '- Belum ada'}\n\nTanyakan dulu maksimal 3 hal, misalnya penyebab target yang meleset. Lalu tulis: capaian utama, yang belum tercapai beserta sebabnya, pelajaran, dan 3 usulan bulan depan yang bisa diukur. Maksimal 250 kata.`);
   },
-  'simpan-target'() { const el = [...document.querySelectorAll('input[data-set], select[data-set]')]; if (el.some(e => !e.reportValidity() || e.value === '')) return kabar('Isi semua angka dulu.'); const tb = el.filter(e => e.dataset.set.startsWith('bobot')).reduce((a, e) => a + Number(e.value), 0); if (tb !== 100) return kabar(`Total bobot sekarang ${nf(tb)}%. Harus pas 100%.`); el.forEach(e => { if (e.value !== setelan(e.dataset.set)) catat('atur', 'simpan', { id: e.dataset.set, nilai: e.value }); }); semuaBulan().forEach(perbaruiLaporan); kabar('Target tersimpan.'); },
+  'simpan-target'() {
+    const el = [...document.querySelectorAll('#isi input[data-set]')], nama = [...document.querySelectorAll('#isi [data-nama]')], l = bacaBaris($('[data-daftar=kpiBaru]'));
+    if (el.some(e => !e.reportValidity() || e.value === '')) return kabar('Isi semua angka dulu.');
+    if (l.some(x => !x.nama)) return kabar('Isi dulu nama KPI tambahannya.');
+    if (l.some(x => x.bobot === '' || !(Number(x.bobot) >= 0) || !(Number(x.target) > 0))) return kabar('Isi bobot dan target KPI tambahan. Target harus lebih dari 0.');
+    const semuaNama = [...nama.filter(e => e.dataset.nama.startsWith('namakpi')).map(e => e.value.trim() || e.dataset.bawaan), ...l.map(x => x.nama)].map(x => x.toLowerCase());
+    if (new Set(semuaNama).size !== semuaNama.length) return kabar('Ada nama KPI yang sama.');
+    const tb = totalBobot(); if (Math.abs(tb - 100) > .001) return kabar(`Total bobot sekarang ${nf(tb)}%. Harus pas 100%.`);
+    el.forEach(e => { if (e.value !== setelan(e.dataset.set)) setAtur(e.dataset.set, e.value); });
+    nama.forEach(e => { const v = e.value.trim(); setAtur(e.dataset.nama, !v || v === e.dataset.bawaan ? null : v); });
+    setAtur('daftar_kpiBaru', l.length ? JSON.stringify(l) : null); sesudahEdit('Daftar KPI tersimpan.');
+  },
+  'simpan-real'(b) { const el = [...document.querySelectorAll('[data-real]')]; if (el.some(e => !e.reportValidity())) return; el.forEach(e => setAtur(`realisasi_${e.dataset.real}_${b}`, e.value === '' ? null : e.value)); perbaruiLaporan(b); gambar(); kabar('Realisasi tersimpan.'); },
   'simpan-brand'() { document.querySelectorAll('textarea[data-set]').forEach(e => { if (e.value !== setelan(e.dataset.set, BRAND_AWAL[e.dataset.set.slice(6)])) catat('atur', 'simpan', { id: e.dataset.set, nilai: e.value }); }); kabar('Konteks tersimpan.'); },
   'tambah-bisnis'() {
     const nama = $('#b-nama').value.trim().replace(/\s+/g, ' '), isi = $('#b-ctx').value.trim(), ruang = $('#b-ruang').value;
@@ -1067,6 +1142,8 @@ document.addEventListener('input', e => {
     t.dispatchEvent(new Event('input', { bubbles: true })); if (m) t.focus(); return;
   }
   if (el.dataset.d) { const [f, k] = el.dataset.d.split('.'); draf[f][k] = el.type === 'checkbox' ? el.checked : el.value; simpanDraf(); $('#p-' + f).value = teksPrompt(f); if (k === 'formulaId') { const t = el.closest('.duo').querySelector('textarea'); t.hidden = el.value !== MANUAL; if (!t.hidden) t.focus(); } }
+  if (el.closest('[data-daftar=kpiBaru]')) tampilBobot();
+  if ('cara' in el.dataset) { const t = el.closest('.isian').querySelector('label:has([data-simpan^=isian_])'); t.hidden = el.value !== 'sendiri'; if (!t.hidden) t.querySelector('input').focus(); }
   if ('cari' in el.dataset) { S.cari = el.value; const p = el.selectionStart; gambar(); const n = $('[data-cari]'); n.focus(); n.setSelectionRange(p, p); }
 });
 document.addEventListener('change', e => {
@@ -1087,6 +1164,10 @@ document.addEventListener('submit', e => {
     Object.assign(v, kolomNilai(v));
     const baru = { ...v, ruang: lama ? ruangDari(lama) : S.ruang, id: id || idBaru(), ideId: f.dataset.ide || '' };
     catat('kerjaan', 'simpan', baru);
+    if (f.querySelector('[data-lain]')) {
+      const x = isiLain(baru.id); f.querySelectorAll('[data-lain]').forEach(e => { const n = e.closest('[data-kpi-minus]').hidden ? 0 : jml(e.value); if (n) x[e.dataset.lain] = n; else delete x[e.dataset.lain]; });
+      setAtur('lain_' + baru.id, Object.keys(x).length ? JSON.stringify(x) : null);
+    }
     new Set([...bulanKerja(lama || null), ...bulanKerja(baru)]).forEach(perbaruiLaporan);
     const i = cari('ide', baru.ideId); if (i && ['produksi', 'pribadi'].includes(baru.kpi) && ['Ide', 'Naskah'].includes(i.status)) catat('ide', 'simpan', { ...i, status: 'Produksi' });
     kabar('Kerjaan tersimpan.');
@@ -1260,16 +1341,19 @@ pasangTema(); pasangLatar(); jam();
 const MINUS_AWAL = { telat: 10, brief: 10, mayor: 7, minor: 1, info: 5 };
 const NAMA_MINUS = { telat: ['Telat, per hari', 'point'], brief: ['Data brief kurang, per data', 'point'], mayor: ['Revisi mayor, per revisi', '%'], minor: ['Revisi minor, per revisi', '%'], info: ['Informasi salah, per informasi', '%'] };
 const CARA = {
-  cara_capaian: ['Skor akhir tiap indikator', [['target', 'Realisasi ÷ target, maksimal 100'], ['mentah', 'Angka realisasi langsung']]],
-  cara_potong: ['Minus revisi dan info salah', [['jumlah', 'Dijumlahkan dari semua konten sebulan'], ['rata', 'Dirata-rata per konten']]],
-  cara_telat: ['Belum selesai dan lewat deadline', [['ya', 'Ikut dihitung telat'], ['tidak', 'Tidak dihitung sampai selesai']]],
-  cara_plan: ['Plan yang belum disetujui', [['setuju', 'Belum dinilai kelengkapannya'], ['semua', 'Tetap dinilai kelengkapannya']]],
+  cara_capaian: ['Skor akhir tiap indikator', [['target', 'Realisasi ÷ target, maksimal 100'], ['mentah', 'Angka realisasi langsung'], ['sendiri', 'Isi sendiri: batas skor maksimal']], ['Skor maksimal', 120, 1, 1000, 'Realisasi ÷ target, boleh lewat 100 sampai batas ini.']],
+  cara_potong: ['Minus telat, revisi, info salah, dan data brief', [['jumlah', 'Dijumlahkan dari semua kerjaan sebulan'], ['rata', 'Dirata-rata per kerjaan'], ['sendiri', 'Isi sendiri: batas minus per kerjaan']], ['Minus paling banyak per kerjaan', 30, 0, 100, 'Dijumlahkan sebulan, tapi satu kerjaan tidak bisa minus lebih dari ini di tiap KPI.']],
+  cara_telat: ['Belum selesai dan lewat deadline', [['ya', 'Ikut dihitung telat'], ['tidak', 'Tidak dihitung sampai selesai'], ['sendiri', 'Isi sendiri: dihitung setelah beberapa hari']], ['Mulai dihitung setelah lewat berapa hari', 3, 0, 365, 'Selama masih dalam batas ini, kerjaan yang belum selesai belum dapat minus.']],
+  cara_plan: ['Plan yang belum disetujui', [['semua', 'Tetap dinilai kelengkapannya'], ['setuju', 'Belum dinilai kelengkapannya'], ['sendiri', 'Isi sendiri: dinilai sebagian']], ['Persen nilai yang didapat', 50, 0, 100, 'Contoh 50: plan lengkap yang belum disetujui dapat 50.']],
 };
 const cara = k => setelan(k, CARA[k][1][0][0]);
+const SUMBER = [['manual', 'Kuisi sendiri tiap bulan'], ['minus', '100 dikurangi jenis minus tambahan'], ['jumlah:produksi', 'Jumlah konten selesai'], ['jumlah:ide', 'Jumlah ide selesai'], ['jumlah:plan', 'Jumlah plan & brief selesai'], ['jumlah:evaluasi', 'Jumlah evaluasi selesai'], ['jumlah:attitude', 'Jumlah catatan kolaborasi selesai']];
 const AWAL = { level: LEVEL, brief: PLAN10, format: FORMAT, formatPribadi: FORMAT_PRIBADI, pintu: PINTU, materi: MATERI };
 const DAFTAR = {
   level: { judul: 'Level produksi dan point', kolom: [['nama', 'Level dan penjelasan'], ['poin', 'Point', 'number']], awal: () => Object.entries(AWAL.level).map(([id, [nama, poin]]) => ({ id, nama, poin })) },
   brief: { judul: 'Data yang wajib ada di plan & brief', kolom: [['nama', 'Nama data']], awal: () => AWAL.brief.map(([id, nama]) => ({ id, nama })) },
+  kpiBaru: { bolehKosong: true, tambah: 'Tambah KPI', kolom: [['nama', 'Nama KPI'], ['bobot', 'Bobot %', 'number'], ['target', 'Target / bulan', 'number'], ['satuan', 'Satuan (boleh kosong)', 'teks'], ['sumber', 'Realisasi diambil dari', () => SUMBER]], awal: () => [] },
+  minusBaru: { bolehKosong: true, tambah: 'Tambah jenis minus', judul: 'Jenis minus tambahan', ket: 'Setelah disimpan, kolomnya muncul di form Catat kerjaan. Minus dihitung setelah kerjaannya selesai.', kosong: 'Belum ada. Contoh: File mentah tidak dirapikan, minus 5, mengurangi Content Accuracy.', kolom: [['nama', 'Nama minus'], ['besar', 'Minus tiap kejadian', 'number'], ['kpi', 'Mengurangi KPI', () => [...daftarKpi().filter(k => ['tepat', 'isiBrief', 'approval', 'akurasi'].includes(k.id) || k.sumber === 'minus').map(k => [k.id, k.nama])]]], awal: () => [] },
   format: { judul: 'Pilihan format, ruang Pekerjaan', kolom: [['nama', 'Format']], awal: () => AWAL.format.filter(x => x !== 'Lainnya').map(nama => ({ id: nama, nama })) },
   formatPribadi: { judul: 'Pilihan format, ruang Pribadi', kolom: [['nama', 'Format']], awal: () => AWAL.formatPribadi.map(nama => ({ id: nama, nama })) },
   pintu: { judul: 'Pilihan cara membuka cerita', kolom: [['nama', 'Cara membuka']], awal: () => AWAL.pintu.map(nama => ({ id: nama, nama })) },
@@ -1315,15 +1399,19 @@ HAL.halaman = () => {
 };
 
 /* ---- halaman edit ---- */
-const editorDaftar = k => { const d = DAFTAR[k]; return `<section class="panel" data-daftar="${k}"><h2>${d.judul}</h2><div class="baris-daftar">${bacaDaftar(k).map(x => barisDaftar(k, x)).join('')}</div><div class="baris-aksi"><button class="tbl" data-act="baris-tambah" data-v="${k}">Tambah baris</button><button class="tbl inti" data-act="daftar-simpan" data-v="${k}">Simpan</button><button class="tbl hapus" data-act="awal" data-v="daftar_${k}">Kembali ke awal</button></div></section>`; };
-const barisDaftar = (k, x = {}) => `<div class="baris-edit" data-id="${esc(x.id)}">${DAFTAR[k].kolom.map(([n, l, t]) => `<input data-kolom="${n}" type="${t || 'text'}"${t ? ' min="0" step="any" inputmode="decimal" class="sempit"' : ''} value="${esc(x[n])}" placeholder="${esc(l)}" aria-label="${esc(l)}">`).join('')}<button type="button" class="tbl hapus" data-act="baris-hapus" aria-label="Hapus baris ${esc(x.nama)}">Hapus</button></div>`;
+const isiBaris = k => { const d = DAFTAR[k]; return `<div class="baris-daftar">${bacaDaftar(k).map(x => barisDaftar(k, x)).join('')}</div>${d.kosong && !bacaDaftar(k).length ? `<p class="redup kecil">${d.kosong}</p>` : ''}`; };
+const editorDaftar = k => { const d = DAFTAR[k]; return `<section class="panel" data-daftar="${k}"><div><h2>${d.judul}</h2>${d.ket ? `<p class="redup kecil">${d.ket}</p>` : ''}</div>${isiBaris(k)}<div class="baris-aksi"><button class="tbl" data-act="baris-tambah" data-v="${k}">${d.tambah || 'Tambah baris'}</button><button class="tbl inti" data-act="daftar-simpan" data-v="${k}">Simpan</button><button class="tbl hapus" data-act="awal" data-v="daftar_${k}">Kembali ke awal</button></div></section>`; };
+const barisDaftar = (k, x = {}) => { const luas = DAFTAR[k].bolehKosong; return `<div class="baris-edit${luas ? ' luas' : ''}" data-id="${esc(x.id)}">${DAFTAR[k].kolom.map(([n, l, t]) => { const i = typeof t === 'function' ? `<select data-kolom="${n}" aria-label="${esc(l)}">${opsi(t(), x[n])}</select>` : `<input data-kolom="${n}" type="${t === 'number' ? t : 'text'}"${t === 'number' ? ' min="0" step="any" inputmode="decimal" class="sempit"' : ''} value="${esc(x[n])}" placeholder="${luas ? '' : esc(l)}" aria-label="${esc(l)}">`; return luas ? `<label class="f">${l}${i}</label>` : i; }).join('')}<button type="button" class="tbl hapus" data-act="baris-hapus" aria-label="Hapus baris ${esc(x.nama)}">Hapus</button></div>`; };
 const kotakSet = (k, label, ph = '', bawaan = '', tinggi = 110) => `<label class="f">${esc(label)}<textarea data-simpan="${esc(k)}" data-bawaan="${esc(bawaan)}" style="min-height:${tinggi}px" placeholder="${esc(ph)}">${esc(setelan(k, bawaan))}</textarea></label>`;
 const MENU = ['kpi', 'kerja', 'studio', 'bedah', 'laporan', 'papan', 'buku', 'halaman', 'edit'];
 const EDIT = {
   kpi: () => `<p class="redup" style="max-width:68ch">Perubahan aturan ikut menghitung ulang skor bulan-bulan sebelumnya. Nilai bawaan berasal dari sheet KPI divisimu.</p>
-    <section class="panel"><h2>Bobot dan target bulanan</h2><div class="gulung"><table><thead><tr><th>KPI</th><th>Bobot %</th><th>Target / bulan</th></tr></thead><tbody>${daftarKpi().map(k => `<tr><td style="min-width:120px">${esc(k.nama)}</td><td><input type="number" min="0" max="100" data-set="bobot_${k.id}" value="${angkaSet('bobot_' + k.id, k.bobot)}" aria-label="Bobot ${esc(k.nama)}" style="width:84px"></td><td>${k.target ? `<input type="number" min="1" data-set="sasaran_${k.id}" value="${angkaSet('sasaran_' + k.id, k.target)}" aria-label="Target ${esc(k.nama)}" style="width:84px"><div class="redup kecil">${esc(k.satuan)}</div>` : `<span class="redup kecil">${esc(k.tetap)}</span>`}</td></tr>`).join('')}</tbody></table></div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-target">Simpan target</button></div></section>
-    <section class="panel" data-grup><h2>Cara menghitung</h2><p class="redup kecil">Ubah kalau jawaban atasanmu berbeda dari pilihan sekarang.</p><div class="isian grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">${Object.entries(CARA).map(([k, [l, o]]) => `<label class="f">${l}<select data-simpan="${k}" data-bawaan="${o[0][0]}">${opsi(o, cara(k))}</select></label>`).join('')}</div><h3>Besarnya minus</h3><div class="isian grid2">${Object.entries(NAMA_MINUS).map(([k, [l, s]]) => `<label class="f">${l}<input type="number" min="0" max="100" step="any" data-simpan="minus_${k}" data-bawaan="${MINUS_AWAL[k]}" value="${MINUS[k]}"><small>${s}</small></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan cara hitung</button></div></section>
-    ${editorDaftar('level')}${editorDaftar('brief')}`,
+    <section class="panel" data-daftar="kpiBaru"><div><h2>Daftar KPI</h2><p class="redup kecil">Nama, bobot, dan target bisa diganti. Bobot 0 berarti KPI itu tidak dipakai. Total bobot harus 100%.</p></div>
+      ${[...SKEMA.dok.grup.map(g => [g.w, g.nama]), [4, 'KPI tambahan']].map(([w, asli]) => `<div class="grup-edit"><label class="f">Nama kelompok<input data-nama="namagrup_${w}" data-bawaan="${esc(asli)}" maxlength="60" value="${esc(setelan('namagrup_' + w, asli))}"></label>${w === 4 ? '' : daftarKpi().filter(k => k.w === w).map(k => `<div class="baris-edit luas"><label class="f">Nama KPI<input data-nama="namakpi_${k.id}" data-bawaan="${esc(k.asli)}" maxlength="60" value="${esc(k.nama)}"></label><label class="f">Bobot %<input type="number" min="0" max="100" step="any" class="sempit" data-set="bobot_${k.id}" value="${angkaSet('bobot_' + k.id, k.bobot)}"></label>${k.target ? `<label class="f">Target (${esc(k.satuan)})<input type="number" min="1" step="any" class="sempit" data-set="sasaran_${k.id}" value="${angkaSet('sasaran_' + k.id, k.target)}"></label>` : `<p class="redup kecil">Target ${esc(k.tetap)}</p>`}</div>`).join('')}</div>`).join('')}
+      ${isiBaris('kpiBaru')}
+      <p class="kecil" id="total-bobot"></p><div class="baris-aksi"><button class="tbl" data-act="baris-tambah" data-v="kpiBaru">Tambah KPI</button><button class="tbl inti" data-act="simpan-target">Simpan daftar KPI</button></div></section>
+    <section class="panel" data-grup><h2>Cara menghitung</h2><p class="redup kecil">Ubah kalau jawaban atasanmu berbeda dari pilihan sekarang.</p><p class="kecil" id="banding">Skor akhir bulan ini: <b>${nf(hitung(rentang('bulan', 0), 'target').total)}</b> kalau dibagi target, <b>${nf(hitung(rentang('bulan', 0), 'mentah').total)}</b> kalau memakai realisasi langsung.</p><div class="isian grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">${Object.entries(CARA).map(([k, [l, o, s]]) => `<div class="isian" style="gap:8px;align-content:start"><label class="f">${l}<select data-simpan="${k}" data-bawaan="${o[0][0]}" data-cara>${opsi(o, cara(k))}</select></label><label class="f"${cara(k) === 'sendiri' ? '' : ' hidden'}>${s[0]}<input type="number" step="any" min="${s[2]}" max="${s[3]}" data-simpan="isian_${k}" data-bawaan="${s[1]}" value="${angkaSet('isian_' + k, s[1])}"><small>${s[4]}</small></label></div>`).join('')}</div><h3>Besarnya minus</h3><div class="isian grid2">${Object.entries(NAMA_MINUS).map(([k, [l, s]]) => `<label class="f">${l}<input type="number" min="0" max="100" step="any" data-simpan="minus_${k}" data-bawaan="${MINUS_AWAL[k]}" value="${MINUS[k]}"><small>${s}</small></label>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="grup-simpan">Simpan cara hitung</button></div></section>
+    ${editorDaftar('minusBaru')}${editorDaftar('level')}${editorDaftar('brief')}`,
   brand: () => { const ctx = ctxBrand(); return `<section class="panel"><h2>Konteks brand untuk prompt</h2><p class="redup kecil">Teks ini ikut di setiap prompt. Perbarui kalau ada menu, promo, atau arah baru.</p><div class="isian">${BRAND.map(b => `<label class="f">${esc(b)}<textarea data-set="brand_${esc(b)}">${esc(ctx[b])}</textarea></label>`).join('')}${bisnisTambahan().map(b => `<div class="isian" style="gap:4px"><label class="f">${esc(b.nama)} <small>Tambahan, ruang ${b.ruang === 'kerja' ? 'Pekerjaan' : 'Pribadi'}</small><textarea data-set="brand_${esc(b.nama)}">${esc(ctx[b.nama])}</textarea></label><div><button class="tbl hapus" data-act="hapus-bisnis" data-v="${esc(b.nama)}">Hapus ${esc(b.nama)}</button></div></div>`).join('')}</div><div class="baris-aksi"><button class="tbl inti" data-act="simpan-brand">Simpan konteks</button></div></section>
       <section class="panel"><h2>Tambah bisnis</h2><div class="isian grid2"><label class="f">Nama bisnis<input id="b-nama" maxlength="40" placeholder="Contoh: nama brand baru"></label><label class="f">Masuk ruang<select id="b-ruang">${opsi([['kerja', 'Pekerjaan (dihitung KPI)'], ['pribadi', 'Pribadi']], S.ruang)}</select></label></div>
         <label class="f">Konteks untuk Gemini<textarea id="b-ctx" style="min-height:170px" placeholder="Bisnis apa dan di mana:&#10;Produk utama:&#10;Pembeda dari yang lain:&#10;Target pembeli:&#10;Gaya bahasa:&#10;Yang tidak boleh diklaim:"></textarea><small>Tulis fakta yang benar saja, karena ini dipakai Gemini di setiap prompt.</small></label><div class="baris-aksi"><button class="tbl inti" data-act="tambah-bisnis">Tambah bisnis</button></div></section>`; },
@@ -1338,21 +1426,26 @@ const EDIT = {
 };
 HAL.edit = () => `<div class="judul"><div><h1>${esc(namaIkon('edit'))}</h1><p class="redup">Ubah website ini sendiri, tanpa menyentuh kode.</p></div></div>${pilih('edit-tab', [['kpi', 'Aturan KPI'], ['brand', 'Brand'], ['pilihan', 'Pilihan'], ['prompt', 'Prompt & buku'], ['tampilan', 'Tampilan'], ['cadangan', 'Cadangan']], S.edit, 'Bagian yang diedit')}${EDIT[S.edit]()}`;
 
+const bacaBaris = w => [...w.querySelectorAll('.baris-daftar .baris-edit')].map(b => ({ id: b.dataset.id || idBaru(), ...Object.fromEntries([...b.querySelectorAll('[data-kolom]')].map(i => [i.dataset.kolom, i.value.trim()])) }));
+const totalBobot = () => [...document.querySelectorAll('#isi [data-set^=bobot_], #isi [data-daftar=kpiBaru] [data-kolom=bobot]')].reduce((a, e) => a + (Number(e.value) || 0), 0);
+function tampilBobot() { const t = $('#total-bobot'); if (!t) return; const n = totalBobot(); t.innerHTML = `Total bobot: <b>${nf(n)}%</b>${Math.abs(n - 100) > .001 ? ` · ${n > 100 ? 'kurangi' : 'tambah'} ${nf(Math.abs(100 - n))}% lagi` : ''}`; }
 const setAtur = (id, nilai) => { if (nilai === null) { if (cari('atur', id)) catat('atur', 'hapus', { id }); } else if (nilai !== cari('atur', id)?.nilai) catat('atur', 'simpan', { id, nilai }); };
 function sesudahEdit(pesan) { muatSetelan(); lengkapiNilai(); semuaBulan().forEach(perbaruiLaporan); const y = $('#isi').scrollTop; gambar(); $('#isi').scrollTop = y; kabar(pesan); }
 Object.assign(AKSI, {
   'edit-tab'(v) { S.edit = v; gambar(true); },
-  'baris-tambah'(k, el) { const w = el.closest('[data-daftar]').querySelector('.baris-daftar'); w.insertAdjacentHTML('beforeend', barisDaftar(k)); w.lastElementChild.querySelector('input').focus(); },
+  'baris-tambah'(k, el) { const w = el.closest('[data-daftar]').querySelector('.baris-daftar'); w.insertAdjacentHTML('beforeend', barisDaftar(k)); w.lastElementChild.querySelector('input').focus(); tampilBobot(); },
   'baris-hapus'(_, el) {
     const b = el.closest('.baris-edit'), k = b.closest('[data-daftar]').dataset.daftar, n = k === 'level' ? DB.kerjaan.filter(x => x.level === b.dataset.id).length : 0;
     if (n) return kabar(`Level ini dipakai ${n} kerjaan. Ganti nama atau pointnya saja.`);
-    b.remove();
+    b.remove(); tampilBobot();
   },
   'daftar-simpan'(k, el) {
-    const l = [...el.closest('[data-daftar]').querySelectorAll('.baris-edit')].map(b => ({ id: b.dataset.id || idBaru(), ...Object.fromEntries([...b.querySelectorAll('[data-kolom]')].map(i => [i.dataset.kolom, i.value.trim()])) })).filter(x => x.nama || x.poin);
+    const l = bacaBaris(el.closest('[data-daftar]')).filter(x => x.nama || x.poin || x.besar);
+    if (!l.length && DAFTAR[k].bolehKosong) { setAtur('daftar_' + k, null); return sesudahEdit('Tersimpan.'); }
     if (!l.length) return kabar('Sisakan minimal satu baris.');
     if (l.some(x => !x.nama)) return kabar('Ada baris yang namanya masih kosong.');
     if (k === 'level' && l.some(x => x.poin === '' || !(Number(x.poin) >= 0))) return kabar('Isi point semua level dengan angka.');
+    if (k === 'minusBaru' && l.some(x => !(Number(x.besar) > 0))) return kabar('Isi besar minusnya dengan angka lebih dari 0.');
     if (new Set(l.map(x => x.nama.toLowerCase())).size !== l.length) return kabar('Ada nama yang sama.');
     setAtur('daftar_' + k, JSON.stringify(l)); sesudahEdit('Tersimpan.');
   },
@@ -1364,7 +1457,7 @@ Object.assign(AKSI, {
     f.forEach(e => setAtur(e.dataset.simpan, e.value.trim() === e.dataset.bawaan.trim() ? null : e.value.trim())); sesudahEdit('Tersimpan.');
   },
   awal(v) { if (!confirm('Kembalikan bagian ini ke awal?')) return; v.split(',').forEach(k => setAtur(k, null)); sesudahEdit('Kembali ke awal.'); },
-  'awal-semua'() { if (!confirm('Kembalikan semua aturan, pilihan, prompt, nama, dan warna ke awal?')) return; DB.atur.map(r => r.id).filter(id => /^(bobot|sasaran|cara|minus|daftar|instruksi|materi|menu|warna|nama)_/.test(id)).forEach(id => setAtur(id, null)); sesudahEdit('Pengaturan kembali ke awal.'); },
+  'awal-semua'() { if (!confirm('Kembalikan semua aturan, pilihan, prompt, nama, dan warna ke awal?')) return; DB.atur.map(r => r.id).filter(id => /^(bobot|sasaran|cara|isian|namakpi|namagrup|minus|daftar|instruksi|materi|menu|warna|nama)_/.test(id)).forEach(id => setAtur(id, null)); sesudahEdit('Pengaturan kembali ke awal.'); },
   unduh() {
     const u = URL.createObjectURL(new Blob([JSON.stringify({ jenis: 'cadangan-ruang-kerja', dibuat: new Date().toISOString(), data: DB }, null, 1)], { type: 'application/json' }));
     const a = Object.assign(document.createElement('a'), { href: u, download: `cadangan-ruang-kerja-${hariIni()}.json` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); kabar('Cadangan diunduh.');
