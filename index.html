@@ -461,7 +461,17 @@ Berlaku untuk semua kalimat yang akan didengar atau dibaca orang: dialog, VO, ho
 Contoh beda rasanya, jangan salin isinya:
 Kaku: "Di balik setiap gigitan, ada cerita. Kami menghadirkan burger dengan bahan pilihan. Yuk, rasakan sensasinya!"
 Luwes: "Bapak ini tiap Jumat pesennya sama. Sampai aku nggak nanya lagi. Nah, Jumat kemarin dia nggak datang."`;
-const CEK_SISI = `CEK TIAP KALIMAT SEBELUM DITUNJUKKAN
+const JADI_PENONTON = `COBA JADI PENONTONNYA
+Posisikan dirimu sebagai konsumen yang dituju, bukan sebagai tim brand.
+- Target harus berupa orang dalam situasi: sedang apa, apa yang mengganggunya, apa yang ia mau. Umur dan kota saja belum cukup.
+- Tujuan harus satu dan bisa dihitung, misalnya jumlah komentar, chat, atau kupon masuk.
+- Kalimat pertama berangkat dari pengalaman penonton. Perasaan tim atau cerita brand baru masuk sesudahnya, itu pun kalau ada gunanya untuk penonton.
+- Baca drafmu sebagai orang yang baru pertama lihat. Kalau ia bisa berpikir "terus, buat aku apa?", bagian itu ditulis ulang.
+- Kalau menyebut program, promo, atau hadiah, penonton harus tahu: ini apa, dapat apa, cara ikutnya, dan batas waktunya. Data yang belum ada ditulis [ISI: ...], jangan dikarang.
+Di bawah tiap draf, sebelum aku mengetik KUNCI, tulis 3 baris: pikiran penonton -> dijawab di bagian mana. Yang belum terjawab, perbaiki dulu. Saat KUNCI, tiga baris itu tidak ikut ditulis.`;
+const CEK_SISI = `${JADI_PENONTON}
+
+CEK TIAP KALIMAT SEBELUM DITUNJUKKAN
 Tandai diam-diam: kalimat ini soal produk/kita, atau soal hidup orangnya? Kalau soal produk, sambungkan ke satu kejadian di hidupnya atau buang. Jangan menambah manfaat yang belum ada buktinya.`;
 // Khusus naskah yang diucapkan
 const SAMBUNG = film => `DIALOG DAN VO HARUS NYAMBUNG
@@ -523,7 +533,7 @@ function promptIde(d, ctx, formula) {
     film ? SESUAI_FILM : '',
     film && d.drama ? DRAMA(d) : '',
     cerita && kalimatKu(d) ? '5 KALIMAT DARIKU\n' + kalimatKu(d) + '\nLengkapi yang kosong dan perbaiki yang lemah, tapi beri tahu bagian mana yang kamu ubah.' : '',
-    BAHASA, film ? '' : CEK_SISI, film ? FIKSI : JUJUR,
+    BAHASA, film ? (d.drama ? JADI_PENONTON : '') : CEK_SISI, film ? FIKSI : JUJUR,
     pakaiCampaign(d) ? `BRIEF CAMPAIGN\nHasil akhir wajib memuat ${CAMPAIGN.length} bagian ini, supaya aku tidak perlu menulisnya manual:\n${briefCampaign()}\nIsi semuanya dari hasil diskusi kita. Kalau ada data yang belum kuberi, tanyakan sebelum KUNCI. Jangan diisi karangan.` : '',
     `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
   ]);
@@ -564,7 +574,7 @@ function promptNaskah(d, ctx, formula, ide) {
     'PRINSIP\n' + ringkasMateri({ konten: CERITA_KONTEN, film: CERITA_FILM, program: PROGRAM_LENGKAP, design: DESIGN_LENGKAP }[d.jenis]),
     film ? SESUAI_FILM : '',
     film && d.drama ? DRAMA(d) : '',
-    BAHASA, film ? '' : CEK_SISI, cerita ? SAMBUNG(film) : '',
+    BAHASA, film ? (d.drama ? JADI_PENONTON : '') : CEK_SISI, cerita ? SAMBUNG(film) : '',
     film ? FIKSI : JUJUR,
     'HASIL YANG KUMAU\n' + keluaran,
     film && d.drama ? 'TAMBAHAN UNTUK DRAMA BRAND\nSetelah skenario, beri: caption beserta ajakannya untuk tiap episode, ide teaser, dan daftar cek: di adegan mana Key Message terbukti, di mana brand muncul, dan batas brand mana yang harus kucek sebelum tayang.' : '',
