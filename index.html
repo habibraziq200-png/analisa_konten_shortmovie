@@ -1193,14 +1193,37 @@ function teksPrompt(f) {
 
 /* ===== DIALOG ===== */
 function dialog(isi) { const d = $('#dlg'); d.innerHTML = isi; if (!d.open) d.showModal(); d.scrollTop = 0; }
+const idePapan = () => diRuang(DB.ide).filter(i => i.judul).sort((a, b) => b.diubah.localeCompare(a.diubah));
+// Judul dipilih dari Papan ide: sambungkan kerjaannya dan isi yang bisa diisi. Judul dikosongkan: lepas lagi.
+function judulDariPapan(el) {
+  const f = el.closest('form'); if (f.dataset.id) return;
+  const i = idePapan().find(x => x.judul === el.value), lepas = !el.value && f.dataset.dari;
+  if (!lepas && (!i || i.id === f.dataset.ide)) return;
+  const v = Object.fromEntries(new FormData(f)); v.isiPlan = new FormData(f).getAll('isiPlan').join(',');
+  const lain = [...f.querySelectorAll('[data-lain]')].map(e => [e.dataset.lain, e.value]);
+  if (lepas) dlgKerja({ ...v, judul: '', project: '', konsep: '', ideId: '' });
+  else { const d = dataIde(i.id, v.kpi); dlgKerja({ ...v, judul: d.judul, ideId: d.ideId, brand: d.brand || v.brand, format: d.format || v.format, project: (f.dataset.dari ? '' : v.project) || d.project, konsep: (f.dataset.dari ? '' : v.konsep) || d.konsep, level: v.level || d.level }); }
+  const g = $('form[data-form=kerja]'), n = g.querySelector('[name=judul]');
+  lain.forEach(([a, b]) => { const e = g.querySelector(`[data-lain="${a}"]`); if (e) e.value = b; });
+  if (!lepas) g.dataset.dari = 'papan';
+  saatKerja(); n.focus(); n.setSelectionRange(n.value.length, n.value.length);
+}
+function dataIde(v, jenis) {
+  const i = cari('ide', v);
+  if (ruangDari(i) === 'pribadi') return { ideId: v, judul: i.judul, brand: i.brand, status: 'Proses', format: { film: 'Short movie', design: 'Design / poster' }[i.jenis] || FORMAT_PRIBADI[0], catatan: i.ringkasan };
+  // Satu ide berjalan lewat tiga catatan KPI: ide, plan & brief, lalu produksi
+  const sudah = DB.kerjaan.filter(k => k.ideId === v).map(k => k.kpi), kpi = jenis || (idInduk(i) ? 'produksi' : ['ide', 'plan', 'produksi'].find(j => !sudah.includes(j)) || 'produksi');
+  const ft = formatAnak(i), cocok = idInduk(i) && FORMAT.find(x => /carousel/i.test(ft) ? /carousel/i.test(x) : /poster|design|desain|feed/i.test(ft) ? /design|poster/i.test(x) : /reels|story/i.test(ft) ? /reels/i.test(x) : /copy/i.test(x));
+  return { ideId: v, project: DB.kerjaan.find(k => k.ideId === v || (idInduk(i) && k.ideId === idInduk(i)))?.project || indukDari(i)?.judul || '', judul: i.judul, brand: i.brand, status: kpi === 'ide' ? 'Selesai' : 'Proses', kpi, konsep: i.ringkasan || i.hasil.slice(0, 600), format: cocok || { film: 'Short movie', design: 'Design / poster', program: 'Event / program', jualan: 'Copy / naskah' }[i.jenis] || FORMAT[0], level: i.jenis === 'film' ? 'complex' : '', catatan: '' };
+}
 function dlgKerja(k) {
   const baru = !k.id, cek = (n, t, v = 'ya', on = k[n] === 'ya') => `<label class="cek"><input type="checkbox" name="${n}" value="${v}"${on ? ' checked' : ''}>${esc(t)}</label>`;
   const angka = (n, t, ket) => `<label class="f">${t}<input type="number" name="${n}" min="0" step="1" inputmode="numeric" value="${esc(k[n] || 0)}"><small>${ket}</small></label>`;
   const isi = isiPlan(k), pr = k.id ? ruangDari(k) === 'pribadi' : pribadi();
   dialog(`<form data-form="kerja" data-id="${esc(k.id)}" data-ide="${esc(k.ideId)}"><h2>${baru ? 'Catat' : 'Ubah'} ${pr ? 'proyek pribadi' : 'kerjaan'}</h2>
     ${pr ? '<input type="hidden" name="kpi" value="pribadi">' : `<label class="f">Jenis catatan<select name="kpi">${opsi(Object.entries(CATATAN).filter(([i]) => i !== 'pribadi'), k.kpi || 'produksi')}</select></label>`}
-    <label class="f">Judul<input name="judul" required value="${esc(k.judul)}" placeholder="Contoh: Reels proses saus"></label>
-    ${pr ? '' : `<label class="f">Project<input name="project" list="daftar-project" value="${esc(k.project)}" placeholder="Contoh: Eduvape"><small>Tiap project butuh minimal 1 ide. Kalau kosong, dihitung per brand.</small></label><datalist id="daftar-project">${[...new Set(diRuang(DB.kerjaan).map(x => x.project).filter(Boolean))].map(x => `<option value="${esc(x)}">`).join('')}</datalist>`}
+    <label class="f">Judul<input name="judul" required value="${esc(k.judul)}" placeholder="Contoh: Reels proses saus" autocomplete="off"${baru ? ' list="daftar-judul"' : ''}>${baru && idePapan().length ? '<small>Ketik atau pilih dari Papan ide. Kalau dipilih, isian lain ikut terisi.</small>' : ''}</label>${baru ? `<datalist id="daftar-judul">${idePapan().map(i => `<option value="${esc(i.judul)}">${esc([i.brand, i.status].filter(Boolean).join(' · '))}</option>`).join('')}</datalist>` : ''}
+    ${pr ? '' : `<label class="f">Project<input name="project" autocomplete="off" list="daftar-project" value="${esc(k.project)}" placeholder="Contoh: Eduvape"><small>Tiap project butuh minimal 1 ide. Kalau kosong, dihitung per brand.</small></label><datalist id="daftar-project">${[...new Set(diRuang(DB.kerjaan).map(x => x.project).filter(Boolean))].map(x => `<option value="${esc(x)}">`).join('')}</datalist>`}
     <label class="f" data-saat="produksi">Level produksi<select name="level" required>${opsi(Object.entries(LEVEL).map(([i, [t, p]]) => [i, `${t} = ${p} point`]), k.level, 'Pilih level')}</select></label>
     <label class="f" data-saat="ide">Konsep dasar<textarea name="konsep" placeholder="Inti idenya dalam beberapa kalimat">${esc(k.konsep)}</textarea></label>
     <div data-saat="ide">${cek('standar', 'Memenuhi standar konsep brand')}</div>
@@ -1291,13 +1314,7 @@ const AKSI = {
   'salin-otak'() { salin(promptOtak(Object.fromEntries(Object.entries(ctxBrand()).filter(([b]) => daftarBrand().includes(b))), DB.formula)); },
   tutup, cetak() { window.print(); },
   'buka-kerja'(v) { dlgKerja(cari('kerjaan', v) || {}); }, 'buka-ide'(v) { dlgIde(cari('ide', v)); }, 'buka-formula'(v) { dlgFormula(cari('formula', v)); },
-  'ide-kerja'(v) {
-    if (ruangDari(cari('ide', v)) === 'pribadi') { const i = cari('ide', v); return dlgKerja({ ideId: v, judul: i.judul, brand: i.brand, status: 'Proses', format: { film: 'Short movie', design: 'Design / poster' }[i.jenis] || FORMAT_PRIBADI[0], catatan: i.ringkasan }); }
-    // Satu ide berjalan lewat tiga catatan KPI: ide, plan & brief, lalu produksi
-    const i = cari('ide', v), sudah = DB.kerjaan.filter(k => k.ideId === v).map(k => k.kpi), kpi = idInduk(i) ? 'produksi' : ['ide', 'plan', 'produksi'].find(j => !sudah.includes(j)) || 'produksi';
-    const ft = formatAnak(i), cocok = idInduk(i) && FORMAT.find(x => /carousel/i.test(ft) ? /carousel/i.test(x) : /poster|design|desain|feed/i.test(ft) ? /design|poster/i.test(x) : /reels|story/i.test(ft) ? /reels/i.test(x) : /copy/i.test(x));
-    dlgKerja({ ideId: v, project: DB.kerjaan.find(k => k.ideId === v || (idInduk(i) && k.ideId === idInduk(i)))?.project || indukDari(i)?.judul || '', judul: i.judul, brand: i.brand, status: kpi === 'ide' ? 'Selesai' : 'Proses', kpi, konsep: i.ringkasan || i.hasil.slice(0, 600), format: cocok || { film: 'Short movie', design: 'Design / poster', program: 'Event / program', jualan: 'Copy / naskah' }[i.jenis] || FORMAT[0], level: i.jenis === 'film' ? 'complex' : '', catatan: '' });
-  },
+  'ide-kerja'(v) { dlgKerja(dataIde(v)); },
   'ke-pecah'(v) { pasangPecah(v); tutup(); S.tab = 'studio'; S.studio = 'pecah'; gambar(true); },
   'baca-pecah'() {
     const t = $('#hasil-pecah').value; if (!t.trim()) { $('#hasil-pecah').focus(); return kabar('Tempel dulu hasil dari Gemini.'); }
@@ -1394,6 +1411,7 @@ document.addEventListener('input', e => {
   if ('cara' in el.dataset) { const t = el.closest('.isian').querySelector('label:has([data-simpan^=isian_])'); t.hidden = el.value !== 'sendiri'; if (!t.hidden) t.querySelector('input').focus(); }
   if ('cari' in el.dataset) { S.cari = el.value; const p = el.selectionStart; gambar(); const n = $('[data-cari]'); n.focus(); n.setSelectionRange(p, p); }
 });
+document.addEventListener('input', e => { if (e.target.matches('form[data-form=kerja] [name=judul]')) judulDariPapan(e.target); });
 document.addEventListener('change', e => {
   if (e.target.closest('form[data-form=kerja]')) saatKerja();
   if (e.target.dataset.actUbah === 'bulan') { S.bulanLap = e.target.value; gambar(); }
