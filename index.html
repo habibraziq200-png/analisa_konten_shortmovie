@@ -318,6 +318,10 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 .tong{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--redup);cursor:pointer}.tong svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tong:hover,.tong:focus-visible{background:var(--naik);color:#c62828}
 .tanya{padding:24px;gap:14px}.tanya h2{overflow-wrap:anywhere}.tanya .baris-aksi{display:grid;gap:8px}.tanya .tbl{width:100%;justify-content:center;text-align:center}.tanya .hapus{border:1px solid currentColor}
+
+.baris-kerja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.baris-kerja .kurang{grid-column:1/-1;margin:0 2px 6px;font-size:13px;color:var(--redup)}
+@media(max-width:520px){.baris-kerja>.tbl{padding-inline:12px}}
 :root{--foto:url(latar.jpg)}</style>
 </head>
 <body>
@@ -1027,6 +1031,21 @@ const track = h => `<div class="track" role="img" aria-label="Skor tiap indikato
 const terpakai = h => h.kpi.filter(k => k.bobot > 0);
 const rincian = h => kelompok(terpakai(h), k => k.w).map(([, l]) => `<div class="grup"><h3>${esc(l[0].grup)}</h3><span class="redup angka">${nf(tambah(l, k => k.skor * k.bobot / h.tb))} / ${nf(tambah(l, k => k.bobot))}</span></div>${l.map(k => `<div class="kpi" style="--w:var(--k${k.w})"><h3>${esc(k.nama)} <span class="redup kecil">${nf(k.bobot)}%</span></h3><strong class="angka">${nf(k.skor)}</strong><p>${esc(k.ket)}</p></div>`).join('')}`).join('');
 const barisIde = i => `<button class="butir" data-act="buka-ide" data-v="${esc(i.id)}"><h3>${esc(i.judul)}</h3><span class="st">${esc(JENIS[i.jenis]?.nama)}</span><p>${esc([i.brand, i.ringkasan].filter(Boolean).join(' · '))}</p></button>`;
+// Yang masih kosong sehingga kerjaan selesai belum terhitung penuh di KPI
+const ideLengkap = k => k.kpi === 'ide' && k.standar === 'ya' && !!k.konsep;
+function kurangKpi(k) {
+  if (ruangDari(k) === 'pribadi') return '';
+  if (k.kpi === 'produksi') return LEVEL[k.level] ? '' : 'level produksi';
+  if (k.kpi === 'plan') { const n = PLAN10.length - isiPlan(k).length; return [n > 0 ? `${n} data plan` : '', cara('cara_plan') === 'setuju' && k.disetujui !== 'ya' ? 'persetujuan' : ''].filter(Boolean).join(' dan '); }
+  if (k.kpi !== 'ide' || DB.kerjaan.some(x => x.status === 'Selesai' && ideLengkap(x) && ruangDari(x) === 'kerja' && projectDari(x) === projectDari(k) && tglSelesai(x).slice(0, 7) === tglSelesai(k).slice(0, 7))) return '';
+  return [k.konsep ? '' : 'konsep dasar', k.standar === 'ya' ? '' : 'centang standar brand'].filter(Boolean).join(' dan ');
+}
+const barisSelesai = k => { const beres = k.status === 'Selesai', x = beres ? kurangKpi(k) : ''; return `<div class="baris-kerja">${barisKerja(k)}<button type="button" class="tbl" data-act="${beres ? 'buka-lagi' : 'selesaikan'}" data-v="${esc(k.id)}" aria-label="${beres ? 'Buka lagi' : 'Tandai selesai'}: ${esc(k.judul)}">${beres ? 'Buka lagi' : 'Selesai'}</button>${x ? `<p class="kurang">Lengkapi supaya terhitung: ${esc(x)}</p>` : ''}</div>`; };
+function simpanKerja(baru, lama) {
+  catat('kerjaan', 'simpan', { ...baru, ...kolomNilai(baru) });
+  new Set([...bulanKerja(lama || null), ...bulanKerja(baru)]).forEach(perbaruiLaporan);
+  const i = cari('ide', baru.ideId); if (i && ['produksi', 'pribadi'].includes(baru.kpi) && ['Ide', 'Naskah'].includes(i.status)) catat('ide', 'simpan', { ...i, status: 'Produksi' });
+}
 const barisKerja = k => `<button class="butir" data-act="buka-kerja" data-v="${esc(k.id)}"><h3>${esc(k.judul)}</h3><span class="st ${telat(k) ? 'telat' : k.status === 'Selesai' ? 'ok' : k.status === 'Proses' ? 'jalan' : ''}">${telat(k) ? 'Lewat deadline' : esc(k.status)}</span><p>${[CATATAN[k.kpi], k.kpi === 'produksi' && LEVEL[k.level] ? LEVEL[k.level][1] + ' point' : k.kpi === 'pribadi' ? k.format : '', k.project, k.brand, k.status === 'Selesai' ? 'selesai ' + tgl(tglSelesai(k)) : k.deadline ? 'deadline ' + tgl(k.deadline) : ''].filter(Boolean).map(esc).join(' · ')}</p></button>`;
 const kotakPrompt = (id, teks, petunjuk) => `<div class="langkah"><h2>Bawa ke Gemini</h2><p class="redup kecil">${petunjuk}</p><textarea class="prompt" id="${id}" readonly aria-label="Prompt untuk Gemini">${esc(teks)}</textarea><div class="baris-aksi"><button class="tbl inti" data-act="salin" data-v="${id}">Salin prompt</button><a class="tbl" href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini</a></div></div>`;
 
@@ -1060,7 +1079,7 @@ const HAL = {
     return `<div class="judul"><h1>${pribadi() ? 'Proyek pribadi' : 'Kerjaan'}</h1><button class="tbl inti" data-act="buka-kerja" data-v="">Catat kerjaan</button></div>
       <div class="baris-aksi">${pilih('kerja', [['aktif', 'Berjalan'], ['selesai', 'Selesai'], ['semua', 'Semua']], S.kerja, 'Saring status')}</div>
       <input type="search" data-cari placeholder="Cari judul, brand, atau catatan" value="${esc(S.cari)}" aria-label="Cari kerjaan">
-      <section class="panel">${list.length ? `<div class="daftar">${list.map(barisKerja).join('')}</div>` : `<p class="kosong">${q ? 'Tidak ada yang cocok dengan pencarian itu.' : S.kerja === 'aktif' ? 'Tidak ada kerjaan berjalan. Catat yang sedang kamu kerjakan, atau ambil dari Studio Ide.' : 'Belum ada kerjaan di sini.'}</p>`}</section>`;
+      <section class="panel">${list.length ? `<div class="daftar">${list.map(barisSelesai).join('')}</div>` : `<p class="kosong">${q ? 'Tidak ada yang cocok dengan pencarian itu.' : S.kerja === 'aktif' ? 'Tidak ada kerjaan berjalan. Catat yang sedang kamu kerjakan, atau ambil dari Studio Ide.' : 'Belum ada kerjaan di sini.'}</p>`}</section>`;
   },
 
   studio() {
@@ -1314,6 +1333,14 @@ const AKSI = {
   'salin-otak'() { salin(promptOtak(Object.fromEntries(Object.entries(ctxBrand()).filter(([b]) => daftarBrand().includes(b))), DB.formula)); },
   tutup, cetak() { window.print(); },
   'buka-kerja'(v) { dlgKerja(cari('kerjaan', v) || {}); }, 'buka-ide'(v) { dlgIde(cari('ide', v)); }, 'buka-formula'(v) { dlgFormula(cari('formula', v)); },
+  selesaikan(v) {
+    const lama = { ...cari('kerjaan', v) };
+    if (lama.tanggal > hariIni()) { dlgKerja({ ...lama, status: 'Selesai' }); return kabar('Tanggal mulainya masih nanti. Betulkan dulu tanggalnya.'); }
+    (S.statusLama ||= {})[v] = lama.status;
+    simpanKerja({ ...lama, status: 'Selesai', selesai: hariIni() }, lama); gambar();
+    const x = kurangKpi(cari('kerjaan', v)); kabar(x ? `Selesai. Lengkapi ${x} supaya terhitung di KPI.` : 'Selesai hari ini. Lihat di tab Selesai.');
+  },
+  'buka-lagi'(v) { const lama = { ...cari('kerjaan', v) }; simpanKerja({ ...lama, status: S.statusLama?.[v] || 'Proses', selesai: '' }, lama); gambar(); kabar('Dikembalikan ke Berjalan.'); },
   'ide-kerja'(v) { dlgKerja(dataIde(v)); },
   'ke-pecah'(v) { pasangPecah(v); tutup(); S.tab = 'studio'; S.studio = 'pecah'; gambar(true); },
   'baca-pecah'() {
@@ -1430,15 +1457,12 @@ document.addEventListener('submit', e => {
     const milik = { produksi: ['level', 'revisiMayor', 'revisiMinor', 'salahInfo'], ide: ['konsep', 'standar'], plan: ['isiPlan', 'disetujui'] };
     for (const j in milik) milik[j].forEach(c => v[c] = v.kpi === j ? v[c] || '' : '');
     if (!['produksi', 'pribadi'].includes(v.kpi)) v.format = '';
-    Object.assign(v, kolomNilai(v));
     const baru = { ...v, ruang: lama ? ruangDari(lama) : S.ruang, id: id || idBaru(), ideId: f.dataset.ide || '' };
-    catat('kerjaan', 'simpan', baru);
     if (f.querySelector('[data-lain]')) {
       const x = isiLain(baru.id); f.querySelectorAll('[data-lain]').forEach(e => { const n = e.closest('[data-kpi-minus]').hidden ? 0 : jml(e.value); if (n) x[e.dataset.lain] = n; else delete x[e.dataset.lain]; });
       setAtur('lain_' + baru.id, Object.keys(x).length ? JSON.stringify(x) : null);
     }
-    new Set([...bulanKerja(lama || null), ...bulanKerja(baru)]).forEach(perbaruiLaporan);
-    const i = cari('ide', baru.ideId); if (i && ['produksi', 'pribadi'].includes(baru.kpi) && ['Ide', 'Naskah'].includes(i.status)) catat('ide', 'simpan', { ...i, status: 'Produksi' });
+    simpanKerja(baru, lama);
     kabar('Kerjaan tersimpan.');
   } else {
     if (Object.values(v).some(x => x.length > 45000)) return kabar('Teksnya terlalu panjang. Maksimal 45.000 karakter.');
