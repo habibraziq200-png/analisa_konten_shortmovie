@@ -442,7 +442,28 @@ const ringkasMateri = nama => MATERI.filter(m => nama.includes(m[0])).map(m => `
 
 const JUJUR = 'KEJUJURAN\nJangan mengarang kejadian, angka, testimoni, atau pengalaman. Kalau butuh fakta yang belum kuberi, tulis [ISI: ...] atau tanyakan. Kalau ideku lemah, bilang terus terang beserta alasannya.';
 const FIKSI = 'FIKSI YANG JUJUR\nCeritanya boleh rekaan, tapi emosinya harus terasa benar. Hindari kebetulan yang menyelamatkan tokoh, twist tanpa jejak, dan pesan moral yang diucapkan. Kalau premisku lemah, bilang terus terang beserta alasannya.';
-const BAHASA = 'BAHASA\nIndonesia lisan yang wajar, seperti orang sungguhan bicara. Hindari kalimat motivasi umum, pembuka "di era digital ini", dan tiga frasa sejajar yang terdengar seperti tulisan AI.';
+// Dipakai di SEMUA prompt
+const BAHASA = `BAHASA MANUSIA
+Berlaku untuk semua kalimat yang akan didengar atau dibaca orang: dialog, VO, hook, caption, headline, dan teks layar.
+- Tulis seperti orang ngobrol dengan satu temannya. Kata lisan boleh: nggak, udah, cuma, kok, sih. Secukupnya, jangan di tiap kalimat.
+- Pilih satu sapaan (aku/kamu, gue/lo, atau saya/Anda) dan pakai terus sampai habis. Kalau belum kusebut, tanyakan.
+- Panjang kalimat dibuat tidak rata. Ada yang pendek. Ada yang agak panjang karena orangnya memang sedang menjelaskan sesuatu.
+- Sebut benda, orang, jam, dan tempat yang jelas. Buang kata sifat besar yang tidak bisa dilihat.
+- Jangan pakai pola yang langsung ketahuan tulisan AI: "bukan sekadar X, tapi Y", "lebih dari sekadar", "di era digital ini", "siapa sangka", "tahukah kamu", "di balik setiap ... ada cerita", "menghadirkan", "rasakan sensasinya", "momen tak terlupakan", "yuk, saatnya", tiga frasa sejajar, tanya-jawab sendiri, tanda pisah panjang, dan kalimat bijak di penutup.
+- Logat atau bahasa daerah hanya kalau kuminta. Kalau tidak yakin katanya benar, tandai [CEK LOGAT], jangan dikarang.
+Contoh beda rasanya, jangan salin isinya:
+Kaku: "Di balik setiap gigitan, ada cerita. Kami menghadirkan burger dengan bahan pilihan. Yuk, rasakan sensasinya!"
+Luwes: "Bapak ini tiap Jumat pesennya sama. Sampai aku nggak nanya lagi. Nah, Jumat kemarin dia nggak datang."`;
+// Khusus naskah yang diucapkan
+const SAMBUNG = film => `DIALOG DAN VO HARUS NYAMBUNG
+- Tiap kalimat lahir dari kalimat sebelumnya. Di antara dua kalimat harus bisa diselipkan "makanya", "tapi", atau "terus akibatnya". Kalau cuma cocok "dan juga", berarti belum nyambung.
+- Tes tukar: kalau dua kalimat ditukar tempat dan artinya sama saja, tulis ulang.
+- Yang disebut di awal harus kembali. Pertanyaan dari hook dijawab, benda atau orang yang muncul di awal dipakai lagi di akhir.
+- Dialog adalah orang yang saling menanggapi, bukan bergantian pidato. Boleh memotong, salah paham, menghindar, atau menjawab dengan tindakan.
+- Tokoh tidak menjelaskan hal yang sudah sama-sama mereka tahu. Tiap tokoh punya cara bicara sendiri.
+- VO menambah yang tidak terlihat di gambar, bukan membacakan gambarnya. Pindah gambar tidak memutus kalimatnya.
+- ${film ? 'Tulis adegan demi adegan. Setelah selesai, baca semua dialognya saja dari awal sampai akhir.' : 'Tulis dulu seluruh ucapan sebagai SATU obrolan utuh tanpa tabel. Setelah enak dibaca, baru pecah ke tabel tanpa mengubah kata-katanya.'}
+- Sebelum menunjukkannya kepadaku, baca keras-keras dari awal. Perbaiki yang bikin lidah keserimpet, yang meloncat, dan yang tidak mungkin diucapkan orang sungguhan.`;
 const baris = (label, v) => (v && String(v).trim() ? `- ${label}: ${String(v).trim()}` : '');
 const susun = bagian => bagian.filter(b => b && b.trim()).join('\n\n');
 const blokBrand = (brand, ctx) => `BRAND: ${brand}\n${ctx[brand] || '[Konteksnya belum ada. Tanyakan singkat: ini tentang apa, untuk siapa, dan apa batasannya.]'}`;
@@ -490,9 +511,9 @@ function promptIde(d, ctx, formula) {
     film ? SESUAI_FILM : '',
     film && d.drama ? DRAMA(d) : '',
     cerita && kalimatKu(d) ? '5 KALIMAT DARIKU\n' + kalimatKu(d) + '\nLengkapi yang kosong dan perbaiki yang lemah, tapi beri tahu bagian mana yang kamu ubah.' : '',
-    film ? FIKSI : JUJUR,
+    BAHASA, film ? FIKSI : JUJUR,
     pakaiCampaign(d) ? `BRIEF CAMPAIGN\nHasil akhir wajib memuat ${CAMPAIGN.length} bagian ini, supaya aku tidak perlu menulisnya manual:\n${briefCampaign()}\nIsi semuanya dari hasil diskusi kita. Kalau ada data yang belum kuberi, tanyakan sebelum KUNCI. Jangan diisi karangan.` : '',
-    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}`,
+    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
   ]);
 }
 
@@ -513,7 +534,7 @@ function promptNaskah(d, ctx, formula, ide) {
   const rincian = [['durasi', 'Durasi / panjang'], ['bentuk', 'Bentuk'], ['gaya', 'Gaya bahasa'], ['emosi', 'Emosi yang ditinggalkan'], ['detail', 'Detail nyata yang wajib masuk'], ['cta', 'Ajakan'], ['waktu', 'Tanggal dan tenggat'], ['tim', 'Tim dan pembagian tugas'], ['budget', 'Budget'], ['sukses', 'Ukuran sukses'], ['ukuran', 'Ukuran / format'], ['headline', 'Teks yang tampil'], ['alat', 'Dikerjakan dengan'], ['catatan2', 'Catatan']]
     .filter(r => FIELD2[d.jenis].some(f => f[0] === r[0])).map(r => baris(r[1], d[r[0]])).filter(Boolean).join('\n');
   const keluaran = {
-    konten: 'Buat 3 pilihan hook dulu, lalu naskah lengkap dengan hook terbaik dalam tabel: Detik | Visual | Dialog/VO | Cara membawakan. Sesudahnya beri teks layar, caption, dan daftar shot. Panjang ucapan harus muat di durasi (sekitar 2-2,5 kata per detik). ' + brief10(),
+    konten: 'Urutan kerja:\n1. Beri 3 pilihan hook.\n2. Tulis seluruh ucapannya sebagai satu obrolan utuh dengan hook terbaik, tanpa tabel.\n3. Pecah ucapan itu, kata-katanya sama persis, ke tabel: Detik | Visual | Dialog/VO | Cara membawakan. \n4. Beri teks layar, caption, dan daftar shot. Panjang ucapan harus muat di durasi (sekitar 2-2,5 kata per detik). ' + brief10(),
     film: 'Urutan kerja:\n1. Beat sheet lima babak dengan perkiraan menit. Berhenti dan minta persetujuanku.\n2. Setelah kusetujui, tulis skenario format standar: INT./EXT. LOKASI - WAKTU, aksi, NAMA TOKOH, dialog.\n3. Catatan sutradara singkat: gambar kunci, suara, ritme potong, dan arah warna tiap babak.\n\nDIALOG\n- Tokoh jarang mengatakan persis yang ia rasakan. Biarkan maksudnya ada di bawah kalimat.\n- Tiap tokoh punya cara bicara yang bisa dibedakan tanpa membaca namanya.\n- Potong dialog yang sudah dijelaskan oleh gambar.\n- VO hanya kalau menambah hal yang tidak terlihat di layar.\n- Satu halaman kira-kira satu menit; sesuaikan dengan durasi.',
     program: 'Hasilkan: ringkasan satu paragraf, alur peserta langkah demi langkah, timeline (tabel: Tanggal | Tugas | Penanggung jawab | Hasil), kebutuhan dan budget, rencana konten sebelum-saat-sesudah, risiko beserta cadangannya, dan cara mengukur hasil. Hitung ulang total budget sebelum menulisnya.',
     design: 'Hasilkan: konsep satu kalimat, urutan pandang (pertama, kedua, ketiga), komposisi, palet dengan kode warna, tipografi, headline dan teks pendukung, daftar aset, serta satu prompt gambar yang natural (cahaya masuk akal, tekstur nyata, tidak terlalu mulus). Teks dan logo dipasang manual, jangan dibuat di dalam gambar.',
@@ -522,6 +543,7 @@ function promptNaskah(d, ctx, formula, ide) {
     awal + ` Pakai prinsip ${film ? BUKU.cerita : BUKU.dua}.`,
     blokBrand(d.brand, ctx),
     'KONSEP TERPILIH\n' + (ide ? `${ide.judul}\n` : '') + (konsep || '[Belum diisi. Tanyakan konsepnya kepadaku sebelum menulis.]'),
+    'SAMBUNGAN DARI TAHAP SEBELUMNYA\nIni lanjutan konsep di atas, bukan ide baru. Pertahankan tokoh, hook, pesan, dan penutupnya. Kalau menurutmu ada yang harus diubah, bilang dulu alasannya.' + (d.rangkaian ? '\n\n' + d.rangkaian : ''),
     blokFormula(formula),
     cerita ? (film ? 'KERANGKA LIMA BABAK\n' : 'KERANGKA HEIA + 5 KALIMAT\n') + (kerangka.map(k => baris(k[1], d[k[0]])).filter(Boolean).join('\n') || '- Susun dari konsep di atas, lalu tunjukkan kepadaku.') + (film ? '' : '\nUrutan di atas adalah urutan cerita. Di video, buka dengan "Suatu hari" sebagai hook, lalu mundur sebentar ke "Dulu ada" dan "Setiap hari" sebagai empati.') : '',
     cerita ? 'CARA MEMBUKA\n- ' + (d.pintu || PINTU[0]) + (film ? '\n- Buka dengan gambar yang memancing pertanyaan, masuk dari tengah kejadian. Bukan narasi perkenalan.' : '\n- Masuk dari tengah kejadian. Hook adalah janji, isinya wajib sampai ke sana.') : '',
@@ -530,7 +552,7 @@ function promptNaskah(d, ctx, formula, ide) {
     'PRINSIP\n' + ringkasMateri({ konten: CERITA_KONTEN, film: CERITA_FILM, program: ['Empati & Mirror', 'Sisi pembeli', 'Ajakan'], design: ['Hook & Stopper', 'Isi yang terasa', 'Bahasa gampang'] }[d.jenis]),
     film ? SESUAI_FILM : '',
     film && d.drama ? DRAMA(d) : '',
-    cerita ? BAHASA : '',
+    BAHASA, cerita ? SAMBUNG(film) : '',
     film ? FIKSI : JUJUR,
     'HASIL YANG KUMAU\n' + keluaran,
     film && d.drama ? 'TAMBAHAN UNTUK DRAMA BRAND\nSetelah skenario, beri: caption beserta ajakannya untuk tiap episode, ide teaser, dan daftar cek: di adegan mana Key Message terbukti, di mana brand muncul, dan batas brand mana yang harus kucek sebelum tayang.' : '',
@@ -564,7 +586,7 @@ function promptCopy(d, ctx, formula, ide) {
     pembeli ? 'PEMBELI DAN TAWARAN\n' + pembeli : '', suara,
     tugas === 'tulis' ? blokFormula(formula) : '',
     tugas === 'simulasi' ? '' : 'PRINSIP\n' + ringkasMateri(tugas === 'latihan' ? ['9 Block', 'Tangga pembeli'] : tugas === 'diagnosa' ? ['9 Block', 'Baca angka', 'Tangga pembeli', 'Radar jualan', 'Jujur'] : ['9 Block', 'Bikin penasaran', 'Bikin percaya', 'Tangga bukti', 'Bikin beli', 'Beli sekarang, tanpa bohong', 'Radar jualan', 'Iklan vs organik', 'Aturan susun', 'Tangga pembeli', 'Isi yang terasa', 'Bahasa gampang', 'Jujur']),
-    langkah, tugas === 'simulasi' ? '' : BAHASA, tugas === 'simulasi' ? '' : JUJUR,
+    langkah, BAHASA, tugas === 'tulis' && /script|video/i.test(d.bentuk || '') ? SAMBUNG(false) : '', tugas === 'simulasi' ? '' : JUJUR,
     'Saat aku mengetik KUNCI, tulis hasil final saja tanpa pembuka, diawali baris "JUDUL: ...".',
   ]);
 }
@@ -595,6 +617,7 @@ function promptBedah(d) {
     'AMATI\n' + j[2] + '\n- Emosi utama dan alasan orang menonton ulang, menyimpan, atau membagikan',
     'TIRU\nRingkas jadi pola kosong yang bisa dipakai untuk topik lain, langkah demi langkah. Pisahkan yang boleh ditiru (struktur, ritme, teknik) dari yang tidak boleh disalin (kalimat, tokoh, visual khas, musik).',
     'MODIFIKASI\n' + (d.brand ? `Beri 3 arah modifikasi untuk ${d.brand}. ` : 'Beri 3 arah modifikasi. ') + 'Tiap arah mengubah minimal dua hal: topik, sudut pandang, format, tokoh, atau emosi.',
+    BAHASA,
     'Boleh kita diskusikan dulu. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nNAMA POLA: ...\nKATEGORI: (satu atau dua kata)\nHASIL:\n(AMATI, TIRU, dan MODIFIKASI yang sudah final)',
   ]);
 }
@@ -621,6 +644,7 @@ function promptPecah(d, ctx, ide) {
 - Kalau idenya terlalu tipis untuk ${n} konten, bilang terus terang dan sebut jumlah yang masih layak. Jangan diisi pengulangan.`,
     'PRINSIP\n' + ringkasMateri(['1 cerita, banyak wajah', '5 Kalimat', 'HEIA', 'Hook & Stopper', 'Empati & Mirror', 'Isi yang terasa', 'Ajakan']),
     BAHASA, JUJUR,
+    'SUPAYA RANGKAIANNYA NYAMBUNG\n- Pakai tokoh, sapaan, dan istilah yang sama di semua konten.\n- Sebut benang merahnya dalam satu kalimat, lalu tunjukkan bagaimana tiap konten menyambungnya.\n- Kelima kalimat di tiap Reels harus sebab-akibat, bukan lima fakta yang dijejer.',
     `CARA KERJA
 1. Tanyakan maksimal 2 hal yang paling menentukan. Tunggu jawabanku.
 2. Tunjukkan rencana singkat: nomor, format, angle, hook, dan pesannya. Tunggu koreksiku.
@@ -659,7 +683,7 @@ function promptOtak(ctx, formula) {
     'UNTUK SHORT MOVIE\nPakai lima babak, tanpa CTA. Fiksi boleh, emosi harus jujur. Utamakan gambar dan tindakan daripada penjelasan.',
     brief10().replace('Tutup dengan', 'Untuk setiap konten brand yang sudah final, tutup dengan'),
     `UNTUK PROGRAM ATAU CAMPAIGN\nHasil final wajib memuat ${CAMPAIGN.length} bagian ini:\n${briefCampaign()}`,
-    BAHASA, JUJUR,
+    BAHASA, SAMBUNG(false), JUJUR,
     'CARA KERJA\nTanya maksimal 3 hal dulu, beri 3 pilihan yang benar-benar berbeda, tunjukkan favoritmu beserta kelemahannya. Saat aku mengetik KUNCI, tulis hasil final dengan format JUDUL, RINGKASAN, HASIL.',
   ]);
 }
@@ -1116,8 +1140,10 @@ function studioBuku() {
 }
 // Di ruang Pekerjaan film dianggap drama brand, di Pribadi dianggap karya sendiri
 const dramaAktif = d => d.drama ?? !pribadi();
+// Konten hasil pecahan membawa daftar saudaranya, supaya naskahnya nyambung dan hook-nya tidak kembar
+const rangkaian = i => { const p = i && indukDari(i); return p ? `Konten ini bagian dari rangkaian "${p.judul}"${p.ringkasan ? ': ' + p.ringkasan : ''}.\nKonten lain di rangkaian ini:\n${anakDari(p.id).filter(x => x.id !== i.id).map(x => `- ${x.judul}${x.ringkasan ? ': ' + x.ringkasan : ''}`).join('\n') || '- Belum ada'}\nJaga tokoh, sapaan, dan nadanya sama. Jangan mengulang hook atau pesan mereka.` : ''; };
 function teksPrompt(f) {
-  const d = { ...draf[f], drama: dramaAktif(draf[f]) };
+  const d = { ...draf[f], drama: dramaAktif(draf[f]), rangkaian: f === 'naskah' ? rangkaian(cari('ide', draf[f].ideId)) : '' };
   if (f === 'pecah') return promptPecah(d, ctxBrand(), cari('ide', d.ideId)) + tambahanPrompt('konten');
   if (f === 'ide') return promptIde(d, ctxBrand(), ambilPola(d)) + tambahanPrompt(d.jenis);
   if (f === 'naskah') return promptNaskah(d, ctxBrand(), ambilPola(d), cari('ide', d.ideId)) + tambahanPrompt(d.jenis);
