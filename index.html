@@ -358,8 +358,8 @@ const JENIS = {
   konten: { nama: 'Konten medsos', tahap2: 'Naskah & VO', ide: [
     ['topik', 'Topik atau kejadian', 'Contoh: pelanggan yang selalu pesan menu sama tiap Jumat', 'area'],
     ['tujuan', 'Tujuan', '', ['Dikenal orang baru', 'Membangun kepercayaan', 'Interaksi dan komentar', 'Datang ke toko atau beli']],
-    ['platform', 'Platform dan format', 'Contoh: Reels 30 detik, carousel 6 slide'],
-    ['audiens', 'Siapa yang mau disentuh', 'Contoh: mahasiswa akhir bulan'],
+    ['platform', 'Platform dan format', 'Contoh: Instagram, atau TikTok dan Facebook. Kosong = dua-duanya'],
+    ['audiens', 'Siapa yang mau disentuh', 'Contoh: member dan non-member, 21-30 tahun, mix, Pontianak'],
     ['nyata', 'Bahan nyata yang kamu punya', 'Kejadian, angka, kutipan, atau detail kecil yang benar-benar terjadi', 'area']] },
   film: { nama: 'Short movie', tahap2: 'Naskah film', ide: [
     ['topik', 'Premis atau gambar yang muncul di kepala', 'Contoh: penjaga bioskop tua memutar film untuk satu penonton', 'area'],
@@ -371,7 +371,7 @@ const JENIS = {
   program: { nama: 'Program', tahap2: 'Rencana eksekusi', ide: [
     ['topik', 'Masalah atau peluang', 'Contoh: sepi di jam 14.00-17.00 hari kerja', 'area'],
     ['tujuan', 'Hasil yang mau dicapai', 'Contoh: tambah transaksi di jam sepi'],
-    ['audiens', 'Target peserta', 'Contoh: mahasiswa sekitar kampus'],
+    ['audiens', 'Target peserta', 'Contoh: member dan non-member, 21-30 tahun, mix, Pontianak'],
     ['periode', 'Periode', 'Contoh: 2 minggu di Februari'],
     ['sumber', 'Budget, tim, dan batasan', 'Contoh: Rp1 juta, 3 orang, tanpa diskon besar', 'area']] },
   design: { nama: 'Design', tahap2: 'Brief visual', ide: [
@@ -386,7 +386,7 @@ const JENIS = {
     ['tangga', 'Posisi pembeli', '', TANGGA_IDE],
     ['suara', 'Omongan asli pembeli', 'Tempel 5-15 komentar, DM, chat WA, atau review apa adanya', 'area'],
     ['nyata', 'Bukti yang benar-benar ada', 'Bahan, proses, foto, testimoni asli', 'area'],
-    ['platform', 'Dipakai di mana', 'Contoh: iklan IG, landing page, WhatsApp']] },
+    ['platform', 'Dipakai di mana', 'Contoh: Instagram, TikTok dan Facebook, landing page, WhatsApp']] },
 };
 
 let PINTU = ['Bebas, pilihkan yang paling cocok', 'Hasil duluan: tunjukkan akhirnya, tahan prosesnya', 'Pertanyaan atau gap: ada yang belum penonton tahu', 'Tabrak ekspektasi: fakta yang melawan dugaan'];
@@ -445,13 +445,13 @@ let MATERI = [
 const KELOMPOK = { gabung: ['Gabungan dua buku', 'Prinsip yang ada di keduanya, dijadikan satu.'], cerita: ['The Art of Story Telling', 'Khusus untuk menyusun dan membawakan cerita.'], copy: ['Copy dari Hati', 'Khusus untuk copy yang menjual.'] };
 const BUKU = { cerita: 'buku "The Art of Story Telling" (Akademi Creator)', dua: 'gabungan buku "The Art of Story Telling" dan "Copy dari Hati"' };
 let PLAN10 = [['tujuan', 'Tujuan konten'], ['audiens', 'Target audiens'], ['pilar', 'Content pilar'], ['topik', 'Topik dan pesan utama'], ['hook', 'Hook atau opening'], ['alur', 'Alur cerita atau script'], ['visual', 'Referensi visual'], ['format', 'Format dan durasi'], ['cta', 'CTA'], ['platform', 'Platform publikasi']];
-const ARAHAN10 = { tujuan: 'satu saja, sebut angka yang dihitung', audiens: 'orang dalam situasi: sedang apa, terganggu apa, mau apa, ragu apa. Umur dan kota cuma pelengkap', topik: 'satu pesan, ditulis dari sisi penonton', hook: 'kalimat persisnya, berangkat dari pengalaman penonton', cta: 'satu langkah beserta alasannya' };
+const ARAHAN10 = { tujuan: 'APA: tujuan besar, tujuan khusus, lalu TUJUAN INTI berisi siapa, melakukan apa, berapa, sampai kapan', audiens: 'SIAPA: mengerucut dari status member, rentang umur, gender, lokasi, kesibukan, minat, sampai TARGET INTI: satu orang, satu momen, satu masalah. BAGAIMANA: ditemui di mana, diyakinkan pakai apa, digerakkan ke langkah apa', topik: 'satu pesan, ditulis dari sisi penonton', hook: 'kalimat persisnya, berangkat dari pengalaman penonton', cta: 'satu langkah beserta alasannya' };
 const brief10 = () => `Tutup dengan PLAN & BRIEF berisi ${PLAN10.length} data, tidak boleh ada yang kosong: ` + PLAN10.map((x, i) => `${i + 1}) ${x[1]}${ARAHAN10[x[0]] ? ` (${ARAHAN10[x[0]]})` : ''}`).join(', ') + '.';
 // Bagian brief campaign: [id, nama, arahan untuk Gemini]
 let CAMPAIGN = [
   ['judul', 'Judul & Konsep Dasar Campaign', 'nama campaign yang mudah diingat, lalu 2-3 kalimat: ceritanya apa dan kenapa campaign ini perlu ada'],
-  ['objective', 'Objective / Tujuan Campaign', 'satu tujuan utama yang bisa diukur, maksimal dua tujuan pendukung, dan angka yang dipantau. Target angka hanya dari data yang kuberi, kalau belum ada tulis [ISI: ...]'],
-  ['audience', 'Target Audience', 'siapa mereka, sedang di situasi apa, apa yang mereka mau, dan apa yang membuat mereka ragu. Bedakan target utama dan pendukung'],
+  ['objective', 'Objective / Tujuan Campaign', 'kerucutkan dari tujuan besar brand sampai satu tujuan utama yang bisa diukur, maksimal dua tujuan pendukung, dan angka yang dipantau. Target angka hanya dari data yang kuberi, kalau belum ada tulis [ISI: ...]'],
+  ['audience', 'Target Audience', 'status member atau bukan, rentang umur, gender, lokasi, dan kesibukannya, lalu kerucutkan sampai TARGET INTI satu orang: siapa dia, sedang di situasi apa, apa yang mereka mau, dan apa yang membuat mereka ragu. Bedakan target utama dan pendukung'],
   ['message', 'Key Message', 'satu kalimat yang harus diingat orang, lalu 2-3 pesan pendukung beserta bukti nyatanya'],
   ['theme', 'Campaign Theme / Big Idea', 'satu gagasan besar yang mengikat semua konten, tagline, nada bicara, dan arah visualnya'],
   ['kebutuhan', 'Kebutuhan Desain & Konten', 'daftar lengkap yang harus dibuat, satu baris satu kebutuhan: jumlah, jenis dan ukuran, dipakai di mana, isi pesannya, dan tenggatnya. Sesuaikan dengan tim, budget, dan kanal yang kupunya'],
@@ -473,6 +473,89 @@ Berlaku untuk semua kalimat yang akan didengar atau dibaca orang: dialog, VO, ho
 Contoh beda rasanya, jangan salin isinya:
 Kaku: "Di balik setiap gigitan, ada cerita. Kami menghadirkan burger dengan bahan pilihan. Yuk, rasakan sensasinya!"
 Luwes: "Bapak ini tiap Jumat pesennya sama. Sampai aku nggak nanya lagi. Nah, Jumat kemarin dia nggak datang."`;
+// Tujuan dan target dijabarkan: apa, siapa, bagaimana
+const TUJUAN_TARGET = `TUJUAN DAN TARGET (jabarkan dulu, baru menulis)
+Kalau konsep di atas sudah memuat TUJUAN INTI dan TARGET INTI, pakai itu dan jangan diganti.
+APA (mengerucut dari tujuan besar ke satu angka)
+1. Tujuan besar: apa yang sedang dikejar brand.
+2. Tujuan khusus: bagian mana yang dikerjakan konten atau program ini. Pilih satu.
+3. Tahap orangnya: baru kenal, sedang menimbang, siap beli, atau sudah pelanggan.
+4. Perubahan perilaku: dari melakukan apa sekarang, jadi melakukan apa.
+5. Angka: berapa, dibandingkan angka awal berapa.
+6. Batas waktu: tanggalnya.
+7. Cara menghitung: dilihat di mana dan dicatat siapa.
+8. TUJUAN INTI: satu kalimat berisi siapa, melakukan apa, berapa, sampai kapan.
+9. Pesan: satu kalimat yang harus diingat orang.
+SIAPA (mengerucut dari luas ke satu orang, jangan ada baris yang dilewati)
+1. Hubungan dengan brand: member, non-member, pelanggan lama, atau orang baru. Boleh lebih dari satu.
+2. Umur: tulis rentang angkanya, misalnya 21-30 tahun. Ikuti batas umur brand.
+3. Gender: pria, wanita, atau mix. Kalau mix tapi ada yang lebih dominan, sebutkan.
+4. Lokasi: kota, kecamatan, atau cabang terdekat.
+5. Kesibukan dan kemampuan belanja: kuliah, kerja, atau berkeluarga, dan kira-kira sanggup belanja berapa.
+6. Minat dan kebiasaan: suka apa, nongkrong di mana, jam berapa buka medsos.
+7. Situasi dan masalahnya: sedang apa, terganggu apa, mau apa.
+8. Ragunya: apa yang membuat ia belum bergerak.
+9. SARINGAN: pecah data di atas jadi 3 kelompok kecil. Bandingkan mana yang paling butuh, paling mudah dijangkau, dan paling mungkin bergerak. Pilih SATU, lalu sebut alasan dua lainnya dicoret.
+10. TARGET INTI: satu orang dari kelompok terpilih, ditulis dalam satu kalimat: status, umur satu angka, kesibukan, momennya, masalahnya, dan ragunya. Gender boleh tetap mix. Naskah ditulis untuk orang ini.
+11. Target pendukung: maksimal satu kelompok.
+12. Bukan untuk siapa.
+UJI KERUCUT, ulangi sampai lolos
+- TARGET INTI masih cocok dipakai brand lain? Kerucutkan lagi.
+- Ada dua masalah atau dua momen di TARGET INTI? Pilih satu.
+- TUJUAN INTI tidak bisa dijawab "tercapai" atau "belum"? Kerucutkan lagi.
+- Orang di TARGET INTI memang bisa melakukan TUJUAN INTI? Kalau tidak, betulkan salah satunya.
+Baris yang datanya belum kuberi boleh kamu usulkan, tapi tandai BELUM DICEK.
+BAGAIMANA
+- Ditemui: di platform apa, saat ia sedang apa.
+- Diyakinkan: perasaan apa yang disentuh dan bukti nyata apa yang ditunjukkan.
+- Digerakkan: satu langkah yang ia lakukan sesudah menonton.
+Kalau penonton Instagram berbeda dengan penonton TikTok dan Facebook, tulis SIAPA dan BAGAIMANA masing-masing. Data yang belum ada ditulis [ISI: ...]. Bagian ini ikut ditulis di hasil KUNCI.`;
+// Gaya per platform: Instagram bercerita, TikTok dan Facebook langsung ke inti lewat beberapa angle
+const GAYA_IG = `INSTAGRAM: ELEGAN DAN BERCERITA
+- Satu kejadian, satu perasaan. Pakai 5 Kalimat dan HEIA.
+- Tempo tenang, gambar sinematik, banyak ruang kosong. Teks layar sedikit, tanpa huruf besar semua dan tanpa emoji berderet.
+- Brand muncul sebagai bagian dari cerita. Harga dan promo tidak dipakai sebagai pembuka.
+- Caption seperti cerita pendek, ajakannya halus.`;
+const GAYA_TF = `TIKTOK DAN FACEBOOK: LANGSUNG KE INTI
+Satu produk atau pesan dibuat jadi 3-5 angle yang benar-benar berbeda:
+1. MASALAH: sentuh yang mengganggu hidupnya, lalu tunjukkan jalan keluarnya.
+2. URGENSI: alasan bergerak sekarang. Hanya kalau batas waktu, stok, atau kuotanya sungguhan.
+3. BUKTI: hasil nyata, angka, atau ucapan pelanggan asli. Tidak ada datanya, tulis [ISI: ...].
+4. KESALAHAN: hal yang sering keliru dilakukan orang, bikin penasaran cara benarnya.
+5. MANFAAT: hasil akhir yang ia rasakan, bukan daftar bahan atau fitur.
+Untuk TIAP angle tulis:
+- POSTER: teks utama maksimal 10 kata, besar dan terbaca sekali lihat.
+- VIDEO, 3 detik pertama: apa yang terlihat dan kalimat persis yang diucapkan.
+- LANJUTANNYA: isi singkat sampai ajakan, total 15-25 detik.
+Tiap angle tetap memakai isi buku, cuma dipadatkan:
+- MASALAH = Mirror, lalu Root Cause. URGENSI = Deal dan "Beli sekarang, tanpa bohong". BUKTI = Proof dan Tangga bukti. KESALAHAN = Stopper yang membuka pertanyaan, lalu How It Works. MANFAAT = fitur dinaikkan jadi manfaat, lalu makna.
+- Semua angle: jawab satu suara kecil pembeli, bicara dari sisi pembeli, bahasa gampang, jujur, dan satu langkah berikutnya.
+Bahasanya seperti orang ngobrol, potongannya cepat, produk atau hasilnya cepat terlihat. Penawaran boleh jadi pembuka. Angle yang tidak punya bahan nyata dilewati, minimal tetap 3.
+Kalau dipasang sebagai iklan: 1 ad set berisi 3-5 angle itu, yang dibedakan cuma angle-nya. Setelah datanya cukup, matikan yang kalah dan naikkan budget yang menang.`;
+const GAYA_VAPE = `KHUSUS BRAND INI: batas brand di atas lebih kuat daripada gaya platform. Untuk TikTok dan Facebook, angle-nya tentang orang, pelayanan, toko, atau kegiatan, bukan produk, harga, promo, atau ajakan beli. Jangan dipasang sebagai iklan. Angle URGENSI hanya untuk jadwal kegiatan.`;
+// Platform yang disebut di isian; kalau tidak disebut, buat dua-duanya
+function platformDari(d, konsep) {
+  const t = [d.platform, d.bentuk, d.ukuran].filter(Boolean).join(' ') || '', k = (/^[^\w\n]*(?:\d+[.)]\s*)?Platform(?: publikasi)?[^\w\n:]*:\s*(.+)$/im.exec(konsep || '') || [])[1] || '';
+  const cek = x => ({ ig: /instagram|\big\b/i.test(x), tf: /tik\s?tok|facebook|\bfb\b/i.test(x) });
+  const a = cek(t), b = cek(k), r = a.ig || a.tf ? a : b;
+  if (r.ig || r.tf) return r;
+  return /landing|sales page|whatsapp|banner|marketplace|shopee/i.test(t) ? { ig: false, tf: false } : { ig: true, tf: true };
+}
+// Unsur Instagram yang bisa dicentang untuk TikTok dan Facebook
+const OPSI_TF = {
+  kalimat: ['5 Kalimat', 'tiap angle punya alur 5 Kalimat yang dipadatkan. Pembukanya boleh langsung dari "suatu hari".'],
+  heia: ['HEIA', 'tiap angle berurutan Hook, Empati, Isi, Ajakan.'],
+  sinematik: ['Gambar sinematik, tempo tenang', 'potongan lebih lambat dan cahaya alami. 3 detik pertama tetap langsung ke inti.'],
+  teks: ['Teks layar sedikit', 'satu kalimat pendek per gambar, tanpa huruf besar semua dan tanpa emoji berderet.'],
+  brand: ['Brand menyatu dalam cerita', 'produk muncul karena dipakai tokohnya, bukan dipamerkan. Harga ditaruh di akhir.'],
+  caption: ['Caption cerita pendek', 'caption bercerita 3-5 kalimat, bukan daftar keunggulan.'],
+  halus: ['Ajakan halus', 'ajakan berupa pertanyaan atau undangan, bukan suruhan membeli.'],
+};
+const opsiTf = d => Object.keys(OPSI_TF).filter(k => d['tf_' + k]);
+function gayaPlatform(d, konsep = '') {
+  const x = platformDari(d, konsep); if (!x.ig && !x.tf) return '';
+  return 'GAYA PER PLATFORM\n' + [x.ig ? GAYA_IG : '', x.tf ? GAYA_TF : '', x.tf ? (opsiTf(d).length ? 'UNSUR INSTAGRAM YANG KUCENTANG UNTUK TIKTOK DAN FACEBOOK\nWajib dipakai dan lebih kuat daripada aturan TikTok dan Facebook di atas kalau bertabrakan. Durasinya boleh sampai 45 detik.\n' + opsiTf(d).map(k => `- ${OPSI_TF[k][0]}: ${OPSI_TF[k][1]}`).join('\n') : 'Untuk TikTok dan Facebook, 5 Kalimat dan HEIA tidak wajib.') : '', x.tf && /vape|vapor/i.test(d.brand || '') ? GAYA_VAPE : '', x.ig && x.tf ? 'Buat DUA VERSI terpisah, jangan satu isi ditempel ke semua platform: "VERSI INSTAGRAM" lalu "VERSI TIKTOK DAN FACEBOOK".' : ''].filter(Boolean).join('\n\n') + (x.tf ? '\n\nSaat mengerjakan CEK ISI BUKU, versi TikTok dan Facebook dinilai dari ini: angle-nya benar-benar beda, 3 detik pertamanya jelas, buktinya nyata, dan satu ajakan. ' + (d.tf_kalimat ? 'Nomor soal "suatu hari" ikut dinilai di kedua versi.' : 'Nomor soal "suatu hari", jawaban di akhir, dan momen diperlambat hanya untuk Instagram.') : '');
+}
 const JADI_PENONTON = `COBA JADI PENONTONNYA
 Posisikan dirimu sebagai konsumen yang dituju, bukan sebagai tim brand.
 - Target harus berupa orang dalam situasi: sedang apa, apa yang mengganggunya, apa yang ia mau. Umur dan kota saja belum cukup.
@@ -556,8 +639,9 @@ function promptIde(d, ctx, formula) {
     film && d.drama ? DRAMA(d) : '',
     cerita && kalimatKu(d) ? '5 KALIMAT DARIKU\n' + kalimatKu(d) + '\nLengkapi yang kosong dan perbaiki yang lemah, tapi beri tahu bagian mana yang kamu ubah.' : '',
     BAHASA, film ? (d.drama ? JADI_PENONTON : '') : CEK_SISI, film ? FIKSI : JUJUR, cekBuku(d.jenis),
+    film && !d.drama ? '' : TUJUAN_TARGET, film ? '' : gayaPlatform(d),
     pakaiCampaign(d) ? `BRIEF CAMPAIGN\nHasil akhir wajib memuat ${CAMPAIGN.length} bagian ini, supaya aku tidak perlu menulisnya manual:\n${briefCampaign()}\nIsi semuanya dari hasil diskusi kita. Kalau ada data yang belum kuberi, tanyakan sebelum KUNCI. Jangan diisi karangan.` : '',
-    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
+    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${film && !d.drama ? '' : '\n\nTUJUAN DAN TARGET\nAPA:\n- Tujuan besar: ...\n- Tujuan khusus: ...\n- Tahap orangnya: ...\n- Perubahan perilaku: ...\n- Angka dan batas waktu: ...\n- Cara menghitung: ...\n- TUJUAN INTI: ...\nSIAPA:\n- Hubungan dengan brand: ...\n- Umur: ...\n- Gender: ...\n- Lokasi: ...\n- Kesibukan dan kemampuan belanja: ...\n- Minat dan kebiasaan: ...\n- Situasi dan masalahnya: ...\n- Ragunya: ...\n- Saringan: (3 kelompok, yang dipilih, alasan mencoret)\n- TARGET INTI: ...\n- Target pendukung: ...\n- Bukan untuk: ...\nBAGAIMANA: ...'}${!film && platformDari(d).tf ? '\n\nANGLE TIKTOK DAN FACEBOOK (3-5 angle)\nAngle: ... | Poster: ... | Video 3 detik pertama: ...' : ''}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
   ]);
 }
 
@@ -598,7 +682,8 @@ function promptNaskah(d, ctx, formula, ide) {
     film && d.drama ? DRAMA(d) : '',
     BAHASA, film ? (d.drama ? JADI_PENONTON : '') : CEK_SISI, cerita ? SAMBUNG(film) : '',
     film ? FIKSI : JUJUR, cekBuku(d.jenis),
-    'HASIL YANG KUMAU\n' + keluaran,
+    film && !d.drama ? '' : TUJUAN_TARGET, film ? '' : gayaPlatform(d, konsep),
+    'HASIL YANG KUMAU\n' + (film && !d.drama ? '' : 'Mulai dengan TUJUAN DAN TARGET (apa, siapa, bagaimana).\n') + keluaran + (!film && platformDari(d, konsep).tf ? `\n\n${platformDari(d, konsep).ig ? 'Urutan di atas untuk VERSI INSTAGRAM. Sesudahnya tulis' : 'Urutan di atas diganti menjadi'} VERSI TIKTOK DAN FACEBOOK: 3-5 angle dari GAYA PER PLATFORM, masing-masing lengkap dengan poster, 3 detik pertama video, lanjutannya, dan caption pendek.${d.jenis === 'konten' && !platformDari(d, konsep).ig ? ' Tetap tutup dengan PLAN & BRIEF.' : ''}` : ''),
     film && d.drama ? 'TAMBAHAN UNTUK DRAMA BRAND\nSetelah skenario, beri: caption beserta ajakannya untuk tiap episode, ide teaser, dan daftar cek: di adegan mana Key Message terbukti, di mana brand muncul, dan batas brand mana yang harus kucek sebelum tayang.' : '',
     ['program', 'design', 'film'].includes(d.jenis) && pakaiCampaign(d) ? `BRIEF CAMPAIGN\nLetakkan ${CAMPAIGN.length} bagian ini di paling atas hasil final. Kalau sudah ada di konsep, pakai isinya dan rapikan saja, jangan diganti arahnya. Kalau belum ada, susun dari konsep dan rincianku:\n${briefCampaign()}` : '',
     `Sebelum menulis, tanyakan maksimal 2 hal yang paling menentukan. Setelah draf jadi, ${film && !d.drama ? '' : 'tulis 3 baris dari COBA JADI PENONTONNYA, lalu '}kritik sendiri bagian terlemahnya dan tawarkan perbaikan. Saat aku mengetik KUNCI, tulis versi final saja tanpa pembuka, diawali baris "JUDUL: ...".`,
@@ -630,6 +715,7 @@ function promptCopy(d, ctx, formula, ide) {
     pembeli ? 'PEMBELI DAN TAWARAN\n' + pembeli : '', suara,
     tugas === 'tulis' ? blokFormula(formula) : '',
     tugas === 'simulasi' ? '' : 'PRINSIP\n' + ringkasMateri(tugas === 'latihan' ? ['Latihan copy', 'Loop copy', 'Suara kecil pembeli', 'Cek tebakan', '9 Block', 'Tangga pembeli'] : tugas === 'diagnosa' ? ['Baca angka', 'Angka video, konten, dan chat', 'Tes yang adil', 'Kamus kolom iklan', ...COPY_LENGKAP] : COPY_LENGKAP),
+    tugas === 'tulis' ? TUJUAN_TARGET : '', tugas === 'tulis' ? gayaPlatform(d, konsep) : '',
     langkah, BAHASA, ['tulis', 'bedah'].includes(tugas) ? CEK_SISI : '', tugas === 'tulis' && /script|video/i.test(d.bentuk || '') ? SAMBUNG(false) : '', tugas === 'simulasi' ? '' : JUJUR, ['tulis', 'bedah'].includes(tugas) ? cekBuku('jualan') : '',
     'Saat aku mengetik KUNCI, tulis hasil final saja tanpa pembuka, diawali baris "JUDUL: ...".',
   ]);
@@ -689,7 +775,8 @@ function promptPecah(d, ctx, ide) {
 - Kalau idenya terlalu tipis untuk ${n} konten, bilang terus terang dan sebut jumlah yang masih layak. Jangan diisi pengulangan.`,
     'PRINSIP\n' + ringkasMateri(CERITA_KONTEN),
     BAHASA, CEK_SISI, JUJUR, cekBuku('konten'),
-    'SUPAYA RANGKAIANNYA NYAMBUNG\n- Pakai tokoh, sapaan, dan istilah yang sama di semua konten.\n- Sebut benang merahnya dalam satu kalimat, lalu tunjukkan bagaimana tiap konten menyambungnya.\n- Kelima kalimat di tiap Reels harus sebab-akibat, bukan lima fakta yang dijejer.',
+    TUJUAN_TARGET, gayaPlatform({ ...d, bentuk: '', ukuran: '', brand: (ide && ide.brand) || d.brand, platform: d.catatan }, konsep).replace(/Buat DUA VERSI[^\n]*/, `Bagi ${n} konten itu ke dua kelompok, Instagram dan TikTok/Facebook, kira-kira separuh-separuh kecuali aku menyebut jumlahnya. Satu konten untuk satu kelompok, dan satu konten TikTok/Facebook memakai SATU angle. Jumlah total dan jumlah tiap format tidak berubah.`),
+    'SUPAYA RANGKAIANNYA NYAMBUNG\n- Pakai tokoh, sapaan, dan istilah yang sama di semua konten.\n- Sebut benang merahnya dalam satu kalimat, lalu tunjukkan bagaimana tiap konten menyambungnya.\n- Kelima kalimat di tiap Reels Instagram harus sebab-akibat, bukan lima fakta yang dijejer.',
     `CARA KERJA
 1. Tanyakan maksimal 2 hal yang paling menentukan. Tunggu jawabanku.
 2. Tunjukkan rencana singkat: nomor, format, angle, hook, dan pesannya. Tunggu koreksiku.
@@ -700,9 +787,13 @@ JUDUL: ...
 FORMAT: (${l.map(x => x[0]).join(' / ') || 'Reels / Carousel'})
 RINGKASAN: (angle, lalu pesannya dalam satu kalimat)
 HASIL:
+Platform: (Instagram, atau TikTok dan Facebook. Jangan ditulis dua-duanya)
 Urutan tayang: (hari ke berapa)
+Apa: (TUJUAN INTI konten ini: siapa, melakukan apa, berapa, sampai kapan)
+Siapa: (member atau bukan, rentang umur, gender, lokasi, kesibukan, lalu TARGET INTI: satu orang dalam satu kalimat)
+Bagaimana: (cara meyakinkan dan menggerakkannya)
 Hook: ...
-(Untuk Reels, Story, dan Threads, tulis 5 baris ini)
+(Untuk Reels, Story, dan Threads di Instagram, tulis 5 baris ini. Untuk TikTok dan Facebook, ganti dengan: Angle, Teks poster, Video 3 detik pertama, Lanjutannya${d.tf_kalimat ? ', ditambah 5 baris itu juga' : ''})
 ${KALIMAT5.map(k => k[1] + ': ...').join('\n')}
 (Untuk Carousel dan poster, tulis: teks utama, isi tiap slide atau susunan gambar, dan yang dilihat mata pertama)
 Visual yang dibutuhkan: ...
@@ -728,7 +819,7 @@ function promptOtak(ctx, formula) {
     'UNTUK SHORT MOVIE\nPakai lima babak, tanpa CTA. Fiksi boleh, emosi harus jujur. Utamakan gambar dan tindakan daripada penjelasan.',
     brief10().replace('Tutup dengan', 'Untuk setiap konten brand yang sudah final, tutup dengan'),
     `UNTUK PROGRAM ATAU CAMPAIGN\nHasil final wajib memuat ${CAMPAIGN.length} bagian ini:\n${briefCampaign()}`,
-    BAHASA, CEK_SISI, SAMBUNG(false), JUJUR,
+    BAHASA, CEK_SISI, SAMBUNG(false), JUJUR, TUJUAN_TARGET, gayaPlatform({}) + '\n\nUntuk Azuraya Vape Store: ' + GAYA_VAPE.replace('KHUSUS BRAND INI: ', ''),
     'CARA KERJA\nTanya maksimal 3 hal dulu, beri 3 pilihan yang benar-benar berbeda, tunjukkan favoritmu beserta kelemahannya. Saat aku mengetik KUNCI, tulis hasil final dengan format JUDUL, RINGKASAN, HASIL.',
   ]);
 }
@@ -1135,11 +1226,13 @@ function rekapPribadi() {
   return `<div class="judul"><div><h1>Rekap ${esc(namaBulan(b))}</h1><p class="cetak">Habib Raziq · Karya pribadi</p></div><div class="baris-aksi tanpa-cetak"><select data-act-ubah="bulan" aria-label="Pilih bulan" style="width:auto">${opsi(bln.map(x => [x, namaBulan(x)]), b)}</select><button class="tbl inti" data-act="cetak">Cetak / PDF</button></div></div>
     ${tabelBeres('Karya selesai', selesaiBulan(b), 'Belum ada karya pribadi yang selesai di bulan ini.')}`;
 }
+const pilihTf = (f, d) => d.jenis === 'film' ? '' : `<fieldset><legend>Gaya Instagram untuk TikTok dan Facebook</legend><p class="redup kecil">Kosong = 3-5 angle langsung ke inti. Centang yang mau ikut dipakai.</p><div class="isian grid2" style="gap:0 14px">${Object.keys(OPSI_TF).map(k => `<label class="cek"><input type="checkbox" data-d="${f}.tf_${k}"${d['tf_' + k] ? ' checked' : ''}>${esc(OPSI_TF[k][0])}</label>`).join('')}</div></fieldset>`;
 function studioDiskusi() {
   const d = draf.ide;
   return `<div class="dua"><section class="panel"><h2>Bahan awal</h2>${pilih('jenis-ide', Object.keys(JENIS).map(k => [k, JENIS[k].nama]), d.jenis, 'Jenis ide')}
     <div class="isian">${pilihBrand('ide')}${JENIS[d.jenis].ide.map(f => field('ide', f, d[f[0]])).join('')}${['konten', 'film'].includes(d.jenis) ? `<details${kalimatKu(d) ? ' open' : ''}><summary>5 Kalimat, boleh kosong</summary><p class="redup kecil">Isi yang sudah terbayang saja. Sisanya dibantu Gemini.</p><div class="isian">${KALIMAT5.map(k => field('ide', [k[0], k[1], k[3], 'area'], d[k[0]])).join('')}</div></details>` : ''}${pilihFormula('ide', d.formulaId)}${field('ide', ['catatan', 'Catatan lain', 'Boleh kosong', 'area'], d.catatan)}</div>
     ${d.jenis === 'film' ? `<div><label class="cek"><input type="checkbox" data-d="ide.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('ide', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('ide', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : `<div><label class="cek"><input type="checkbox" data-d="ide.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>`}
+    ${pilihTf('ide', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="ide">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-ide', teksPrompt('ide'), 'Isian boleh tidak lengkap, Gemini akan bertanya. Kalau idenya sudah pas, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasilnya</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-ide" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-ide">Simpan ke papan ide</button></div></div></section></div>`;
@@ -1158,6 +1251,7 @@ function studioNaskah() {
     <div class="isian">${FIELD2[d.jenis].map(f => field('naskah', f, d[f[0]])).join('')}</div>
     ${film ? `<div><label class="cek"><input type="checkbox" data-d="naskah.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('naskah', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('naskah', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : ''}
     ${['program', 'design'].includes(d.jenis) ? `<div><label class="cek"><input type="checkbox" data-d="naskah.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>` : ''}
+    ${d.jenis === 'jualan' && d.tugas && d.tugas !== 'tulis' ? '' : pilihTf('naskah', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="naskah">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-naskah', teksPrompt('naskah'), 'Diskusikan sampai enak dibaca keras-keras. Kalau sudah final, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasil final</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-naskah" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-naskah">${d.ideId && cari('ide', d.ideId) ? 'Simpan ke ide ini' : 'Simpan sebagai ide baru'}</button></div></div></section></div>`;
@@ -1176,6 +1270,7 @@ function studioPecah() {
     ${field('pecah', ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}</div>
     <fieldset><legend>Jumlah konten <span class="redup" id="total-pecah">${n} konten</span></legend><div class="isian grid2">${PECAH.map(p => `<label class="f">${p[1]}<input type="number" min="0" max="${MAKS_PECAH}" step="1" inputmode="numeric" data-d="pecah.n_${p[0]}" value="${esc(d['n_' + p[0]] ?? p[2])}"></label>`).join('')}</div></fieldset>
     <div class="isian">${field('pecah', ['periode', 'Periode tayang', 'Contoh: 2 minggu, 4 konten seminggu'], d.periode)}${field('pecah', ['catatan', 'Catatan', 'Contoh: cuma bisa syuting satu hari di Gajah Mada', 'area'], d.catatan)}</div>
+    ${pilihTf('pecah', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="pecah">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-pecah', teksPrompt('pecah'), 'Koreksi dulu rencana dari Gemini. Kalau sudah pas, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan semua konten</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-pecah" placeholder="=== KONTEN 1 ===">${esc(S.teksPecah)}</textarea></label><div class="baris-aksi"><button class="tbl${l.length ? '' : ' inti'}" data-act="baca-pecah">Periksa hasil</button></div>
