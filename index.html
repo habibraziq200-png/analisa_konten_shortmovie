@@ -322,6 +322,7 @@ dialog form{padding:22px 16px;display:grid;gap:16px}
 .baris-kerja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
 .baris-kerja .kurang{grid-column:1/-1;margin:0 2px 6px;font-size:13px;color:var(--redup)}
 @media(max-width:520px){.baris-kerja>.tbl{padding-inline:12px}}
+textarea[data-d="ide.topik"]{min-height:170px}
 :root{--foto:url(latar.jpg)}</style>
 </head>
 <body>
@@ -354,13 +355,15 @@ const BRAND_AWAL = {
 
 const TANGGA_IDE = ['1. Belum sadar punya masalah', '2. Merasa butuh, belum tahu solusinya', '3. Ingin hasilnya, belum tahu caranya', '4. Kenal produknya, masih ragu', '5. Siap beli'];
 
+const PLATFORM = ['Instagram', 'TikTok', 'Facebook', 'TikTok dan Facebook', 'Instagram, TikTok, dan Facebook'];
 const JENIS = {
   konten: { nama: 'Konten medsos', tahap2: 'Naskah & VO', ide: [
-    ['topik', 'Topik atau kejadian', 'Contoh: pelanggan yang selalu pesan menu sama tiap Jumat', 'area'],
+    ['topik', 'Ceritakan bahannya, tulis bebas', 'Boleh program lengkap dengan hadiah, tanggal, dan syaratnya. Boleh juga satu kejadian kecil di toko. Tidak perlu rapi, nanti dipilah Gemini.', 'area'],
     ['tujuan', 'Tujuan', '', ['Dikenal orang baru', 'Membangun kepercayaan', 'Interaksi dan komentar', 'Datang ke toko atau beli']],
-    ['platform', 'Platform dan format', 'Contoh: Instagram, atau TikTok dan Facebook. Kosong = dua-duanya'],
+    ['platform', 'Platform', '', PLATFORM],
+    ['format', 'Format dan durasi', 'Contoh: Reels 30 detik, carousel 6 slide'],
     ['audiens', 'Siapa yang mau disentuh', 'Contoh: member dan non-member, 21-30 tahun, mix, Pontianak'],
-    ['nyata', 'Bahan nyata yang kamu punya', 'Kejadian, angka, kutipan, atau detail kecil yang benar-benar terjadi', 'area']] },
+    ['nyata', 'Bahan nyata tambahan', 'Boleh kosong kalau sudah ditulis di atas. Kejadian, kutipan, atau detail kecil yang benar-benar terjadi', 'area']] },
   film: { nama: 'Short movie', tahap2: 'Naskah film', ide: [
     ['topik', 'Premis atau gambar yang muncul di kepala', 'Contoh: penjaga bioskop tua memutar film untuk satu penonton', 'area'],
     ['tema', 'Perasaan yang mau ditinggalkan', 'Contoh: lega yang datang terlambat'],
@@ -372,12 +375,14 @@ const JENIS = {
     ['topik', 'Masalah atau peluang', 'Contoh: sepi di jam 14.00-17.00 hari kerja', 'area'],
     ['tujuan', 'Hasil yang mau dicapai', 'Contoh: tambah transaksi di jam sepi'],
     ['audiens', 'Target peserta', 'Contoh: member dan non-member, 21-30 tahun, mix, Pontianak'],
+    ['platform', 'Platform kontennya', '', PLATFORM],
     ['periode', 'Periode', 'Contoh: 2 minggu di Februari'],
     ['sumber', 'Budget, tim, dan batasan', 'Contoh: Rp1 juta, 3 orang, tanpa diskon besar', 'area']] },
   design: { nama: 'Design', tahap2: 'Brief visual', ide: [
     ['topik', 'Yang mau dibuat', 'Contoh: poster A3 menu baru', 'area'],
     ['pesan', 'Satu pesan yang harus nempel', 'Contoh: burger ini dibuat dari bahan utuh'],
     ['audiens', 'Dilihat siapa dan di mana', 'Contoh: orang lewat di depan toko, jarak 3 meter'],
+    ['platform', 'Platform', '', [...PLATFORM, 'Cetak atau di toko']],
     ['mood', 'Rasa visual', 'Contoh: hangat, jujur, sedikit nostalgia'],
     ['wajib', 'Elemen wajib', 'Logo, harga, alamat, foto', 'area']] },
   jualan: { nama: 'Copy jualan', tahap2: 'Copy final', ide: [
@@ -386,7 +391,7 @@ const JENIS = {
     ['tangga', 'Posisi pembeli', '', TANGGA_IDE],
     ['suara', 'Omongan asli pembeli', 'Tempel 5-15 komentar, DM, chat WA, atau review apa adanya', 'area'],
     ['nyata', 'Bukti yang benar-benar ada', 'Bahan, proses, foto, testimoni asli', 'area'],
-    ['platform', 'Dipakai di mana', 'Contoh: Instagram, TikTok dan Facebook, landing page, WhatsApp']] },
+    ['platform', 'Dipakai di mana', '', [...PLATFORM, 'Landing page', 'WhatsApp']]] },
 };
 
 let PINTU = ['Bebas, pilihkan yang paling cocok', 'Hasil duluan: tunjukkan akhirnya, tahan prosesnya', 'Pertanyaan atau gap: ada yang belum penonton tahu', 'Tabrak ekspektasi: fakta yang melawan dugaan'];
@@ -537,9 +542,11 @@ const GAYA_VAPE = `KHUSUS BRAND INI: batas brand di atas lebih kuat daripada gay
 function platformDari(d, konsep) {
   const t = [d.platform, d.bentuk, d.ukuran].filter(Boolean).join(' ') || '', k = (/^[^\w\n]*(?:\d+[.)]\s*)?Platform(?: publikasi)?[^\w\n:]*:\s*(.+)$/im.exec(konsep || '') || [])[1] || '';
   const cek = x => ({ ig: /instagram|\big\b/i.test(x), tf: /tik\s?tok|facebook|\bfb\b/i.test(x) });
-  const a = cek(t), b = cek(k), r = a.ig || a.tf ? a : b;
-  if (r.ig || r.tf) return r;
-  return /landing|sales page|whatsapp|banner|marketplace|shopee/i.test(t) ? { ig: false, tf: false } : { ig: true, tf: true };
+  const a = cek(t), b = cek(k), lain = x => /landing|sales page|whatsapp|banner|marketplace|shopee|threads|youtube|cetak|di toko/i.test(x);
+  if (a.ig || a.tf) return { ...a, pilih: true };
+  if (lain(t)) return { ig: false, tf: false, pilih: true };
+  if (b.ig || b.tf) return { ...b, pilih: true };
+  return { ig: true, tf: true, pilih: false };
 }
 // Unsur Instagram yang bisa dicentang untuk TikTok dan Facebook
 const OPSI_TF = {
@@ -551,10 +558,18 @@ const OPSI_TF = {
   caption: ['Caption cerita pendek', 'caption bercerita 3-5 kalimat, bukan daftar keunggulan.'],
   halus: ['Ajakan halus', 'ajakan berupa pertanyaan atau undangan, bukan suruhan membeli.'],
 };
+// Nama platform sesuai pilihan dropdown, kosong kalau belum dipilih
+function namaPlatform(d, konsep) {
+  const x = platformDari(d, konsep), t = [d.platform, d.bentuk, d.ukuran].filter(Boolean).join(' ') + ' ' + ((/^[^\w\n]*(?:\d+[.)]\s*)?Platform(?: publikasi)?[^\w\n:]*:\s*(.+)$/im.exec(konsep || '') || [])[1] || '');
+  if (!x.pilih || (!x.ig && !x.tf)) return '';
+  if (x.ig) return x.tf ? PLATFORM[4] : PLATFORM[0];
+  const tt = /tik\s?tok/i.test(t), fb = /facebook|\bfb\b/i.test(t);
+  return tt && fb ? PLATFORM[3] : tt ? PLATFORM[1] : PLATFORM[2];
+}
 const opsiTf = d => Object.keys(OPSI_TF).filter(k => d['tf_' + k]);
 function gayaPlatform(d, konsep = '') {
   const x = platformDari(d, konsep); if (!x.ig && !x.tf) return '';
-  return 'GAYA PER PLATFORM\n' + [x.ig ? GAYA_IG : '', x.tf ? GAYA_TF : '', x.tf ? (opsiTf(d).length ? 'UNSUR INSTAGRAM YANG KUCENTANG UNTUK TIKTOK DAN FACEBOOK\nWajib dipakai dan lebih kuat daripada aturan TikTok dan Facebook di atas kalau bertabrakan. Durasinya boleh sampai 45 detik.\n' + opsiTf(d).map(k => `- ${OPSI_TF[k][0]}: ${OPSI_TF[k][1]}`).join('\n') : 'Untuk TikTok dan Facebook, 5 Kalimat dan HEIA tidak wajib.') : '', x.tf && /vape|vapor/i.test(d.brand || '') ? GAYA_VAPE : '', x.ig && x.tf ? 'Buat DUA VERSI terpisah, jangan satu isi ditempel ke semua platform: "VERSI INSTAGRAM" lalu "VERSI TIKTOK DAN FACEBOOK".' : ''].filter(Boolean).join('\n\n') + (x.tf ? '\n\nSaat mengerjakan CEK ISI BUKU, versi TikTok dan Facebook dinilai dari ini: angle-nya benar-benar beda, 3 detik pertamanya jelas, buktinya nyata, dan satu ajakan. ' + (d.tf_kalimat ? 'Nomor soal "suatu hari" ikut dinilai di kedua versi.' : 'Nomor soal "suatu hari", jawaban di akhir, dan momen diperlambat hanya untuk Instagram.') : '');
+  return 'GAYA PER PLATFORM\n' + [x.ig ? GAYA_IG : '', x.tf ? GAYA_TF : '', x.tf ? (x.pilih && opsiTf(d).length ? 'UNSUR INSTAGRAM YANG KUCENTANG UNTUK TIKTOK DAN FACEBOOK\nWajib dipakai dan lebih kuat daripada aturan TikTok dan Facebook di atas kalau bertabrakan. Durasinya boleh sampai 45 detik.\n' + opsiTf(d).map(k => `- ${OPSI_TF[k][0]}: ${OPSI_TF[k][1]}`).join('\n') : 'Untuk TikTok dan Facebook, 5 Kalimat dan HEIA tidak wajib.') : '', x.tf && /vape|vapor/i.test(d.brand || '') ? GAYA_VAPE : '', x.ig && x.tf ? 'Buat DUA VERSI terpisah, jangan satu isi ditempel ke semua platform: "VERSI INSTAGRAM" lalu "VERSI TIKTOK DAN FACEBOOK".' : ''].filter(Boolean).join('\n\n') + (x.tf ? '\n\nSaat mengerjakan CEK ISI BUKU, versi TikTok dan Facebook dinilai dari ini: angle-nya benar-benar beda, 3 detik pertamanya jelas, buktinya nyata, dan satu ajakan. ' + (x.pilih && d.tf_kalimat ? 'Nomor soal "suatu hari" ikut dinilai di kedua versi.' : 'Nomor soal "suatu hari", jawaban di akhir, dan momen diperlambat hanya untuk Instagram.') : '');
 }
 const JADI_PENONTON = `COBA JADI PENONTONNYA
 Posisikan dirimu sebagai konsumen yang dituju, bukan sebagai tim brand.
@@ -612,6 +627,13 @@ ${[baris('Bentuk', d.episode), baris('Peran brand di cerita', d.peran)].filter(B
 - Kalau berseri: tiap episode punya gangguan dan jawaban kecilnya sendiri, dibuka langsung di tengah kejadian, lalu ditutup dengan pertanyaan untuk episode berikutnya. Orang yang baru menonton satu episode tetap paham.
 - Di dalam film tetap tanpa ajakan. Ajakan hanya di caption.
 - Semua batas di konteks brand juga mengikat ceritanya. Kalau ideku melanggar, bilang dan beri gantinya.`;
+// Bahan ditulis bebas di satu kolom, Gemini yang memilah sebelum memberi ide
+const PILAH = `CARA MEMBACA BAHANKU
+Bahanku ditulis bebas, bisa campur dan panjang. Di jawaban pertamamu, sebelum bertanya:
+1. Rapikan jadi daftar pendek: nama program atau kejadian, isinya, angka dan hadiah, tanggal, syarat, dan yang belum jelas. Salin angka, tanggal, dan nama persis seperti yang kutulis.
+2. Hitung ulang angkanya. Kalau ada yang tidak cocok atau bisa disalahpahami penonton, katakan.
+3. Kalau ada beberapa hal menarik, sebut masing-masing bisa jadi konten apa dan mana yang paling kuat. Satu konten tetap satu pesan, sisanya disimpan untuk konten lain.
+Lalu ajukan pertanyaanmu. Tiga ide yang kamu beri nanti boleh mengambil fokus yang berbeda dari bahanku.`;
 function promptIde(d, ctx, formula) {
   const j = JENIS[d.jenis], film = d.jenis === 'film', cerita = film || d.jenis === 'konten';
   const peran = {
@@ -633,6 +655,7 @@ function promptIde(d, ctx, formula) {
     `Bertindaklah sebagai ${peran}. Kita akan BERDISKUSI untuk menemukan ide ${j.nama.toLowerCase()}, bukan langsung jadi. Pakai prinsip dari ${film ? BUKU.cerita : BUKU.dua} yang kuringkas di bawah.`,
     blokBrand(d.brand, ctx),
     'BAHAN DARIKU\n' + (j.ide.map(f => baris(f[1], d[f[0]])).filter(Boolean).join('\n') || '- Belum ada. Bantu aku menemukannya lewat pertanyaan.') + (d.catatan ? '\n' + baris('Catatan', d.catatan) : ''),
+    film ? '' : PILAH,
     blokFormula(formula),
     'PRINSIP CERITA\n' + ringkasMateri(lensa),
     film ? SESUAI_FILM : '',
@@ -641,7 +664,7 @@ function promptIde(d, ctx, formula) {
     BAHASA, film ? (d.drama ? JADI_PENONTON : '') : CEK_SISI, film ? FIKSI : JUJUR, cekBuku(d.jenis),
     film && !d.drama ? '' : TUJUAN_TARGET, film ? '' : gayaPlatform(d),
     pakaiCampaign(d) ? `BRIEF CAMPAIGN\nHasil akhir wajib memuat ${CAMPAIGN.length} bagian ini, supaya aku tidak perlu menulisnya manual:\n${briefCampaign()}\nIsi semuanya dari hasil diskusi kita. Kalau ada data yang belum kuberi, tanyakan sebelum KUNCI. Jangan diisi karangan.` : '',
-    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${film || platformDari(d).ig === platformDari(d).tf ? '' : '\n\nPlatform: ' + (platformDari(d).ig ? 'Instagram' : 'TikTok dan Facebook')}${film && !d.drama ? '' : '\n\nTUJUAN DAN TARGET\nAPA:\n- Tujuan besar: ...\n- Tujuan khusus: ...\n- Tahap orangnya: ...\n- Perubahan perilaku: ...\n- Angka dan batas waktu: ...\n- Cara menghitung: ...\n- TUJUAN INTI: ...\nSIAPA:\n- Hubungan dengan brand: ...\n- Umur: ...\n- Gender: ...\n- Lokasi: ...\n- Kesibukan dan kemampuan belanja: ...\n- Minat dan kebiasaan: ...\n- Situasi dan masalahnya: ...\n- Ragunya: ...\n- Saringan: (3 kelompok, yang dipilih, alasan mencoret)\n- TARGET INTI: ...\n- Target pendukung: ...\n- Bukan untuk: ...\nBAGAIMANA: ...'}${!film && platformDari(d).tf ? '\n\nANGLE TIKTOK DAN FACEBOOK (3-5 angle)\nAngle: ... | Poster: ... | Video 3 detik pertama: ...' : ''}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
+    `CARA DISKUSI\n1. ${d.jenis === 'jualan' ? 'Tebak dulu 5 suara di kepala pembeli, tandai mana yang terbukti dari omongan asli dan mana yang BELUM DICEK. Lalu ajukan' : 'Mulai dengan'} maksimal 3 pertanyaan tajam tentang bahanku. Tunggu jawabanku.\n2. Setelah itu beri 3 ide yang benar-benar berbeda. ${opsi}\n3. Pilih satu favoritmu dan jelaskan kelemahan terbesarnya. Lalu kita asah bersama.\n4. Saat aku mengetik KUNCI, tulis hasil akhirnya tanpa pembuka, persis dengan format ini:\n\nJUDUL: ...\nRINGKASAN: (satu kalimat)\nHASIL:\n${cerita ? `5 KALIMAT (wajib lengkap, satu baris satu kalimat)\n${KALIMAT5.map(k => k[1] + ': ...').join('\n')}\n\n` : ''}${pakaiCampaign(d) ? `(${cerita ? 'lanjutkan' : 'mulai'} dengan ${CAMPAIGN.length} bagian BRIEF CAMPAIGN, berurutan, tiap judul bagian persis seperti di atas. Pakai teks dan daftar biasa, bukan tabel, supaya rapi saat disalin. Setelah itu detail konsep yang sudah kita sepakati)` : '(konsep lengkap yang sudah kita sepakati)'}${film || !namaPlatform(d) ? '' : '\n\nPlatform: ' + namaPlatform(d)}${film && !d.drama ? '' : '\n\nTUJUAN DAN TARGET\nAPA:\n- Tujuan besar: ...\n- Tujuan khusus: ...\n- Tahap orangnya: ...\n- Perubahan perilaku: ...\n- Angka dan batas waktu: ...\n- Cara menghitung: ...\n- TUJUAN INTI: ...\nSIAPA:\n- Hubungan dengan brand: ...\n- Umur: ...\n- Gender: ...\n- Lokasi: ...\n- Kesibukan dan kemampuan belanja: ...\n- Minat dan kebiasaan: ...\n- Situasi dan masalahnya: ...\n- Ragunya: ...\n- Saringan: (3 kelompok, yang dipilih, alasan mencoret)\n- TARGET INTI: ...\n- Target pendukung: ...\n- Bukan untuk: ...\nBAGAIMANA: ...'}${!film && platformDari(d).tf ? '\n\nANGLE TIKTOK DAN FACEBOOK (3-5 angle)\nAngle: ... | Poster: ... | Video 3 detik pertama: ...' : ''}${cerita ? '\n\nBEKAL NASKAH\nTokoh dan cara bicaranya: ...\nHook terpilih: ...\nDetail nyata yang harus muncul: ...\nKalimat atau gambar penutup: ...' : ''}`,
   ]);
 }
 
@@ -775,7 +798,7 @@ function promptPecah(d, ctx, ide) {
 - Kalau idenya terlalu tipis untuk ${n} konten, bilang terus terang dan sebut jumlah yang masih layak. Jangan diisi pengulangan.`,
     'PRINSIP\n' + ringkasMateri(CERITA_KONTEN),
     BAHASA, CEK_SISI, JUJUR, cekBuku('konten'),
-    TUJUAN_TARGET, gayaPlatform({ ...d, bentuk: '', ukuran: '', brand: (ide && ide.brand) || d.brand, platform: d.catatan }, konsep).replace(/Buat DUA VERSI[^\n]*/, `Bagi ${n} konten itu ke dua kelompok, Instagram dan TikTok/Facebook, kira-kira separuh-separuh kecuali aku menyebut jumlahnya. Satu konten untuk satu kelompok, dan satu konten TikTok/Facebook memakai SATU angle. Jumlah total dan jumlah tiap format tidak berubah.`),
+    TUJUAN_TARGET, gayaPlatform({ ...d, bentuk: '', ukuran: '', brand: (ide && ide.brand) || d.brand, platform: d.platform || d.catatan }, konsep).replace(/Buat DUA VERSI[^\n]*/, `Bagi ${n} konten itu ke dua kelompok, Instagram dan TikTok/Facebook, kira-kira separuh-separuh kecuali aku menyebut jumlahnya. Satu konten untuk satu kelompok, dan satu konten TikTok/Facebook memakai SATU angle. Jumlah total dan jumlah tiap format tidak berubah.`),
     'SUPAYA RANGKAIANNYA NYAMBUNG\n- Pakai tokoh, sapaan, dan istilah yang sama di semua konten.\n- Sebut benang merahnya dalam satu kalimat, lalu tunjukkan bagaimana tiap konten menyambungnya.\n- Kelima kalimat di tiap Reels Instagram harus sebab-akibat, bukan lima fakta yang dijejer.',
     `CARA KERJA
 1. Tanyakan maksimal 2 hal yang paling menentukan. Tunggu jawabanku.
@@ -787,7 +810,7 @@ JUDUL: ...
 FORMAT: (${l.map(x => x[0]).join(' / ') || 'Reels / Carousel'})
 RINGKASAN: (angle, lalu pesannya dalam satu kalimat)
 HASIL:
-Platform: (Instagram, atau TikTok dan Facebook. Jangan ditulis dua-duanya)
+Platform: ${(x => x && x !== PLATFORM[4] ? x : '(Instagram, atau TikTok dan Facebook. Jangan ditulis dua-duanya)')(namaPlatform({ platform: d.platform || d.catatan }, konsep))}
 Urutan tayang: (hari ke berapa)
 Apa: (TUJUAN INTI konten ini: siapa, melakukan apa, berapa, sampai kapan)
 Siapa: (member atau bukan, rentang umur, gender, lokasi, kesibukan, lalu TARGET INTI: satu orang dalam satu kalimat)
@@ -1226,13 +1249,13 @@ function rekapPribadi() {
   return `<div class="judul"><div><h1>Rekap ${esc(namaBulan(b))}</h1><p class="cetak">Habib Raziq · Karya pribadi</p></div><div class="baris-aksi tanpa-cetak"><select data-act-ubah="bulan" aria-label="Pilih bulan" style="width:auto">${opsi(bln.map(x => [x, namaBulan(x)]), b)}</select><button class="tbl inti" data-act="cetak">Cetak / PDF</button></div></div>
     ${tabelBeres('Karya selesai', selesaiBulan(b), 'Belum ada karya pribadi yang selesai di bulan ini.')}`;
 }
-const pilihTf = (f, d) => d.jenis === 'film' ? '' : `<fieldset><legend>Gaya Instagram untuk TikTok dan Facebook</legend><p class="redup kecil">Kosong = 3-5 angle langsung ke inti. Centang yang mau ikut dipakai.</p><div class="isian grid2" style="gap:0 14px">${Object.keys(OPSI_TF).map(k => `<label class="cek"><input type="checkbox" data-d="${f}.tf_${k}"${d['tf_' + k] ? ' checked' : ''}>${esc(OPSI_TF[k][0])}</label>`).join('')}</div></fieldset>`;
+const tampilTf = d => { const x = platformDari(d, d.konsep); return x.pilih && x.tf; };
+const pilihTf = (f, d) => `<fieldset data-tf="${f}"${tampilTf(d) ? '' : ' hidden'}><legend>Gaya Instagram untuk TikTok dan Facebook</legend><p class="redup kecil">Kosong = 3-5 angle langsung ke inti. Centang yang mau ikut dipakai.</p><div class="isian grid2" style="gap:0 14px">${Object.keys(OPSI_TF).map(k => `<label class="cek"><input type="checkbox" data-d="${f}.tf_${k}"${d['tf_' + k] ? ' checked' : ''}>${esc(OPSI_TF[k][0])}</label>`).join('')}</div></fieldset>`;
 function studioDiskusi() {
   const d = draf.ide;
   return `<div class="dua"><section class="panel"><h2>Bahan awal</h2>${pilih('jenis-ide', Object.keys(JENIS).map(k => [k, JENIS[k].nama]), d.jenis, 'Jenis ide')}
-    <div class="isian">${pilihBrand('ide')}${JENIS[d.jenis].ide.map(f => field('ide', f, d[f[0]])).join('')}${['konten', 'film'].includes(d.jenis) ? `<details${kalimatKu(d) ? ' open' : ''}><summary>5 Kalimat, boleh kosong</summary><p class="redup kecil">Isi yang sudah terbayang saja. Sisanya dibantu Gemini.</p><div class="isian">${KALIMAT5.map(k => field('ide', [k[0], k[1], k[3], 'area'], d[k[0]])).join('')}</div></details>` : ''}${pilihFormula('ide', d.formulaId)}${field('ide', ['catatan', 'Catatan lain', 'Boleh kosong', 'area'], d.catatan)}</div>
+    <div class="isian">${pilihBrand('ide')}${JENIS[d.jenis].ide.map(f => field('ide', f, d[f[0]]) + (f[0] === 'platform' ? pilihTf('ide', d) : '')).join('')}${['konten', 'film'].includes(d.jenis) ? `<details${kalimatKu(d) ? ' open' : ''}><summary>5 Kalimat, boleh kosong</summary><p class="redup kecil">Isi yang sudah terbayang saja. Sisanya dibantu Gemini.</p><div class="isian">${KALIMAT5.map(k => field('ide', [k[0], k[1], k[3], 'area'], d[k[0]])).join('')}</div></details>` : ''}${pilihFormula('ide', d.formulaId)}${field('ide', ['catatan', 'Catatan lain', 'Boleh kosong', 'area'], d.catatan)}</div>
     ${d.jenis === 'film' ? `<div><label class="cek"><input type="checkbox" data-d="ide.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('ide', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('ide', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : `<div><label class="cek"><input type="checkbox" data-d="ide.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>`}
-    ${pilihTf('ide', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="ide">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-ide', teksPrompt('ide'), 'Isian boleh tidak lengkap, Gemini akan bertanya. Kalau idenya sudah pas, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasilnya</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-ide" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-ide">Simpan ke papan ide</button></div></div></section></div>`;
@@ -1243,7 +1266,7 @@ function studioNaskah() {
   return `<div class="dua"><section class="panel"><h2>${esc(JENIS[d.jenis].tahap2)}</h2>${pilih('jenis-naskah', Object.keys(JENIS).map(k => [k, JENIS[k].nama]), d.jenis, 'Jenis naskah')}
     ${d.jenis === 'jualan' ? pilih('tugas', Object.entries(TUGAS), d.tugas || 'tulis', 'Tugas Gemini') : ''}
     <div class="isian"><label class="f">Ambil dari papan ide<select data-act-ubah="ide-naskah">${opsi(diRuang(DB.ide).map(i => [i.id, `${i.judul} (${JENIS[i.jenis]?.nama || ''})`]), d.ideId, diRuang(DB.ide).length ? 'Tulis konsep sendiri' : 'Papan ide masih kosong')}</select></label>
-    ${pilihBrand('naskah')}
+    ${pilihBrand('naskah')}${film || (d.jenis === 'jualan' && d.tugas && d.tugas !== 'tulis') ? '' : field('naskah', JENIS[d.jenis].ide.find(f => f[0] === 'platform'), d.platform) + pilihTf('naskah', d)}
     ${field('naskah', d.jenis === 'jualan' && d.tugas && d.tugas !== 'tulis' ? ['konsep', 'Copy yang mau diperiksa', 'Tempel copy lengkapnya', 'area'] : ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}${pilihFormula('naskah', d.formulaId)}</div>
     ${cerita ? `<details open><summary>${film ? 'Kerangka lima babak' : '5 Kalimat + HEIA'}</summary><div class="isian">${kerangka.map(f => field('naskah', [...f, 'area'], d[f[0]])).join('')}</div></details>
     ${pilihManual(film ? 'Cara membuka film' : 'Pintu masuk hook', 'data-d="naskah.pintu"', PINTU, d.pintu || PINTU[0])}
@@ -1251,7 +1274,6 @@ function studioNaskah() {
     <div class="isian">${FIELD2[d.jenis].map(f => field('naskah', f, d[f[0]])).join('')}</div>
     ${film ? `<div><label class="cek"><input type="checkbox" data-d="naskah.drama"${dramaAktif(d) ? ' checked' : ''}>Drama untuk brand, sertakan brief campaign</label><p class="redup kecil">Matikan untuk film karya sendiri. Satu drama untuk satu brand.</p></div><div class="isian">${field('naskah', ['episode', 'Jumlah episode', 'Contoh: 5 episode, masing-masing 60 detik'], d.episode)}${field('naskah', ['peran', 'Peran brand di cerita', 'Contoh: tempat dua tokoh selalu bertemu'], d.peran)}</div>` : ''}
     ${['program', 'design'].includes(d.jenis) ? `<div><label class="cek"><input type="checkbox" data-d="naskah.campaign"${d.campaign !== false ? ' checked' : ''}>Sertakan brief campaign</label><p class="redup kecil">${CAMPAIGN.map(x => esc(x[1])).join(' · ')}</p></div>` : ''}
-    ${d.jenis === 'jualan' && d.tugas && d.tugas !== 'tulis' ? '' : pilihTf('naskah', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="naskah">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-naskah', teksPrompt('naskah'), 'Diskusikan sampai enak dibaca keras-keras. Kalau sudah final, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan hasil final</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-naskah" placeholder="JUDUL: ..."></textarea></label><div class="baris-aksi"><button class="tbl inti" data-act="simpan-naskah">${d.ideId && cari('ide', d.ideId) ? 'Simpan ke ide ini' : 'Simpan sebagai ide baru'}</button></div></div></section></div>`;
@@ -1267,10 +1289,9 @@ function studioPecah() {
   return `<div class="dua"><section class="panel"><h2>Satu ide, banyak konten</h2>
     <div class="isian"><label class="f">Ambil dari papan ide<select data-act-ubah="ide-pecah">${opsi(diRuang(DB.ide).filter(i => !idInduk(i)).map(i => [i.id, i.judul]), d.ideId, 'Tulis ide sendiri')}</select></label>
     ${ide ? '' : pilihBrand('pecah') + field('pecah', ['judul', 'Judul ide', 'Contoh: Jumat dan menu yang sama'], d.judul)}
-    ${field('pecah', ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}</div>
+    ${field('pecah', ['konsep', 'Konsep', 'Terisi otomatis dari papan ide, boleh kamu ubah', 'area'], d.konsep)}${field('pecah', ['platform', 'Platform', '', PLATFORM], d.platform)}${pilihTf('pecah', d)}</div>
     <fieldset><legend>Jumlah konten <span class="redup" id="total-pecah">${n} konten</span></legend><div class="isian grid2">${PECAH.map(p => `<label class="f">${p[1]}<input type="number" min="0" max="${MAKS_PECAH}" step="1" inputmode="numeric" data-d="pecah.n_${p[0]}" value="${esc(d['n_' + p[0]] ?? p[2])}"></label>`).join('')}</div></fieldset>
     <div class="isian">${field('pecah', ['periode', 'Periode tayang', 'Contoh: 2 minggu, 4 konten seminggu'], d.periode)}${field('pecah', ['catatan', 'Catatan', 'Contoh: cuma bisa syuting satu hari di Gajah Mada', 'area'], d.catatan)}</div>
-    ${pilihTf('pecah', d)}
     <div class="baris-aksi"><button class="tbl hapus" data-act="kosongkan" data-v="pecah">Kosongkan isian</button></div></section>
     <section class="panel lengket">${kotakPrompt('p-pecah', teksPrompt('pecah'), 'Koreksi dulu rencana dari Gemini. Kalau sudah pas, ketik <b>KUNCI</b>.')}
     <div class="langkah"><h2>Simpan semua konten</h2><label class="f">Tempel hasil KUNCI dari Gemini<textarea id="hasil-pecah" placeholder="=== KONTEN 1 ===">${esc(S.teksPecah)}</textarea></label><div class="baris-aksi"><button class="tbl${l.length ? '' : ' inti'}" data-act="baca-pecah">Periksa hasil</button></div>
@@ -1455,7 +1476,7 @@ const AKSI = {
   },
   'ke-naskah'(v) { pasangIde(v); tutup(); S.studio = 'naskah'; gambar(true); },
   'pakai-formula'(v) { draf.ide.formulaId = v; simpanDraf(); tutup(); S.tab = 'studio'; S.studio = 'diskusi'; gambar(true); kabar('Pola sudah masuk ke prompt.'); },
-  'simpan-ide'() { const h = ambilHasil('hasil-ide'); if (!h) return; const d = draf.ide; catat('ide', 'simpan', { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || (d.topik || 'Ide tanpa judul').slice(0, 80), ringkasan: h.ringkasan, hasil: h.isi, naskah: '', formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Ide', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Ide tersimpan.'); },
+  'simpan-ide'() { const h = ambilHasil('hasil-ide'); if (!h) return; const d = draf.ide, np = d.jenis === 'film' ? '' : namaPlatform(d); if (np && namaPlatform({}, h.isi) !== np) h.isi = `Platform: ${np}\n${h.isi}`; catat('ide', 'simpan', { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || (d.topik || 'Ide tanpa judul').slice(0, 80), ringkasan: h.ringkasan, hasil: h.isi, naskah: '', formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Ide', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Ide tersimpan.'); },
   'simpan-naskah'() { const h = ambilHasil('hasil-naskah'); if (!h) return; const d = draf.naskah, i = cari('ide', d.ideId); catat('ide', 'simpan', i ? { ...i, naskah: h.isi, status: i.status === 'Ide' ? 'Naskah' : i.status } : { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || 'Naskah tanpa judul', ringkasan: h.ringkasan, hasil: d.konsep || '', naskah: h.isi, formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Naskah', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Naskah tersimpan.'); },
   'simpan-bedah'() { const h = ambilHasil('hasil-bedah'); if (!h) return; const d = draf.bedah, kode = String(Math.max(0, ...DB.formula.map(f => Number(f.kode) || 0)) + 1).padStart(3, '0'); catat('formula', 'simpan', { id: idBaru(), kode, nama: h.judul || 'Pola tanpa nama', kategori: h.kategori, jenis: d.jenis, akun: d.akun, link: d.link, hasil: h.isi, dibuat: hariIni() }); draf.bedah = { jenis: d.jenis, brand: d.brand }; simpanDraf(); S.bedah = 'katalog'; gambar(true); kabar(`Tersimpan sebagai pola #${kode}.`); },
   'tanya-hapus-ide'(v) { const i = cari('ide', v); if (i) dlgHapusIde(i); },
@@ -1511,11 +1532,11 @@ const AKSI = {
 };
 // Baris "Dulu ada: ..." dari hasil Gemini langsung mengisi kerangka naskah
 const ambilKalimat = teks => Object.fromEntries(KALIMAT5.map(k => [k[0], (String(teks || '').match(new RegExp('^[\\s*#>\\-\\d.)]*' + k[1] + '[\\s*_]*:[\\s*_]*(.+)$', 'im')) || [])[1]]).filter(x => x[1] && x[1].trim() !== '...').map(([k, v]) => [k, v.replace(/[*_]+\s*$/, '').trim()]));
-function pasangPecah(id) { const i = cari('ide', id), { konsep, judul, ...sisa } = draf.pecah; if (i && draf.pecah.ideId === id) return; draf.pecah = i ? { ...sisa, ideId: id, brand: i.brand, konsep: i.hasil } : { ...sisa, ideId: '' }; S.pecahan = null; S.teksPecah = ''; simpanDraf(); }
+function pasangPecah(id) { const i = cari('ide', id), { konsep, judul, ...sisa } = draf.pecah; if (i && draf.pecah.ideId === id) return; draf.pecah = i ? { ...sisa, ideId: id, brand: i.brand, konsep: i.hasil, platform: namaPlatform({}, i.hasil) } : { ...sisa, ideId: '' }; S.pecahan = null; S.teksPecah = ''; simpanDraf(); }
 function pasangIde(id) {
   const i = cari('ide', id), d = draf.naskah;
   if (!i) { d.ideId = ''; simpanDraf(); return; }
-  if (d.ideId !== id) draf.naskah = { ideId: id, jenis: JENIS[i.jenis] ? i.jenis : 'konten', brand: i.brand, konsep: i.hasil, formulaId: i.formulaId, ...ambilKalimat(i.hasil) };
+  if (d.ideId !== id) draf.naskah = { ideId: id, jenis: JENIS[i.jenis] ? i.jenis : 'konten', brand: i.brand, konsep: i.hasil, platform: namaPlatform({}, i.hasil), formulaId: i.formulaId, ...ambilKalimat(i.hasil) };
   simpanDraf();
 }
 
@@ -1528,7 +1549,7 @@ document.addEventListener('input', e => {
     t.hidden = !m; t.required = m && 'wajib' in el.dataset; t.value = m ? '' : el.value;
     t.dispatchEvent(new Event('input', { bubbles: true })); if (m) t.focus(); return;
   }
-  if (el.dataset.d) { const [f, k] = el.dataset.d.split('.'); draf[f][k] = el.type === 'checkbox' ? el.checked : el.value; simpanDraf(); $('#p-' + f).value = teksPrompt(f); if (f === 'pecah') $('#total-pecah').textContent = totalPecah(draf.pecah) + ' konten'; if (k === 'formulaId') { const t = el.closest('.duo').querySelector('textarea'); t.hidden = el.value !== MANUAL; if (!t.hidden) t.focus(); } }
+  if (el.dataset.d) { const [f, k] = el.dataset.d.split('.'); draf[f][k] = el.type === 'checkbox' ? el.checked : el.value; simpanDraf(); $('#p-' + f).value = teksPrompt(f); const tf = $(`[data-tf=${f}]`); if (tf) tf.hidden = !tampilTf(draf[f]); if (f === 'pecah') $('#total-pecah').textContent = totalPecah(draf.pecah) + ' konten'; if (k === 'formulaId') { const t = el.closest('.duo').querySelector('textarea'); t.hidden = el.value !== MANUAL; if (!t.hidden) t.focus(); } }
   if (el.closest('[data-daftar=kpiBaru]')) tampilBobot();
   if ('cara' in el.dataset) { const t = el.closest('.isian').querySelector('label:has([data-simpan^=isian_])'); t.hidden = el.value !== 'sendiri'; if (!t.hidden) t.querySelector('input').focus(); }
   if ('cari' in el.dataset) { S.cari = el.value; const p = el.selectionStart; gambar(); const n = $('[data-cari]'); n.focus(); n.setSelectionRange(p, p); }
