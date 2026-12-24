@@ -1460,9 +1460,13 @@ async function kirimNaskah(f) {
   const i = cari('ide', f.dataset.id), v = Object.fromEntries(new FormData(f)), t = f.querySelector('button.inti'), st = $('#status-kirim');
   if (!kon.url) { st.textContent = 'Google Sheet belum terhubung. Hubungkan dulu di menu Atur.'; return; }
   if (v.link.trim() && !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(v.link.trim())) { st.textContent = 'Link-nya harus link Google Sheets.'; return; }
+  // Tab data website tidak boleh jadi tujuan, lewat link sekalipun
+  if (['Kerjaan', 'Laporan', 'Nilai Atasan', 'Ide', 'Bedah Viral', 'Pengaturan'].includes(v.tab.trim())) { st.textContent = `Tab ${v.tab.trim()} dipakai data website. Pilih nama lain.`; return; }
   t.disabled = true; st.textContent = 'Mengirim...';
   try {
-    const r = await panggil({ aksi: 'naskah', naskah: { link: v.link.trim(), tab: v.tab.trim(), project: v.project.trim(), judul: i.judul, ulang: f.dataset.ulang === 'ya', ...f.isi } });
+    const kirim = () => panggil({ aksi: 'naskah', naskah: { link: v.link.trim(), tab: v.tab.trim(), project: v.project.trim(), judul: i.judul, ulang: f.dataset.ulang === 'ya', ...f.isi } });
+    // Link yang diisi ternyata Sheet KPI sendiri: kirim tanpa link supaya tab-nya dibuatkan
+    const r = await kirim().catch(e => { if (!/tidak ada di Sheet tujuan.*Nilai Atasan.*Pengaturan/.test(e.message)) throw e; v.link = f.elements.link.value = ''; return kirim(); });
     setAtur('kirim_link', v.link.trim() || null); setAtur('kirim_tab_' + i.brand, v.tab.trim());
     if (r.sudahAda) { f.dataset.ulang = 'ya'; t.textContent = 'Tetap kirim lagi'; st.textContent = `Judul ini sudah ada di tab ${v.tab.trim()}, baris ${r.sudahAda}. Kalau dikirim lagi, ditambahkan sebagai salinan baru di bawah.`; return; }
     st.innerHTML = `Masuk di tab ${esc(v.tab.trim())}, mulai baris ${esc(r.baris)}. ${/^https:\/\/docs\.google\.com\//.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Buka Sheet</a>` : ''}`; t.hidden = true;
