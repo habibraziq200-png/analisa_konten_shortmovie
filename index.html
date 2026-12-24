@@ -709,6 +709,7 @@ function promptNaskah(d, ctx, formula, ide) {
     'HASIL YANG KUMAU\n' + (film && !d.drama ? '' : 'Mulai dengan TUJUAN DAN TARGET (apa, siapa, bagaimana).\n') + keluaran + (!film && platformDari(d, konsep).tf ? `\n\n${platformDari(d, konsep).ig ? 'Urutan di atas untuk VERSI INSTAGRAM. Sesudahnya tulis' : 'Urutan di atas diganti menjadi'} VERSI TIKTOK DAN FACEBOOK: 3-5 angle dari GAYA PER PLATFORM, masing-masing lengkap dengan poster, 3 detik pertama video, lanjutannya, dan caption pendek.${d.jenis === 'konten' && !platformDari(d, konsep).ig ? ' Tetap tutup dengan PLAN & BRIEF.' : ''}` : ''),
     film && d.drama ? 'TAMBAHAN UNTUK DRAMA BRAND\nSetelah skenario, beri: caption beserta ajakannya untuk tiap episode, ide teaser, dan daftar cek: di adegan mana Key Message terbukti, di mana brand muncul, dan batas brand mana yang harus kucek sebelum tayang.' : '',
     ['program', 'design', 'film'].includes(d.jenis) && pakaiCampaign(d) ? `BRIEF CAMPAIGN\nLetakkan ${CAMPAIGN.length} bagian ini di paling atas hasil final. Kalau sudah ada di konsep, pakai isinya dan rapikan saja, jangan diganti arahnya. Kalau belum ada, susun dari konsep dan rincianku:\n${briefCampaign()}` : '',
+    d.jenis === 'konten' ? FORMAT_SHEET : '',
     `Sebelum menulis, tanyakan maksimal 2 hal yang paling menentukan. Setelah draf jadi, ${film && !d.drama ? '' : 'tulis 3 baris dari COBA JADI PENONTONNYA, lalu '}kritik sendiri bagian terlemahnya dan tawarkan perbaikan. Saat aku mengetik KUNCI, tulis versi final saja tanpa pembuka, diawali baris "JUDUL: ...".`,
   ]);
 }
@@ -847,6 +848,48 @@ function promptOtak(ctx, formula) {
   ]);
 }
 
+// Bentuk naskah final yang bisa dibaca website dan dikirim ke Sheet
+const FORMAT_SHEET = `FORMAT SAAT KUNCI (supaya langsung masuk ke Sheet, jangan pakai tabel)
+Tulis tiap potongan naskah persis begini, satu label satu baris:
+Detik 00-05
+Visual: ...
+Dialog/VO: ...
+Cara membawakan: ...
+Kalau ada dua versi, awali masing-masing dengan baris "VERSI INSTAGRAM" atau "VERSI TIKTOK DAN FACEBOOK". Untuk tiap angle, awali dengan baris "ANGLE 1: (nama angle)", lalu "Teks poster: ...", lalu potongan detiknya dengan bentuk yang sama.
+Sesudah semua potongan: teks layar, caption, daftar shot, lalu judul PLAN & BRIEF dan datanya bernomor, "1. Tujuan konten: ..." sampai selesai.`;
+const KOLOM_BRIEF = [['Tujuan konten', /^tujuan konten/i], ['Target Audiens', /^target audien/i], ['Content Pillar', /^content pil|^pilar/i], ['Topik dan Pesan Utama', /^topik/i], ['Hook/Opening', /^hook/i], ['Alur Cerita/Script', /^alur/i], ['Format dan Durasi', /^format/i], ['CTA', /^cta/i], ['Ref Visual', /^ref/i], ['Platform', /^platform/i]];
+function bacaNaskah(teks) {
+  const grup = [{ nama: '', baris: [] }], brief = {}, KOL = [null, /^visual$/i, /^(dialog|vo|voice)/i, /^(cara|nada|delivery)/i];
+  const DETIK = /^(?:detik\s*:?\s*)?(\d{1,3}(?:[:.]\d\d)?\s*(?:[–—-]|sampai|s\/d)\s*\d{1,3}(?:[:.]\d\d)?)\s*(?:detik|dtk|s)?\s*:?$/i;
+  let cur = null, kol = 0, diBrief = false, kunci = '';
+  String(teks || '').split(/\r?\n/).forEach(asli => {
+    const t = asli.replace(/\*\*|__|`/g, '').replace(/^[\s#>•⚬◦○▪●*·-]+(?=\S)/, '').trim();
+    if (!t) { kol = 0; return; }
+    if (/^[|\s:–—=_-]+$/.test(t)) return;
+    if (/^plan\s*(&|dan|and)?\s*brief/i.test(t)) { diBrief = true; cur = null; kunci = ''; return; }
+    if (/^(versi\s+(instagram|tik|facebook)|angle\s*\d+)/i.test(t) && t.length < 120) { diBrief = false; cur = null; const g = grup[grup.length - 1], induk = /^angle/i.test(t) && g.induk || ''; if (/^versi/i.test(t)) grup.push({ nama: t.replace(/:$/, ''), induk: t.replace(/:$/, ''), baris: [] }); else grup.push({ nama: t, induk, baris: [] }); return; }
+    const sel = (t.includes('|') ? t.replace(/^\||\|$/g, '').split('|') : t.split('\t')).map(x => x.replace(/<br\s*\/?>/gi, '\n').trim());
+    if (diBrief) {
+      const u = sel.length > 1 ? sel.filter(x => !/^\d{0,2}\.?$/.test(x)) : null, m = u && u.length > 1 ? [0, u[0], u.slice(1).join(' ')] : /^(?:\d{1,2}[.)]\s*)?([^:]{2,60}):\s*(.*)$/.exec(t);
+      const k = m && KOLOM_BRIEF.find(x => x[1].test(m[1].replace(/^\d{1,2}[.)]\s*/, '')));
+      if (k && brief[k[0]] === undefined) { kunci = k[0]; brief[kunci] = m[2].trim(); }
+      else if (kunci) brief[kunci] += (brief[kunci] ? '\n' : '') + t;
+      return;
+    }
+    if (sel.length >= 3) { const d = DETIK.exec(sel[0]); if (d) { grup[grup.length - 1].baris.push([d[1], sel[1] || '', sel[2] || '', sel[3] || '']); cur = null; } return; }
+    const d = DETIK.exec(t);
+    if (d) { cur = [d[1], '', '', '']; grup[grup.length - 1].baris.push(cur); kol = 0; return; }
+    const m = /^([^:]{2,24}):\s*(.*)$/.exec(t);
+    if (m && /^(teks\s+)?poster$/i.test(m[1].trim())) { grup[grup.length - 1].poster = m[2]; return; }
+    if (!cur) return;
+    if (/^(teks layar|caption|daftar shot|shot \d)/i.test(t)) { cur = null; return; }
+    const i = m ? KOL.findIndex(r => r && r.test(m[1].trim())) : -1;
+    if (i > 0) { kol = i; cur[i] = m[2]; } else if (kol) cur[kol] += (cur[kol] ? '\n' : '') + t;
+  });
+  const fd = brief['Format dan Durasi'] || '', pl = brief.Platform || '';
+  if (pl && !fd.toLowerCase().includes(pl.toLowerCase().split(/[ ,(]/)[0])) brief['Format dan Durasi'] = [pl, fd].filter(Boolean).join(', ');
+  return { grup: grup.filter(g => g.baris.length).map(g => ({ nama: [g.induk && g.induk !== g.nama ? g.induk : '', g.nama, g.poster ? 'Poster: ' + g.poster : ''].filter(Boolean).join(' | '), baris: g.baris.map(b => b.map(x => x.trim())) })), brief: KOLOM_BRIEF.slice(0, 9).map(k => [k[0], (brief[k[0]] || '').trim()]) };
+}
 function bacaHasil(teks) {
   const ambil = l => { const m = teks.match(new RegExp('^[\\s*#>_-]*' + l + '[\\s*_]*:[\\s*_]*(.+)$', 'im')); return m ? m[1].replace(/[*_]+\s*$/, '').trim() : ''; };
   const badan = teks.match(/^[\s*#>_-]*HASIL[\s*_]*:[\s*_]*([\s\S]+)$/im);
@@ -1398,7 +1441,33 @@ function dlgIde(i) {
   const induk = indukDari(i);
   dialog(`<form data-form="ide" data-id="${esc(i.id)}">${induk ? `<p class="redup kecil">Bagian dari ide: ${esc(induk.judul)}</p>` : ''}<label class="f">Judul<input name="judul" required value="${esc(i.judul)}"></label><label class="f">Ringkasan<input name="ringkasan" value="${esc(i.ringkasan)}"></label><label class="f">Tahap<select name="status">${opsi(ST_IDE, i.status)}</select></label>
     <label class="f">Konsep<textarea name="hasil" style="min-height:180px">${esc(i.hasil)}</textarea></label><label class="f">${esc(JENIS[i.jenis]?.tahap2 || 'Naskah')}<textarea name="naskah" style="min-height:180px" placeholder="Belum ada. Lanjutkan ke langkah 3.">${esc(i.naskah)}</textarea></label>
-    <div class="baris-aksi"><button class="tbl inti">Simpan</button><button type="button" class="tbl" data-act="ke-naskah" data-v="${esc(i.id)}">Lanjut ke naskah</button>${idInduk(i) ? '' : `<button type="button" class="tbl" data-act="ke-pecah" data-v="${esc(i.id)}">Pecah jadi konten</button>`}<button type="button" class="tbl" data-act="ide-kerja" data-v="${esc(i.id)}">${ruangDari(i) === 'pribadi' ? 'Jadikan proyek' : 'Jadikan kerjaan KPI'}</button></div><div class="baris-aksi"><button type="button" class="tbl" data-act="tutup">Tutup</button><button type="button" class="tbl hapus" data-act="tanya-hapus-ide" data-v="${esc(i.id)}">Hapus</button></div></form>`);
+    <div class="baris-aksi"><button class="tbl inti">Simpan</button><button type="button" class="tbl" data-act="ke-naskah" data-v="${esc(i.id)}">Lanjut ke naskah</button>${i.naskah && i.jenis === 'konten' ? `<button type="button" class="tbl" data-act="kirim-sheet" data-v="${esc(i.id)}">Kirim ke Sheet</button>` : ''}${idInduk(i) ? '' : `<button type="button" class="tbl" data-act="ke-pecah" data-v="${esc(i.id)}">Pecah jadi konten</button>`}<button type="button" class="tbl" data-act="ide-kerja" data-v="${esc(i.id)}">${ruangDari(i) === 'pribadi' ? 'Jadikan proyek' : 'Jadikan kerjaan KPI'}</button></div><div class="baris-aksi"><button type="button" class="tbl" data-act="tutup">Tutup</button><button type="button" class="tbl hapus" data-act="tanya-hapus-ide" data-v="${esc(i.id)}">Hapus</button></div></form>`);
+}
+// Kirim naskah ke Google Sheet: ditambahkan di bawah isi yang ada, formatnya mengikuti sheet tim
+function dlgKirim(i, teks) {
+  const h = bacaNaskah(teks), n = h.grup.reduce((a, g) => a + g.baris.length, 0), kosong = h.brief.filter(b => !b[1]).map(b => b[0]);
+  if (!n) return kabar('Belum ada potongan naskah per detik yang terbaca.');
+  dialog(`<form data-form="kirim" data-id="${esc(i.id)}"><h2>Kirim ke Sheet</h2><p class="redup kecil">${esc(i.judul)}</p>
+    <p><b>${n} potongan naskah</b>${h.grup.length > 1 ? ` dalam ${h.grup.length} bagian` : ''}, <b>${9 - kosong.length} dari 9 data Plan & Brief</b> terbaca.${kosong.length ? `<br><span class="redup kecil">Akan kosong: ${esc(kosong.join(', '))}</span>` : ''}</p>
+    <label class="f">Judul baris atas<input name="project" required value="${esc(DB.kerjaan.find(k => k.ideId === i.id || (idInduk(i) && k.ideId === idInduk(i)))?.project || indukDari(i)?.judul || i.brand)}"></label>
+    <label class="f">Link Google Sheet tujuan<input name="link" type="url" value="${esc(setelan('kirim_link', ''))}" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off"><small>Kosong = masuk ke Sheet KPI-mu sendiri.</small></label>
+    <label class="f">Nama tab<input name="tab" required value="${esc(setelan('kirim_tab_' + i.brand, 'Naskah ' + i.brand))}" autocomplete="off"><small>Untuk Sheet tujuan, tulis persis seperti nama tab di sana.</small></label>
+    <details><summary>Lihat isinya</summary>${h.grup.map(g => `${g.nama ? `<p><b>${esc(g.nama)}</b></p>` : ''}${g.baris.map(b => `<p class="kecil"><b>${esc(b[0])}</b><br>Visual: ${esc(b[1])}<br>Dialog/VO: ${esc(b[2])}<br>Cara membawakan: ${esc(b[3])}</p>`).join('')}`).join('')}${h.brief.map(b => `<p class="kecil"><b>${esc(b[0])}</b><br>${esc(b[1] || '(kosong)')}</p>`).join('')}</details>
+    <p class="redup" id="status-kirim" role="status"></p><div class="baris-aksi"><button class="tbl inti">Kirim</button><button type="button" class="tbl" data-act="tutup">Batal</button></div></form>`);
+  $('form[data-form=kirim]').isi = h;
+}
+async function kirimNaskah(f) {
+  const i = cari('ide', f.dataset.id), v = Object.fromEntries(new FormData(f)), t = f.querySelector('button.inti'), st = $('#status-kirim');
+  if (!kon.url) { st.textContent = 'Google Sheet belum terhubung. Hubungkan dulu di menu Atur.'; return; }
+  if (v.link.trim() && !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(v.link.trim())) { st.textContent = 'Link-nya harus link Google Sheets.'; return; }
+  t.disabled = true; st.textContent = 'Mengirim...';
+  try {
+    const r = await panggil({ aksi: 'naskah', naskah: { link: v.link.trim(), tab: v.tab.trim(), project: v.project.trim(), judul: i.judul, ulang: f.dataset.ulang === 'ya', ...f.isi } });
+    setAtur('kirim_link', v.link.trim() || null); setAtur('kirim_tab_' + i.brand, v.tab.trim());
+    if (r.sudahAda) { f.dataset.ulang = 'ya'; t.textContent = 'Tetap kirim lagi'; st.textContent = `Judul ini sudah ada di tab ${v.tab.trim()}, baris ${r.sudahAda}. Kalau dikirim lagi, ditambahkan sebagai salinan baru di bawah.`; return; }
+    st.innerHTML = `Masuk di tab ${esc(v.tab.trim())}, mulai baris ${esc(r.baris)}. ${/^https:\/\/docs\.google\.com\//.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Buka Sheet</a>` : ''}`; t.hidden = true;
+  } catch (e) { st.textContent = /Perintah tidak dikenal/.test(e.message) ? 'Code.gs di Google Sheet masih versi lama. Ganti dulu dengan yang baru, lalu buat New version di Manage deployments.' : /terlalu lama/.test(e.message) ? 'Google terlalu lama membalas. Cek Sheet-nya dulu, mungkin sudah masuk.' : e.message; }
+  finally { t.disabled = false; }
 }
 function dlgFormula(f) {
   dialog(`<form data-form="formula" data-id="${esc(f.id)}"><p class="redup">Pola #${esc(f.kode)}${f.akun ? ' · ' + esc(f.akun) : ''}${linkAman(f.link) ? ` · <a href="${esc(f.link)}" target="_blank" rel="noopener">Lihat karya</a>` : ''}</p>
@@ -1474,6 +1543,7 @@ const AKSI = {
     l.forEach((x, n) => catat('ide', 'simpan', { id: `${induk.id}__${cap}${String(n + 1).padStart(2, '0')}`, jenis: x.jenis, brand: induk.brand, judul: x.judul.slice(0, 200), ringkasan: x.ringkasan, hasil: x.hasil, naskah: '', formulaId: induk.formulaId || '', ruang: ruangDari(induk), status: 'Ide', dibuat: hariIni() }));
     S.pecahan = null; S.teksPecah = ''; draf.pecah = { ...drafAwal(S.ruang).pecah, brand: induk.brand }; simpanDraf(); S.bukaInduk = induk.id; S.studio = 'papan'; gambar(true); kabar(`${l.length} konten tersimpan di papan ide.`);
   },
+  'kirim-sheet'(v, el) { dlgKirim(cari('ide', v), el?.closest('form')?.elements.naskah?.value || cari('ide', v).naskah); },
   'ke-naskah'(v) { pasangIde(v); tutup(); S.studio = 'naskah'; gambar(true); },
   'pakai-formula'(v) { draf.ide.formulaId = v; simpanDraf(); tutup(); S.tab = 'studio'; S.studio = 'diskusi'; gambar(true); kabar('Pola sudah masuk ke prompt.'); },
   'simpan-ide'() { const h = ambilHasil('hasil-ide'); if (!h) return; const d = draf.ide, np = d.jenis === 'film' ? '' : namaPlatform(d); if (np && namaPlatform({}, h.isi) !== np) h.isi = `Platform: ${np}\n${h.isi}`; catat('ide', 'simpan', { id: idBaru(), jenis: d.jenis, brand: d.brand, judul: h.judul || (d.topik || 'Ide tanpa judul').slice(0, 80), ringkasan: h.ringkasan, hasil: h.isi, naskah: '', formulaId: d.formulaId === MANUAL ? '' : d.formulaId || '', ruang: S.ruang, status: 'Ide', dibuat: hariIni() }); S.studio = 'papan'; gambar(true); kabar('Ide tersimpan.'); },
@@ -1565,6 +1635,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), id = f.dataset.id;
+  if (f.dataset.form === 'kirim') { kirimNaskah(f); return; }
   if (f.dataset.form === 'kerja') {
     const lama = id && { ...cari('kerjaan', id) };
     if (v.status !== 'Selesai') v.selesai = '';
